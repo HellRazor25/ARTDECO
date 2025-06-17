@@ -1,0 +1,12 @@
+#
+# Optical properties to be used by ARTDECO
+#
+# Used model to obtain that properties is:
+ unknown
+# Used material is:
+ unknown
+# Number of phase matrix elements :
+           4
+# number of wavelengths
+           
+#       lambda      nteta        Cext               SSA                g 
