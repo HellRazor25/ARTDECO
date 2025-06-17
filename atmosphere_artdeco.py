@@ -43,7 +43,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         str_type = 'GAS'
     
     # 2. Lectura de la plantilla "atmosphere.py" que se modificará según el caso
-    template_path = os.path.join(path, 'INPUTS', 'templates','atmosphere.py')
+    template_path = os.path.join(path,  'templates','atmosphere.py')
     with open(template_path, 'r') as f:
         template_lines = f.readlines()
     
@@ -62,7 +62,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
     
     # 3. Creación de los archivos de configuración SW y LW según los booleanos
     if bool_sw:
-        dir_sw = os.path.join(path, 'INPUTS', str_type, 'SW', f'SW_{date.strftime("%Y%m%d%H")}', 'config')
+        dir_sw = os.path.join(path,  str_type, 'SW', f'SW_{date.strftime("%Y%m%d%H")}', 'config')
         os.makedirs(dir_sw, exist_ok=True)
         updated_lines_sw = update_template_line('sw')
         sw_file_path = os.path.join(dir_sw, 'atmosphere.py')
@@ -70,7 +70,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
             f.writelines(updated_lines_sw)
     
     if bool_lw:
-        dir_lw = os.path.join(path, 'INPUTS', str_type, 'LW', f'LW_{date.strftime("%Y%m%d%H")}', 'config')
+        dir_lw = os.path.join(path,  str_type, 'LW', f'LW_{date.strftime("%Y%m%d%H")}', 'config')
         os.makedirs(dir_lw, exist_ok=True)
         updated_lines_lw = update_template_line('lw')
         lw_file_path = os.path.join(dir_lw, 'atmosphere.py')
@@ -79,14 +79,14 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
     
     # 4. Lectura de los niveles verticales (alturas) en km desde archivos de texto
     if bool_sw:
-        sw_levels_file = os.path.join(path, 'INPUTS','resources', 'z_p_ARTDECO_SW.txt')
+        sw_levels_file = os.path.join(path, 'resources', 'z_p_ARTDECO_SW.txt')
         z_artdeco_sw = np.loadtxt(sw_levels_file, usecols=0)
     if bool_lw:
-        lw_levels_file = os.path.join(path, 'INPUTS', 'resources','z_p_ARTDECO_LW.txt')
+        lw_levels_file = os.path.join(path,  'resources','z_p_ARTDECO_LW.txt')
         z_artdeco_lw = np.loadtxt(lw_levels_file, usecols=0)
     
     # 5. Lectura del perfil vertical de ozono desde archivo NetCDF (CAMS_O3.nc)
-    o3_file_path = os.path.join(path, 'INPUTS','resources', 'CAMS_O3.nc')
+    o3_file_path = os.path.join(path, 'resources', 'CAMS_O3.nc')
     bool_o3 = False
     if os.path.exists(o3_file_path):
         nc = Dataset(o3_file_path, 'r')
@@ -111,7 +111,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         nc.close()
     
     # 6. Lectura del perfil estándar de atmósfera (us67)
-    thermo_files = glob.glob(os.path.join(path, 'INPUTS', 'resources','thermo_profil_us67*'))
+    thermo_files = glob.glob(os.path.join(path,  'resources','thermo_profil_us67*'))
     if thermo_files:
         df_us67 = pd.read_csv(thermo_files[0], delimiter='\t', skiprows=1, header=None,
                               names=['z', 'p', 'T', 'h2o', 'o3'])
@@ -120,7 +120,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         data_us62 = None
     
     # 7. Lectura de los datos de radiosondeo (RS) mediante la función auxiliar reading_rs
-    path_rs = os.path.join(path, 'INPUTS', 'resources','Radiosoundings')
+    path_rs = os.path.join(path,  'resources','Radiosoundings')
     data_rs = reading_rs(date, path_rs)
     # Se ajusta la altitud para que el nivel más bajo sea 0
     data_rs[:, 0] = data_rs[:, 0] - data_rs[0, 0]
@@ -240,7 +240,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         profil_thermo_lw = profil_thermo_lw[np.argsort(-profil_thermo_lw[:, 0])]
     
     # 12. Escritura de los archivos finales con encabezado modificado
-    header_file = os.path.join(path, 'INPUTS', 'resources','atm_X_ppmv.dat')
+    header_file = os.path.join(path,  'resources','atm_X_ppmv.dat')
     with open(header_file, 'r') as f:
         header_lines = f.readlines()
     
@@ -249,7 +249,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         header_lines_sw = header_lines.copy()
         if len(header_lines_sw) >= 4:
             header_lines_sw[3] = "31\n"
-        sw_output_path = os.path.join(path, 'INPUTS', str_type, 'SW',
+        sw_output_path = os.path.join(path,  str_type, 'SW',
                                       f'SW_{date.strftime("%Y%m%d%H")}', 'config',
                                       f'atm_{date.strftime("%Y%m%d%H")}_sw_ppmv.dat')
         with open(sw_output_path, 'w') as f:
@@ -263,7 +263,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         header_lines_lw = header_lines.copy()
         if len(header_lines_lw) >= 4:
             header_lines_lw[3] = "40\n"
-        lw_output_path = os.path.join(path, 'INPUTS', str_type, 'LW',
+        lw_output_path = os.path.join(path,  str_type, 'LW',
                                       f'LW_{date.strftime("%Y%m%d%H")}', 'config',
                                       f'atm_{date.strftime("%Y%m%d%H")}_lw_ppmv.dat')
         with open(lw_output_path, 'w') as f:

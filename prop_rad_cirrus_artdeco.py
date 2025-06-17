@@ -26,7 +26,7 @@ def prop_rad_cirrus_artdeco(path, prop_geo, v_h_lidar, v_temp_cld, v_ext_cld):
     """
 
     # --- Bloque 1: Lectura de coeficientes de dispersión ---
-    file_sca_coef = os.path.join(path, "INPUTS", "resources", "sca_coef_Baran.txt")
+    file_sca_coef = os.path.join(path,  "resources", "sca_coef_Baran.txt")
     df_sca = pd.read_csv(file_sca_coef, delimiter=';', header=None, engine='python', dtype=str)
     df_sca = df_sca.apply(lambda col: col.map(lambda x: pd.to_numeric(x.replace(',', ''), errors='coerce') 
                                               if isinstance(x, str) else x))
@@ -34,7 +34,7 @@ def prop_rad_cirrus_artdeco(path, prop_geo, v_h_lidar, v_temp_cld, v_ext_cld):
     coef_sc = df_sca.iloc[:, :6].to_numpy()
 
     # --- Bloque 2: Lectura de longitudes de onda de "lambda_Baran.txt" ---
-    file_lambda_baran = os.path.join(path, "INPUTS", "resources", "lambda_Baran.txt")
+    file_lambda_baran = os.path.join(path,  "resources", "lambda_Baran.txt")
     df_lambda = pd.read_csv(file_lambda_baran, delimiter=';', header=None, engine='python', dtype=float)
     
     # Concatenar todas las columnas (29 filas × 5 columnas = 145 elementos)
@@ -48,31 +48,31 @@ def prop_rad_cirrus_artdeco(path, prop_geo, v_h_lidar, v_temp_cld, v_ext_cld):
     )
 
     # --- Bloque 3: Lectura de coeficientes de absorción ---
-    file_abs_coef = os.path.join(path, "INPUTS", "resources", "abs_coef_Baran.txt")
+    file_abs_coef = os.path.join(path,  "resources", "abs_coef_Baran.txt")
     df_abs = pd.read_csv(file_abs_coef, delimiter=';', header=None, engine='python', dtype=str)
     df_abs = df_abs.apply(lambda col: col.map(lambda x: pd.to_numeric(x.replace('/)', '').replace(',', ''), errors='coerce') 
                                               if isinstance(x, str) else x))
     coef_abs = df_abs.iloc[:, :6].to_numpy()
 
     # --- Bloque 4: Lectura de coeficientes de asimetría ---
-    file_asym_coef = os.path.join(path, "INPUTS", "resources", "asym_coef_Baran.txt")
+    file_asym_coef = os.path.join(path,  "resources", "asym_coef_Baran.txt")
     df_asym = pd.read_csv(file_asym_coef, delimiter=';', header=None, engine='python', dtype=str)
     df_asym = df_asym.apply(lambda col: col.map(lambda x: pd.to_numeric(x.replace(',', ''), errors='coerce') 
                                                 if isinstance(x, str) else x))
     coef_g = df_asym.iloc[:, :3].to_numpy()
 
     # --- Bloque 5: Lectura de longitudes de onda ARTDECO SW ---
-    file_lambda_artdeco_sw = os.path.join(path, "INPUTS", "resources", "lambda_ARTDECO_SW.txt")
+    file_lambda_artdeco_sw = os.path.join(path,  "resources", "lambda_ARTDECO_SW.txt")
     df_lambda_sw = pd.read_csv(file_lambda_artdeco_sw, delimiter=';', header=None, engine='python', dtype=float)
     lambda_artdeco_sw = df_lambda_sw.iloc[:, 0].to_numpy()
 
     # --- Bloque 6: Lectura de longitudes de onda ARTDECO LW ---
-    file_lambda_artdeco_lw = os.path.join(path, "INPUTS", "resources", "lambda_ARTDECO_LW.txt")
+    file_lambda_artdeco_lw = os.path.join(path,  "resources", "lambda_ARTDECO_LW.txt")
     df_lambda_lw = pd.read_csv(file_lambda_artdeco_lw, delimiter=';', header=None, engine='python', dtype=float)
     lambda_artdeco_lw = df_lambda_lw.iloc[:, 0].to_numpy()
 
     # --- Bloque 7: Lectura de niveles ARTDECO LW ---
-    file_z_artdeco = os.path.join(path, "INPUTS", "resources", "z_p_ARTDECO_LW.txt")
+    file_z_artdeco = os.path.join(path,  "resources", "z_p_ARTDECO_LW.txt")
     df_z = pd.read_csv(file_z_artdeco, delimiter=r"\s+", header=None, engine='python', dtype=float)
     z_artdeco_lw = df_z.iloc[:, 0].to_numpy()
 

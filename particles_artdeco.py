@@ -73,15 +73,15 @@ def particles_artdeco(
     # ------------------------------------------------------------------ #
     # 2. Leer ficheros de niveles y longitudes de onda
     # ------------------------------------------------------------------ #
-    z_artdeco_sw = _read_column(base_path / "INPUTS/resources/z_p_ARTDECO_SW.txt")
-    z_artdeco_lw = _read_column(base_path / "INPUTS/resources/z_p_ARTDECO_LW.txt")
-    λ_sw         = _read_column(base_path / "INPUTS/resources/lambda_ARTDECO_SW.txt")
-    λ_lw         = _read_column(base_path / "INPUTS/resources/lambda_ARTDECO_LW.txt")
+    z_artdeco_sw = _read_column(base_path / "resources/z_p_ARTDECO_SW.txt")
+    z_artdeco_lw = _read_column(base_path / "resources/z_p_ARTDECO_LW.txt")
+    λ_sw         = _read_column(base_path / "resources/lambda_ARTDECO_SW.txt")
+    λ_lw         = _read_column(base_path / "resources/lambda_ARTDECO_LW.txt")
 
     # ------------------------------------------------------------------ #
     # 3. Cargar plantilla de particles.py
     # ------------------------------------------------------------------ #
-    template_particles = _read_template(base_path / "INPUTS/templates/particles.py")
+    template_particles = _read_template(base_path / "templates/particles.py")
 
     # ------------------------------------------------------------------ #
     # 4. Desempacar propiedades
@@ -92,6 +92,8 @@ def particles_artdeco(
     if bool_cld and prop_cld:
         geo, m_ext, m_asy, m_ssa = prop_cld
         # ‣ FIX 2 : asegurar dtype=float para evitar “setting an array element…”
+        geo = np.asarray(geo, dtype=float).ravel()
+        cbh, cth = float(geo[0]), float(geo[1]) 
         m_ext = np.asarray(m_ext, dtype=float)
         m_asy = np.asarray(m_asy, dtype=float)
         m_ssa = np.asarray(m_ssa, dtype=float)
@@ -118,26 +120,24 @@ def particles_artdeco(
     layers_cld: np.ndarray | None = None
 
     if bool_cld:
-        v_cod_550 = np.zeros(21, dtype=float)      #  FIX 3 : dtype explícito
-        layers_cld = np.flatnonzero(m_ext[:, 1] != 0)     # col 1 = 550 nm
+        v_cod_550 = np.zeros(21, dtype=float)
+        layers_cld = np.flatnonzero(m_ext[:, 1] != 0).astype(int)
 
         if layers_cld.size:
-            # primera capa parcialmente cubierta
-            v_cod_550[layers_cld[0]] = (
-                m_ext[layers_cld[0], 1]
-                * abs(levels_artdeco[layers_cld[0] + 1] - geo[0])
-                * 1e3
-            )
-            # última capa parcialmente cubierta
-            v_cod_550[layers_cld[-1]] = (
-                m_ext[layers_cld[-1], 1]
-                * (geo[1] - levels_artdeco[layers_cld[-1]])
-                * 1e3
-            )
-            # capas intermedias
+            idx_start = layers_cld[0]
+            idx_end   = layers_cld[-1]
+
+            # Grosor de la primera y última capa (en km → m)
+            dz_start = abs(levels_artdeco[idx_start + 1] - cbh) * 1e3
+            dz_end   =       (cth - levels_artdeco[idx_end]) * 1e3
+
+            v_cod_550[idx_start] = m_ext[idx_start, 1] * dz_start
+            v_cod_550[idx_end]   = m_ext[idx_end,   1] * dz_end
+
+            # Capas intermedias
             for z in layers_cld[1:-1]:
-                dz = levels_artdeco[z + 1] - levels_artdeco[z]
-                v_cod_550[z] = m_ext[z, 1] * dz * 1e3
+                dz = (levels_artdeco[z + 1] - levels_artdeco[z]) * 1e3
+                v_cod_550[z] = m_ext[z, 1] * dz
 
     # ------------------------------------------------------------------ #
     # 7. Capas de aerosol con AOD ≠ 0
@@ -219,17 +219,17 @@ def particles_artdeco(
     # 8. Escribir archivos particles.py
     # ------------------------------------------------------------------ #
     if bool_sw and tmp_sw:
-        dir_sw = base_path / "INPUTS" / str_type / "SW" / f"SW_{fmt_date}" / "config"
+        dir_sw = base_path / "" / str_type / "SW" / f"SW_{fmt_date}" / "config"
         _write_text(dir_sw / "particles.py", tmp_sw)
 
     if bool_lw and tmp_lw:
-        dir_lw = base_path / "INPUTS" / str_type / "LW" / f"LW_{fmt_date}" / "config"
+        dir_lw = base_path / "" / str_type / "LW" / f"LW_{fmt_date}" / "config"
         _write_text(dir_lw / "particles.py", tmp_lw)
 
     # ------------------------------------------------------------------ #
     # 9. Plantilla común de archivos ópticos (*opt_X.dat*)
     # ------------------------------------------------------------------ #
-    opt_template_lines = _read_template(base_path / "INPUTS/opt_X.dat")
+    opt_template_lines = _read_template(base_path / "opt_X.dat")
 
     def _write_opt(
         directory: Path,
@@ -253,7 +253,7 @@ def particles_artdeco(
     # 10. Archivos ópticos SW
     # ------------------------------------------------------------------ #
     if bool_sw:
-        dir_sw = base_path / "INPUTS" / str_type / "SW" / f"SW_{fmt_date}" / "config"
+        dir_sw = base_path / "" / str_type / "SW" / f"SW_{fmt_date}" / "config"
 
         # nube
         if bool_cld:
@@ -285,7 +285,7 @@ def particles_artdeco(
     # 11. Archivos ópticos LW  (sólo nube)
     # ------------------------------------------------------------------ #
     if bool_lw and bool_cld:
-        dir_lw = base_path / "INPUTS" / str_type / "LW" / f"LW_{fmt_date}" / "config"
+        dir_lw = base_path / "" / str_type / "LW" / f"LW_{fmt_date}" / "config"
 
         for idx, z in enumerate(layers_cld, start=1):
             # λ_lw + canal 0.55 µm (posición λ_sw[3])

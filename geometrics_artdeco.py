@@ -34,7 +34,7 @@ def geometrics_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
     # ----------------------------------------------------------
     # Lectura del archivo template "geometrics.py"
     # ----------------------------------------------------------
-    template_file = os.path.join(path, 'INPUTS', 'templates','geometrics.py')
+    template_file = os.path.join(path,  'templates','geometrics.py')
     with open(template_file, 'r') as file:
         tmp = file.readlines()
     
@@ -59,7 +59,7 @@ def geometrics_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
     # ----------------------------------------------------------
     if bool_sw:
         # Construir el nombre del directorio para SW
-        dir_name = os.path.join(path, 'INPUTS', str_type, 'SW', 'SW_' + date.strftime('%Y%m%d%H'), 'config')
+        dir_name = os.path.join(path,  str_type, 'SW', 'SW_' + date.strftime('%Y%m%d%H'), 'config')
         # Verificar si el directorio existe; si no, crearlo
         if not os.path.exists(dir_name):
             os.makedirs(dir_name, exist_ok=True)
@@ -75,7 +75,7 @@ def geometrics_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
     # ----------------------------------------------------------
     if bool_lw:
         # Construir el nombre del directorio para LW
-        dir_name = os.path.join(path, 'INPUTS', str_type, 'LW', 'LW_' + date.strftime('%Y%m%d%H'), 'config')
+        dir_name = os.path.join(path,  str_type, 'LW', 'LW_' + date.strftime('%Y%m%d%H'), 'config')
         # Verificar si el directorio existe; si no, crearlo
         if not os.path.exists(dir_name):
             os.makedirs(dir_name, exist_ok=True)

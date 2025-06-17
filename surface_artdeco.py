@@ -60,7 +60,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     #############################################
     # 2. Lectura del archivo plantilla "surface.py"
     #############################################
-    template_path = os.path.join(path, "INPUTS", "templates","surface.py")
+    template_path = os.path.join(path,  "templates","surface.py")
     with open(template_path, "r") as file:
         # Se lee todo el contenido y se almacena en una lista de líneas
         template_lines = file.readlines()
@@ -76,7 +76,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
 
 
     # Buscamos el primer archivo que contenga 'NOAA20' y extensión .nc en el directorio 'path'
-    nc_files = glob.glob(os.path.join(path,"INPUTS","resources","NOAA20.nc"))
+    nc_files = glob.glob(os.path.join(path,"resources","NOAA20.nc"))
     if not nc_files:
         raise FileNotFoundError("No se encontró ningún archivo NOAA20.nc en la ruta indicada.")
     
@@ -157,7 +157,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     #############################################
     if bool_sw:
         # Definición de la ruta de destino para archivos SW
-        sw_dir = os.path.join(path, "INPUTS", str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config")
+        sw_dir = os.path.join(path,  str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config")
         os.makedirs(sw_dir, exist_ok=True)  # Crear directorio si no existe
         
         # Copia de la plantilla y modificación de líneas específicas:
@@ -176,7 +176,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     #############################################
     if bool_lw:
         # Definición de la ruta de destino para archivos LW
-        lw_dir = os.path.join(path, "INPUTS", str_type, "LW", "LW_" + date.strftime("%Y%m%d%H"), "config")
+        lw_dir = os.path.join(path,  str_type, "LW", "LW_" + date.strftime("%Y%m%d%H"), "config")
         os.makedirs(lw_dir, exist_ok=True)
         
         # Modificación de la plantilla para LW:
@@ -195,7 +195,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     #############################################
     if bool_sw:
         # Buscar el archivo que contenga 'AERONET_INVERSION_L15' en su nombre
-        aeronet_files = glob.glob(os.path.join(path, "INPUTS","resources","*AERONET_INVERSION_L15*"))
+        aeronet_files = glob.glob(os.path.join(path, "resources","*AERONET_INVERSION_L15*"))
         print(path)
         if not aeronet_files:
             raise FileNotFoundError("No se encontró ningún archivo AERONET_INVERSION_L15 en la ruta indicada.")
@@ -234,7 +234,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         
         # Definir la ruta de salida para el archivo de albedo SW
         alb_file_name = "surfalb_sw_" + date.strftime("%Y%m%d%H") + ".dat"
-        alb_file_path = os.path.join(path, "INPUTS", str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config", alb_file_name)
+        alb_file_path = os.path.join(path,  str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config", alb_file_name)
         os.makedirs(os.path.dirname(alb_file_path), exist_ok=True)
         
         # Apertura y escritura del archivo de albedo

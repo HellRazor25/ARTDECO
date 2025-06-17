@@ -12,7 +12,7 @@ from prop_rad_aer_artdeco import prop_rad_aer_artdeco
 from particles_artdeco import particles_artdeco
 
 # Definición de variables
-path = r'C:\Users\ferna\Desktop\ARTDECO - FERNANDO'
+path = os.path.abspath("INPUTS")
 min_wvl = 0.350
 max_wvl = 0.408
 v_date = datetime(2025, 2, 3, 12, 0, 0)

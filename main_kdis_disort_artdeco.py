@@ -19,7 +19,7 @@ def main_kdis_disort_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, b
         str_type = "GAS"
 
     # Ruta de la plantilla main.py
-    main_template_path = os.path.join(path, "INPUTS", "templates","main.py")
+    main_template_path = os.path.join(path,  "templates","main.py")
     with open(main_template_path, "r") as f:
         tmp = f.readlines()
 
@@ -35,11 +35,11 @@ def main_kdis_disort_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, b
 
     # Procesar dominio SW si bool_sw es True
     if bool_sw:
-        sw_dir = os.path.join(path,"INPUTS",str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config")
+        sw_dir = os.path.join(path,str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config")
         os.makedirs(sw_dir, exist_ok=True)
         
         # Copiar disort.py en el directorio SW
-        dir_origin = os.path.join(path, "INPUTS","templates")
+        dir_origin = os.path.join(path, "templates")
         shutil.copy(os.path.join(dir_origin, "disort.py"), os.path.join(sw_dir, "disort.py"))
         
         # Actualizar la plantilla para SW y escribir el archivo main.py
@@ -50,11 +50,11 @@ def main_kdis_disort_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, b
 
     # Procesar dominio LW si bool_lw es True
     if bool_lw:
-        lw_dir = os.path.join(path,"INPUTS",str_type, "LW", "LW_" + date.strftime("%Y%m%d%H"), "config")
+        lw_dir = os.path.join(path,str_type, "LW", "LW_" + date.strftime("%Y%m%d%H"), "config")
         os.makedirs(lw_dir, exist_ok=True)
         
         # Copiar disort.py en el directorio LW
-        dir_origin = os.path.join(path, "INPUTS","templates")
+        dir_origin = os.path.join(path, "templates")
         shutil.copy(os.path.join(dir_origin, "disort.py"), os.path.join(lw_dir, "disort.py"))
         
         # Actualizar la plantilla para LW y escribir el archivo main.py
@@ -64,7 +64,7 @@ def main_kdis_disort_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, b
             f.writelines(tmp_lw)
 
     # Modificación del archivo kdis.py
-    kdis_template_path = os.path.join(path, "INPUTS", "templates","kdis.py")
+    kdis_template_path = os.path.join(path,  "templates","kdis.py")
     with open(kdis_template_path, "r") as f:
         tmp_kdis = f.readlines()
 
@@ -88,9 +88,9 @@ def main_kdis_disort_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, b
     elif bool_lw:
         kdis_dir = lw_dir
     else:
-        kdis_dir = os.path.join(path,"INPUTS",str_type)
+        kdis_dir = os.path.join(path,str_type)
     
-    kdis_path = os.path.join(path,"INPUTS",kdis_dir, "kdis.py")
+    kdis_path = os.path.join(path,kdis_dir, "kdis.py")
     print("Este es el directorio", kdis_dir)
     print("Este es el directorio", kdis_path)
     with open(kdis_path, "w") as f:

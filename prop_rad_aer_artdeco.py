@@ -30,21 +30,21 @@ def prop_rad_aer_artdeco(path: str, date: datetime):
     # 1. Perfil vertical y longitudes de onda de ARTDECO
     # ------------------------------------------------------------------ #
     z_artdeco_sw = pd.read_csv(
-        os.path.join(path, "INPUTS", "resources", "z_p_ARTDECO_SW.txt"),
-        delim_whitespace=True, header=None
-    )[0].to_numpy(dtype=float)                                      # km
+        os.path.join(path, "resources", "z_p_ARTDECO_SW.txt"),
+        sep=r'\s+', header=None
+    ).iloc[:, 0].to_numpy(dtype=float)  # km
 
     lambda_artdeco_sw = pd.read_csv(
-        os.path.join(path, "INPUTS", "resources", "lambda_ARTDECO_SW.txt"),
-        delim_whitespace=True, header=None
-    )[0].to_numpy(dtype=float)                                      # µm
+        os.path.join(path, "resources", "lambda_ARTDECO_SW.txt"),
+        sep=r'\s+', header=None
+    ).iloc[:, 0].to_numpy(dtype=float)  # µm
     M = lambda_artdeco_sw.size
 
     # ------------------------------------------------------------------ #
     # 2. Lectura de fichero AERONET (Level‑15, inversión)
     # ------------------------------------------------------------------ #
     aeronet_files = glob.glob(os.path.join(
-        path, "INPUTS", "resources", "*AERONET_INVERSION_L15*"))
+        path,  "resources", "*AERONET_INVERSION_L15*"))
     if not aeronet_files:
         raise FileNotFoundError("No se encontró *AERONET_INVERSION_L15* en INPUTS/resources")
     aeronet_file = aeronet_files[0]
@@ -146,7 +146,7 @@ def prop_rad_aer_artdeco(path: str, date: datetime):
     # ------------------------------------------------------------------ #
     # 5. Lectura del producto MPLNET (extinction)
     # ------------------------------------------------------------------ #
-    nc_files = glob.glob(os.path.join(path, "INPUTS", "resources", "*prove*"))
+    nc_files = glob.glob(os.path.join(path,  "resources", "*prove*"))
     if not nc_files:
         raise FileNotFoundError("No se encontró ningún netCDF de MPLNET.")
     nc_file = nc_files[0]
