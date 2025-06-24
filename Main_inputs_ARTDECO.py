@@ -16,7 +16,6 @@ from prop_rad_cirrus_artdeco import prop_rad_cirrus_artdeco
 from prop_rad_aer_artdeco import prop_rad_aer_artdeco
 from particles_artdeco import particles_artdeco
 
-
 # GUI Logic
 def show_selections():
     # Step 1: Get checkbox states
@@ -93,18 +92,36 @@ def show_selections():
 
     particles_artdeco(path,v_date, bool_cld, bool_aer, bool_sw, bool_lw, prop_cld, prop_aer)
 
-def on_month_year_change(*args):
-    m = months.index(month_var.get()) + 1
-    y = int(year_var.get())
-    new_date = date(y, m, 1)
-    calendar.selection_set(new_date)
-    calendar.see(new_date)
+def resize_bg(event):
+    global bg_image, bg_photo
 
-def on_calendar_nav(event=None):
-    m, y = calendar.get_displayed_month()
-    month_var.set(months[m - 1])
-    year_var.set(str(y))
+    new_width = event.width
+    new_height = event.height
+    x_center = new_width // 2
 
+    # Resize and update background
+    resized_bg = bg_image.resize((new_width, new_height), Image.Resampling.LANCZOS)
+    bg_photo = ImageTk.PhotoImage(resized_bg)
+    canvas.itemconfig(bg_image_id, image=bg_photo)
+
+    # Reposition logo (top-right with margin)
+    canvas.coords(logo_image_id, new_width - 10, 10)
+
+    # Stack checkboxes
+    start_y = 30
+    spacing = 25
+    for i, cb_id in enumerate(checkbox_ids):
+        canvas.coords(cb_id, x_center, start_y + i * spacing)
+
+    # Reposition calendar under checkboxes
+    total_cb_height = start_y + len(checkbox_ids) * spacing
+    canvas.coords(calendar_id, x_center, total_cb_height + 20)
+
+    # Use actual calendar bounding box to place submit button
+    bbox = canvas.bbox(calendar_id)
+    if bbox:
+        _, _, _, calendar_bottom = bbox
+        canvas.coords(submit_id, x_center, calendar_bottom + 20)
 
 # Variables
 path = os.path.abspath("INPUTS")
@@ -113,21 +130,29 @@ max_wvl = 0.408
 lat_place = 41.38
 lon_place = 2.11
 BACKGROUND_PATH = "006_Tibidabo.png"
+LOGO_PATH = "EETAC.png"
 
 # GUI Setup
 root = tk.Tk()
 root.title("ARTDECO")
-root.geometry("300x450")
+root.minsize(500, 500)
 
 # Canvas base
-canvas = tk.Canvas(root, width=300, height=450)
+canvas = tk.Canvas(root, width=500, height=500)
 canvas.pack(fill="both", expand=True)
 
 # Background image
-bg_image = Image.open(BACKGROUND_PATH).resize((300, 450), Image.Resampling.LANCZOS)
+bg_image = Image.open(BACKGROUND_PATH).resize((500, 500), Image.Resampling.LANCZOS)
+logo_image = Image.open(LOGO_PATH).resize((150, 150), Image.Resampling.LANCZOS)
+
 bg_photo = ImageTk.PhotoImage(bg_image)
-canvas.create_image(0, 0, anchor='nw', image=bg_photo)
+logo_photo = ImageTk.PhotoImage(logo_image)
+# canvas.create_image(0, 0, anchor='nw', image=bg_photo)
+bg_image_id = canvas.create_image(0, 0, anchor='nw', image=bg_photo)
+logo_image_id = canvas.create_image(0, 0, anchor='ne', image=logo_photo)
+
 root.bg_photo = bg_photo  # prevent garbage collection
+root.logo_photo = logo_photo
 
 # Checkboxes
 bool_cld_check = tk.BooleanVar()
@@ -142,15 +167,16 @@ checkboxes = [
     tk.Checkbutton(root, text="LW", variable=bool_lw_check)
 ]
 
+checkbox_ids = []
 for i, cb in enumerate(checkboxes):
-    canvas.create_window(20, 20 + i * 25, anchor='nw', window=cb)
+    checkbox_ids.append(canvas.create_window(150, 20 + i * 25, anchor='n', window=cb))  # Centered at x=150
 
 # Calendar widget
 calendar = Calendar(root, selectmode='day',
                     year=date.today().year,
                     month=date.today().month,
                     day=date.today().day)
-canvas.create_window(20, 130, anchor='nw', window=calendar)
+calendar_id = canvas.create_window(150, 140, anchor='n', window=calendar)
 
 # Result label
 result_label = tk.Label(root, text="", wraplength=250)
@@ -158,26 +184,9 @@ canvas.create_window(20, 310, anchor='nw', window=result_label)
 
 # Submit button
 submit_btn = tk.Button(root, text="Submit", command=show_selections)
-canvas.create_window(110, 340, anchor='nw', window=submit_btn)
+submit_id = canvas.create_window(150, 400, anchor='n', window=submit_btn)
 
-# Month and Year combo
-months = [date(2000, i, 1).strftime('%B') for i in range(1, 13)]
-years = [str(y) for y in range(2000, 2031)]
-
-month_var = tk.StringVar()
-year_var = tk.StringVar()
-
-cmb_month = ttk.Combobox(root, values=months, textvariable=month_var, state='readonly', width=9)
-cmb_year = ttk.Combobox(root, values=years, textvariable=year_var, state='readonly', width=5)
-
-canvas.create_window(60, 60, anchor='nw', window=cmb_month)
-canvas.create_window(180, 60, anchor='nw', window=cmb_year)
-
-# Bindings
-on_calendar_nav()
-month_var.trace_add('write', on_month_year_change)
-year_var.trace_add('write', on_month_year_change)
-calendar.bind("<<CalendarMonthChanged>>", lambda e: on_calendar_nav())
+canvas.bind("<Configure>", resize_bg)
 
 # Start app
 root.mainloop()
