@@ -6,6 +6,7 @@ import glob
 import pandas as pd
 from netCDF4 import Dataset
 from scipy.interpolate import interp1d
+from radiosoun import radiosound
 
 def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place):
     """
