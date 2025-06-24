@@ -6,7 +6,7 @@ import glob
 import pandas as pd
 from netCDF4 import Dataset
 from scipy.interpolate import interp1d
-from radiosoun import radiosound
+from radiosoun import radiosoun
 
 def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place):
     """
@@ -290,21 +290,17 @@ def reading_rs(date, path):
     
         
     print("--------------------")
+    print("Este es date que se envía: ",date)
     print("Este es el path que se envía: ",path)
     print("Este es el month que se envía: ",month_str)
     print("Este es el year_str que se envía: ",year_str)
     print("Este es el pattern que se envía: ",pattern)          
     print("--------------------")
     
-    
-    
-    rs_files = glob.glob(pattern)
-
-    if not rs_files:
-        raise FileNotFoundError(f"No se encontró archivo de radiosondeo con el patrón: {pattern}")
-    rs_file = rs_files[0]
+    rs_files= radiosoun(date)
+    # rs_file = rs_files[0]
     # Se asume un archivo delimitado por tabulaciones, saltando la primera línea
-    df_rs = pd.read_csv(rs_file, delimiter='\t', skiprows=1, header=None)
+    df_rs = pd.read_csv(rs_files, delimiter='\t', skiprows=1, header=None)
     # Se extraen las columnas 2, 3, 4 y 5 (índices 1, 2, 3, 4) y se convierte la temperatura a Kelvin
     data_rs = df_rs.iloc[:, [1, 2, 3, 4]].to_numpy()
     data_rs[:, 2] = data_rs[:, 2] + 273.15
