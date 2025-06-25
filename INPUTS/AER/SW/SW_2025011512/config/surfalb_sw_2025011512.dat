@@ -1,0 +1,12 @@
+#
+# Surface albedo :
+#
+# Number of sampled values :
+5
+# wavelength        albedo
+#  (microns)
+0.3000 	 0.0585
+0.4400 	 0.0585
+0.6750 	 0.1119
+0.8700 	 0.2239
+1.0200 	 0.2307

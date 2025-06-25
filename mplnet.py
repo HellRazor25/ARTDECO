@@ -1,73 +1,127 @@
-import requests
-import os
+# mplnet_downloader.py  (versión revisada)
+from __future__ import annotations
+import zipfile
+from datetime import datetime, timedelta, date
+from pathlib import Path
+from typing import Union, List
 
-# Base URL para las descargas
-           #https://mplnet.gsfc.nasa.gov/download?app=download_tool&version=V3&level=L1&product=AER&site=Barcelona&year=2025&month=01&day=01&eyear=2025&emonth=01&eday=04&no_qa=0&no_flags=0&var=aerosol_top
+import requests
+
+
 BASE_URL = "https://mplnet.gsfc.nasa.gov/download"
 
-# Función para solicitar fechas al usuario
-def obtener_fechas():
-    while True:
-        try:
-            sdate = input("Introduce la fecha de inicio (YYYYMMDD): ").strip()
-            edate = input("Introduce la fecha de fin (YYYYMMDD): ").strip()
-            # Validar el formato de las fechas
-            if len(sdate) != 8 or len(edate) != 8 or not sdate.isdigit() or not edate.isdigit():
-                raise ValueError("Formato de fecha inválido. Usa el formato YYYYMMDD.")
-            
-            return sdate, edate
-        except ValueError as e:
-            print(e)
 
+def download_mplnet_range(
+    target_date: Union[str, date],
+    *,
+    site: str = "Barcelona",
+    product: str = "AER",
+    var: str = "aerosol_top",
+    version: str = "V3",
+    level: str = "L1",
+    download_dir: Union[str, Path] = Path("INPUTS/resources"),
+    unzip: bool = True,
+    keep_zip: bool = True,
+) -> Union[Path, List[Path]]:
+    """
+    Descarga el ZIP MPLNET para `target_date` y el día anterior.
+    Si `unzip=True` devuelve *una lista* con las rutas completas de los
+    archivos extraídos.  Si `unzip=False` devuelve la ruta del ZIP.
 
-sdate, edate = obtener_fechas()
-# Obtener fechas del usuario
-year  = int(sdate[0:4])   # año  (YYYY)
-month = int(sdate[4:6])   # mes  (MM)
-day   = int(sdate[6:8]) 
-eyear  = int(edate[0:4])   # año  (YYYY)
-emonth = int(edate[4:6])   # mes  (MM)
-eday   = int(edate[6:8])   # día  (DD)
-# Parámetros para la solicitud
-params = {
-    "app": "download_tool", 
-    "site": "Barcelona",
-    "year": year, # Fecha de inicio proporcionada por el usuario
-    "day": day,
-    "month": month,
-    "eyear": eyear, # Fecha de inicio proporcionada por el usuario
-    "eday": eday,
-    "emonth": emonth,
-    "version": "V3",
-    "level": "L1",
-    "product": "AER",
-    "no_qa": "false",     # Excluir variables de calidad (false = incluir)
-    "no_flags": "false",  # Excluir flags (false = incluir)
-    "var": "aerosol_top"  # Variable específica a descargar
-}
+    Parameters
+    ----------
+    target_date : str | date | datetime
+        Fecha objetivo (YYYYMMDD).
+    download_dir : str | Path
+        Carpeta base para guardar el ZIP y los archivos extraídos.
+    keep_zip : bool
+        Si `False`, elimina el ZIP tras la extracción.
 
-# Directorio donde guardar los archivos
-download_dir = "mplnet_downloads"
-os.makedirs(download_dir, exist_ok=True)
+    Returns
+    -------
+    Path | list[Path]
+        • `unzip=True`  →  lista de Path (archivos dentro del ZIP).  
+        • `unzip=False` →  Path al ZIP descargado.
+    """
+    # ------------------------------------------------------------------
+    # 1. Validación / normalización de la fecha
+    # ------------------------------------------------------------------
+    if isinstance(target_date, str):
+        if len(target_date) != 8 or not target_date.isdigit():
+            raise ValueError("La fecha debe tener formato 'YYYYMMDD'.")
+        target_date = datetime.strptime(target_date, "%Y%m%d").date()
+    elif isinstance(target_date, datetime):
+        target_date = target_date.date()
+    elif not isinstance(target_date, date):
+        raise TypeError("target_date debe ser str, datetime o date.")
 
-# Realizar la solicitud GET
-print(f"Realizando la solicitud...{BASE_URL}")
-response = requests.get(BASE_URL, params=params)
+    start_date = target_date - timedelta(days=1)
 
-if response.status_code == 200:
-    # Extraer el nombre del archivo del encabezado Content-Disposition si está presente
-    content_disposition = response.headers.get('Content-Disposition')
-    if content_disposition:
-        filename = content_disposition.split("filename=")[-1].strip('"')
-    else:
-        # Si no hay Content-Disposition, usar un nombre genérico
-        filename = f"mplnet_data_{params['sdate']}_to_{params['edate']}.zip"
+    # ------------------------------------------------------------------
+    # 2. Parámetros de la query
+    # ------------------------------------------------------------------
+    params = {
+        "app": "download_tool",
+        "site": site,
+        "year":  start_date.year,
+        "month": start_date.month,
+        "day":   start_date.day,
+        "eyear":  target_date.year,
+        "emonth": target_date.month,
+        "eday":   target_date.day,
+        "version": version,
+        "level": level,
+        "product": product,
+        "no_qa": "false",
+        "no_flags": "false",
+        "var": var,
+    }
 
-    file_path = os.path.join(download_dir, filename)
+    # ------------------------------------------------------------------
+    # 3. Descarga del ZIP
+    # ------------------------------------------------------------------
+    download_dir = Path(download_dir)
+    download_dir.mkdir(parents=True, exist_ok=True)
 
-    # Guardar el contenido del archivo
-    with open(file_path, 'wb') as file:
-        file.write(response.content)
-    print(f"Archivo descargado correctamente: {file_path}")
-else:
-    print(f"Error al descargar los datos. Código de estado: {response.status_code}")
+    print(f"↓  Solicitando datos MPLNET ({start_date} → {target_date})…")
+    response = requests.get(BASE_URL, params=params, stream=True, timeout=120)
+    response.raise_for_status()
+
+    # Nombre del ZIP (header o fallback)
+    cd = response.headers.get("Content-Disposition", "")
+    filename = (
+        cd.split("filename=")[-1].strip('"')
+        if "filename=" in cd
+        else f"mplnet_{site}_{start_date:%Y%m%d}-{target_date:%Y%m%d}.zip"
+    )
+    zip_path = download_dir / filename
+
+    # Guardar a disco
+    with open(zip_path, "wb") as f:
+        for chunk in response.iter_content(chunk_size=8192):
+            f.write(chunk)
+    print(f"✓ ZIP descargado: {zip_path}")
+
+    # ------------------------------------------------------------------
+    # 4. Descompresión (si procede) y retorno de *paths*
+    # ------------------------------------------------------------------
+    if not unzip:
+        return zip_path
+
+    extract_dir = zip_path.with_suffix("")          # Ej.: xxx.zip → xxx
+    print(f"⇢  Extrayendo en {extract_dir} …")
+
+    with zipfile.ZipFile(zip_path) as zf:
+        members = [
+            m for m in zf.namelist() if not m.endswith("/")  # sólo archivos
+        ]
+        zf.extractall(extract_dir)
+
+    print("✓ Extracción completada.")
+
+    if not keep_zip:
+        zip_path.unlink(missing_ok=True)
+
+    # Construir lista de rutas completas de los archivos extraídos
+    extracted_files = [extract_dir / m for m in members]
+    return extracted_files

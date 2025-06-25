@@ -2,7 +2,7 @@
 import os
 import glob
 from datetime import datetime, timedelta
-
+from mplnet import download_mplnet_range
 import numpy as np
 import pandas as pd
 from netCDF4 import Dataset
@@ -146,6 +146,11 @@ def prop_rad_aer_artdeco(path: str, date: datetime):
     # ------------------------------------------------------------------ #
     # 5. Lectura del producto MPLNET (extinction)
     # ------------------------------------------------------------------ #
+    nc1_files_mplnet = download_mplnet_range(date)
+    print("Archivos extraídos:")
+    for p in nc1_files_mplnet:
+        print(" •", p)
+    print(f"MPLNET path files: {nc1_files_mplnet[0]}")
     nc_files = glob.glob(os.path.join(path,  "resources", "*prove*"))
     if not nc_files:
         raise FileNotFoundError("No se encontró ningún netCDF de MPLNET.")

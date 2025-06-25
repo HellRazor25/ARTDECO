@@ -223,4 +223,82 @@ def particles_artdeco(
         _write_text(dir_sw / "particles.py", tmp_sw)
 
     if bool_lw and tmp_lw:
-        dir_lw = base
+        dir_lw = base_path / "INPUTS" / str_type / "LW" / f"LW_{fmt_date}" / "config"
+        _write_text(dir_lw / "particles.py", tmp_lw)
+
+    # ------------------------------------------------------------------ #
+    # 9. Plantilla común de archivos ópticos (*opt_X.dat*)
+    # ------------------------------------------------------------------ #
+    opt_template_lines = _read_template(base_path / "INPUTS/opt_X.dat")
+
+    def _write_opt(
+        directory: Path,
+        file_name: str,
+        wavelengths: np.ndarray,
+        ext: np.ndarray,
+        ssa_: np.ndarray,
+        asy_: np.ndarray,
+    ) -> None:
+        lines      = opt_template_lines.copy()
+        lines[10]  = str(len(wavelengths))          # línea 11 en MATLAB → idx 10
+
+        for i, wav in enumerate(wavelengths, start=1):
+            lines[10 + i] = (
+                f"    {wav:.6e}    190     {ext[i-1]:.6e}     "
+                f"{ssa_[i-1]:.6e}    {asy_[i-1]:.6e}"
+            )
+        _write_text(directory / file_name, lines)
+
+    # ------------------------------------------------------------------ #
+    # 10. Archivos ópticos SW
+    # ------------------------------------------------------------------ #
+    if bool_sw:
+        dir_sw = base_path / "INPUTS" / str_type / "SW" / f"SW_{fmt_date}" / "config"
+
+        # nube
+        if bool_cld:
+            for idx, z in enumerate(layers_cld, start=1):
+                _write_opt(
+                    dir_sw,
+                    f"opt_{fmt_date}_{idx}_cld_sw.dat",
+                    λ_sw,
+                    m_ext[z],
+                    m_ssa[z],
+                    m_asy[z],
+                )
+
+        # aerosol
+        if bool_aer:
+            for idx, z in enumerate(layers_aer_sw, start=1):
+                dz = z_artdeco_sw[idx] - z_artdeco_sw[idx - 1 if idx > 1 else 0]
+                ext_layer = aer_interp[1] / (dz * 1e3)        # [m⁻¹]
+                _write_opt(
+                    dir_sw,
+                    f"opt_{fmt_date}_{idx}_aer_sw.dat",
+                    aer_interp[0],
+                    ext_layer,
+                    aer_interp[2],
+                    aer_interp[3],
+                )
+
+    # ------------------------------------------------------------------ #
+    # 11. Archivos ópticos LW  (sólo nube)
+    # ------------------------------------------------------------------ #
+    if bool_lw and bool_cld:
+        dir_lw = base_path / "INPUTS" / str_type / "LW" / f"LW_{fmt_date}" / "config"
+
+        for idx, z in enumerate(layers_cld, start=1):
+            # λ_lw + canal 0.55 µm (posición λ_sw[3])
+            wavs = np.insert(λ_lw, 0, λ_sw[3])
+            ext  = np.insert(m_ext[z, 7:], 0, m_ext[z, 3])
+            ssa_ = np.insert(m_ssa[z, 7:], 0, m_ssa[z, 3])
+            asy_ = np.insert(m_asy[z, 7:], 0, m_asy[z, 3])
+
+            _write_opt(
+                dir_lw,
+                f"opt_{fmt_date}_cld_case_lw.dat",
+                wavs,
+                ext,
+                ssa_,
+                asy_,
+            )
