@@ -1,14 +1,72 @@
-import os
+# main_kdis_disort_artdeco.py
+"""
+Función que genera los ficheros main.py / kdis.py / disort.py para ARTDECO
+en los rangos SW-LW.
+
+Autor original (MATLAB): Cristina Gil Díaz
+Traducción a Python: 2025-06-24
+
+Parámetros
+----------
+base_path : str | pathlib.Path
+    Ruta al directorio raíz que contiene la carpeta INPUTS.
+min_wvl, max_wvl : float
+    Longitudes de onda mínima y máxima (micras).
+date : datetime.datetime
+    Fecha/hora que formará parte del nombre de la campaña.
+bool_cld, bool_aer : bool
+    Indican si la escena atmosférica contiene nubes y/o aerosoles.
+bool_sw, bool_lw : bool
+    Indican si se generan ficheros para simulación en SW y/o LW.
+
+Esta función no devuelve nada; crea directorios y escribe ficheros.
+"""
+
+from __future__ import annotations
 import shutil
+from datetime import datetime
+from pathlib import Path
 
 
-"""
-    Crea los archivos main.py, kdis.py y disort.py para la simulación ARTDECO en los dominios SW y LW.
+def _read_template(path: Path) -> list[str]:
+    """Lee un fichero de plantilla y devuelve la lista de líneas."""
+    return path.read_text(encoding="utf-8").splitlines()
 
-"""
-def main_kdis_disort_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, bool_lw):
 
-    # Determinar el tipo de escena atmosférica
+def _write_file(path: Path, lines: list[str]) -> None:
+    """Escribe todas las líneas en path (añade \n)."""
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def _replace_line(
+    lines: list[str], starts_with: str, new_line: str, fallback_idx: int | None = None
+) -> None:
+    """
+    Sustituye la línea que comienza con `starts_with` por `new_line`.
+    Si no se encuentra, usa fallback_idx (mismo comportamiento que el MATLAB original
+    donde se empleaban índices absolutos).
+    """
+    for i, line in enumerate(lines):
+        if line.strip().startswith(starts_with):
+            lines[i] = new_line
+            return
+    if fallback_idx is not None and 0 <= fallback_idx < len(lines):
+        lines[fallback_idx] = new_line
+
+
+def main_kdis_disort_artdeco(
+    base_path: str | Path,
+    min_wvl: float,
+    max_wvl: float,
+    date: datetime,
+    bool_cld: bool,
+    bool_aer: bool,
+    bool_sw: bool,
+    bool_lw: bool,
+) -> None:
+    base_path = Path(base_path)
+
+    # 1. Tipo de escena atmosférica
     if bool_cld and bool_aer:
         str_type = "GAC"
     elif bool_cld and not bool_aer:
@@ -18,80 +76,77 @@ def main_kdis_disort_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, b
     else:
         str_type = "GAS"
 
-    # Ruta de la plantilla main.py
-    main_template_path = os.path.join(path,  "templates","main.py")
-    with open(main_template_path, "r") as f:
-        tmp = f.readlines()
+    # 2. Plantilla para main.py
+    main_template_path = base_path  / "templates" / "main.py"
+    main_template_lines = _read_template(main_template_path)
 
-    # Función para actualizar la plantilla según el dominio (SW o LW)
-    def update_main_template(tmp_lines, domain):
-        # En MATLAB se modifica la línea 7 (1-indexed) -> índice 6 en Python:
-        tmp_lines[6] = "With_particles = True\n" if (bool_cld or bool_aer) else "With_particles = False\n"
-        # Línea 39 (índice 38): Prefix_of_input_files
-        tmp_lines[38] = 'Prefix_of_input_files = "' + f'{str_type}/{domain}/{domain}_{date.strftime("%Y%m%d%H")}"\n'
-        # Línea 51 (índice 50): Output_directory
-        tmp_lines[50] = 'Output_directory = "' + f'{str_type}/{domain}/{domain}_{date.strftime("%Y%m%d%H")}"\n'
-        return tmp_lines
+    # 3. Bucle para SW y LW (evitamos repetir código)
+    for band, band_flag in (("SW", bool_sw), ("LW", bool_lw)):
+        if not band_flag:
+            continue
 
-    # Procesar dominio SW si bool_sw es True
-    if bool_sw:
-        sw_dir = os.path.join(path,str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config")
-        os.makedirs(sw_dir, exist_ok=True)
-        
-        # Copiar disort.py en el directorio SW
-        dir_origin = os.path.join(path, "templates")
-        shutil.copy(os.path.join(dir_origin, "disort.py"), os.path.join(sw_dir, "disort.py"))
-        
-        # Actualizar la plantilla para SW y escribir el archivo main.py
-        tmp_sw = update_main_template(tmp.copy(), "SW")
-        sw_main_path = os.path.join(sw_dir, "main.py")
-        with open(sw_main_path, "w") as f:
-            f.writelines(tmp_sw)
+        # 3.1. Directorio de destino (…/str_type/SW|LW/SW_yyyymmddhh/config)
+        campaign = f"{band}_{date:%Y%m%d%H}"
+        dest_dir = (
+            base_path / str_type / band / campaign / "config"
+        )
+        dest_dir.mkdir(parents=True, exist_ok=True)
 
-    # Procesar dominio LW si bool_lw es True
-    if bool_lw:
-        lw_dir = os.path.join(path,str_type, "LW", "LW_" + date.strftime("%Y%m%d%H"), "config")
-        os.makedirs(lw_dir, exist_ok=True)
-        
-        # Copiar disort.py en el directorio LW
-        dir_origin = os.path.join(path, "templates")
-        shutil.copy(os.path.join(dir_origin, "disort.py"), os.path.join(lw_dir, "disort.py"))
-        
-        # Actualizar la plantilla para LW y escribir el archivo main.py
-        tmp_lw = update_main_template(tmp.copy(), "LW")
-        lw_main_path = os.path.join(lw_dir, "main.py")
-        with open(lw_main_path, "w") as f:
-            f.writelines(tmp_lw)
+        # 3.2. Copiar disort.py
+        shutil.copy2(
+            base_path / "templates" / "disort.py",
+            dest_dir / "disort.py",
+        )
 
-    # Modificación del archivo kdis.py
-    kdis_template_path = os.path.join(path,  "templates","kdis.py")
-    with open(kdis_template_path, "r") as f:
-        tmp_kdis = f.readlines()
+        # 3.3. Personalizar main.py
+        lines = main_template_lines.copy()  # partimos siempre de la plantilla original
 
-    # Seleccionar el modelo de k-distribution según el dominio (SW o LW)
+        _replace_line(
+            lines,
+            "With_particles",
+            f'With_particles = {bool(bool_cld or bool_aer)}',
+            fallback_idx=6,  # línea 7 en MATLAB (0-based aquí)
+        )
+        _replace_line(
+            lines,
+            "Prefix_of_input_files",
+            f'Prefix_of_input_files = "{str_type}/{band}/{campaign}"',
+            fallback_idx=38,  # línea 39 en MATLAB
+        )
+        _replace_line(
+            lines,
+            "Output_directory",
+            f'Output_directory = "{str_type}/{band}/{campaign}"',
+            fallback_idx=50,  # línea 51 en MATLAB
+        )
+
+        _write_file(dest_dir / "main.py", lines)
+
+    # 4. Plantilla y personalización de kdis.py
+    #    Se escribe en el último dest_dir calculado (igual que en el MATLAB original).
+    #    Si sólo se ha creado SW, ése será el destino; si sólo LW, idem.
+    #    Si se crean ambos, el fichero termina en LW_…/config.
+    kdis_template_path = base_path / "templates" / "kdis.py"
+    kdis_lines = _read_template(kdis_template_path)
+
     k_dis_model = '"gamesw_1"' if bool_sw else '"gamelw_1"'
+    _replace_line(
+        kdis_lines,
+        "K_distribution_parameterization",
+        f"K_distribution_parameterization = {k_dis_model}",
+        fallback_idx=9,  # línea 10 MATLAB
+    )
+    _replace_line(
+        kdis_lines,
+        "Wavelength_start",
+        f"Wavelength_start = {min_wvl:.3f}",
+        fallback_idx=29,
+    )
+    _replace_line(
+        kdis_lines,
+        "Wavelength_end",
+        f"Wavelength_end = {max_wvl:.3f}",
+        fallback_idx=30,
+    )
 
-    print("Este es el kdismodel: ",k_dis_model)
-
-    # Actualización de la plantilla kdis.py:
-    # Línea 10 (índice 9): K_distribution_parameterization
-    tmp_kdis[9] = "K_distribution_parameterization = " + k_dis_model + "\n"
-    # Línea 30 (índice 29): Wavelength_start
-    tmp_kdis[29] = "Wavelength_start = " + f"{min_wvl:.3f}" + "\n"
-    # Línea 31 (índice 30): Wavelength_end
-    tmp_kdis[30] = "Wavelength_end = " + f"{max_wvl:.3f}" + "\n"
-
-    # Determinar el directorio donde escribir kdis.py:
-    # Se utiliza el directorio SW si bool_sw es True; de lo contrario, se usa LW
-    if bool_sw:
-        kdis_dir = sw_dir
-    elif bool_lw:
-        kdis_dir = lw_dir
-    else:
-        kdis_dir = os.path.join(path,str_type)
-    
-    kdis_path = os.path.join(path,kdis_dir, "kdis.py")
-    print("Este es el directorio", kdis_dir)
-    print("Este es el directorio", kdis_path)
-    with open(kdis_path, "w") as f:
-        f.writelines(tmp_kdis)
+    _write_file(dest_dir / "kdis.py", kdis_lines)
