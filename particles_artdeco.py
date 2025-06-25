@@ -229,7 +229,7 @@ def particles_artdeco(
     # ------------------------------------------------------------------ #
     # 9. Plantilla común de archivos ópticos (*opt_X.dat*)
     # ------------------------------------------------------------------ #
-    opt_template_lines = _read_template(base_path / "INPUTS/opt_X.dat")
+    opt_template_lines = _read_template(base_path / "opt_X.dat")
 
     def _write_opt(
         directory: Path,
@@ -241,7 +241,8 @@ def particles_artdeco(
     ) -> None:
         lines      = opt_template_lines.copy()
         lines[10]  = str(len(wavelengths))          # línea 11 en MATLAB → idx 10
-
+        print("Longitud de lines:", len(lines))
+        print("Número de longitudes de onda:", len(wavelengths))
         for i, wav in enumerate(wavelengths, start=1):
             lines[10 + i] = (
                 f"    {wav:.6e}    190     {ext[i-1]:.6e}     "
