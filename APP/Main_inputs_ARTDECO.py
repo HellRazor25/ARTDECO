@@ -29,8 +29,8 @@ def show_selections():
     v_date = datetime.strptime(selected_date, "%m/%d/%y").replace(hour=12)
 
     # Step 3: Update GUI with result
-    result = f"Checkboxes: {[bool_cld, bool_aer, bool_sw, bool_lw]}\nSelected Date: {v_date}"
-    result_label.config(text=result)
+    # result = f"Checkboxes: {[bool_cld, bool_aer, bool_sw, bool_lw]}\nSelected Date: {v_date}"
+    # result_label.config(text=result)
 
     # Ejecución de funciones
 
@@ -176,11 +176,11 @@ calendar = Calendar(root, selectmode='day',
                     year=date.today().year,
                     month=date.today().month,
                     day=date.today().day)
-calendar_id = canvas.create_window(150, 140, anchor='n', window=calendar)
+calendar_id = canvas.create_window(165, 140, anchor='n', window=calendar)
 
-# Result label
-result_label = tk.Label(root, text="", wraplength=250)
-canvas.create_window(20, 310, anchor='nw', window=result_label)
+# # Result label
+# result_label = tk.Label(root, text="", wraplength=250)
+# canvas.create_window(20, 310, anchor='nw', window=result_label)
 
 # Submit button
 submit_btn = tk.Button(root, text="Submit", command=show_selections)
