@@ -10,6 +10,7 @@ COPY APP requirements.txt .
 
 # Download Package Information and install dependencies
 RUN apt-get update -y && \
+    apt-get install -y xauth && \
     apt-get install -y python3-tk tk sudo && \
     rm -rf /var/lib/apt/lists/* && \ 
     pip install --no-cache-dir -r requirements.txt
