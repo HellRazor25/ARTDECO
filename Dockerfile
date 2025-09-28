@@ -5,8 +5,9 @@ FROM python:3.12
 USER $USERNAME
 
 # Set working directory and copy app
-WORKDIR /app
-COPY APP requirements.txt .
+WORKDIR /APP
+COPY APP/ .
+COPY requirements.txt .
 
 # Download Package Information and install dependencies
 RUN apt-get update -y && \
