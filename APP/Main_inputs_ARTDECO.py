@@ -15,82 +15,231 @@ from geometrics_artdeco import geometrics_artdeco
 from prop_rad_cirrus_artdeco import prop_rad_cirrus_artdeco
 from prop_rad_aer_artdeco import prop_rad_aer_artdeco
 from particles_artdeco import particles_artdeco
+from tkinter import messagebox
+
+
+def build_scene_code(bool_cld: bool, bool_aer: bool) -> str:
+    if bool_cld and bool_aer: return "GAC"
+    if bool_cld: return "CLD"
+    if bool_aer: return "AER"
+    return "GAS"
+
+def case_config_dir(base_inputs_path: str, *, bool_sw: bool, bool_lw: bool, v_date: datetime, code: str) -> str:
+    """
+    Respeta tu convención:
+    INPUTS/<CODE>/<SW|LW>/<SW|LW>_YYYYMMDDHH/config
+    """
+    ymdh = v_date.strftime("%Y%m%d%H")
+    if bool_sw and not bool_lw:
+        return os.path.join(base_inputs_path, code, "SW", f"SW_{ymdh}", "config")
+    if bool_lw and not bool_sw:
+        return os.path.join(base_inputs_path, code, "LW", f"LW_{ymdh}", "config")
+    # Si el usuario marca ambos, verificamos ambas ramas por separado (ver función verify_all_specs)
+    # Esta función devuelve un path para un solo espectro.
+    raise ValueError("case_config_dir espera un único espectro (SW o LW).")
+
+def _non_empty_file(p: str) -> bool:
+    try:
+        return os.path.isfile(p) and os.path.getsize(p) > 0
+    except Exception:
+        return False
+
+def expected_files_for(spec: str, base_config_dir: str, *, cld: bool, aer: bool) -> tuple[list[str], list[str]]:
+    """
+    Devuelve (requeridos, opcionales) como rutas absolutas.
+    opt_case.dat es OPCIONAL (según tu indicación #3).
+    """
+    req_names = ["main.py", "disort.py", "kdis.py",
+                 "atmosphere.py", "geometrics.py",
+                 "atm_case.dat"]
+    if spec == "SW":
+        req_names += ["surface.py", "surfalb_case.dat"]
+    # particles.py lo marcamos requerido si hay cld o aer (porque orquestas partículas en ese caso)
+    if cld or aer:
+        req_names += ["particles.py"]
+    opt_names = ["opt_case.dat"]  # <-- opcional
+
+    req = [os.path.join(base_config_dir, n) for n in req_names]
+    opt = [os.path.join(base_config_dir, n) for n in opt_names]
+    return req, opt
+
+def verify_one_spec(base_inputs_path: str, spec: str, v_date: datetime, *, cld: bool, aer: bool, code: str):
+    """
+    Verifica un único espectro (SW o LW).
+    No crea carpetas, solo comprueba.
+    """
+    # Construir config dir según tu convención
+    if spec not in ("SW","LW"):
+        raise ValueError("spec debe ser 'SW' o 'LW'")
+    cfg_dir = case_config_dir(base_inputs_path, bool_sw=(spec=="SW"), bool_lw=(spec=="LW"), v_date=v_date, code=code)
+    result = {
+        "spec": spec,
+        "config_dir": cfg_dir,
+        "dir_exists": os.path.isdir(cfg_dir),
+        "files": [],  # lista de dicts {path, status, required: bool}
+        "summary": {"ok": 0, "warn": 0, "error": 0, "opt_missing": 0}
+    }
+
+    if not result["dir_exists"]:
+        # Si la carpeta no existe, todos los ficheros (req y opt) quedan como ERROR de base
+        req, opt = expected_files_for(spec, cfg_dir, cld=cld, aer=aer)
+        for p in req:
+            result["files"].append({"path": p, "status": "ERROR", "required": True, "note": "No existe la carpeta del caso"})
+            result["summary"]["error"] += 1
+        for p in opt:
+            result["files"].append({"path": p, "status": "ERROR", "required": False, "note": "No existe la carpeta del caso"})
+            result["summary"]["error"] += 1
+        return result
+
+    # Si la carpeta existe, comprobar contenidos
+    req, opt = expected_files_for(spec, cfg_dir, cld=cld, aer=aer)
+
+    # Requeridos
+    for p in req:
+        if _non_empty_file(p):
+            result["files"].append({"path": p, "status": "OK", "required": True, "note": ""})
+            result["summary"]["ok"] += 1
+        else:
+            # Carpeta existe pero falta el archivo o está vacío -> WARN
+            result["files"].append({"path": p, "status": "WARN", "required": True, "note": "Falta o está vacío"})
+            result["summary"]["warn"] += 1
+
+    # Opcionales
+    for p in opt:
+        if _non_empty_file(p):
+            result["files"].append({"path": p, "status": "OK", "required": False, "note": ""})
+            result["summary"]["ok"] += 1
+        else:
+            # No penalizamos como WARN; lo marcamos como OPT_MISSING
+            result["files"].append({"path": p, "status": "OPT_MISSING", "required": False, "note": "Opcional no presente"})
+            result["summary"]["opt_missing"] += 1
+
+    return result
+
+def verify_all_specs(base_inputs_path: str, v_date: datetime, *, bool_sw: bool, bool_lw: bool, bool_cld: bool, bool_aer: bool):
+    """
+    Si el usuario marcó SW y LW, verifica AMBOS por separado.
+    """
+    code = build_scene_code(bool_cld, bool_aer)
+    specs = []
+    if bool_sw: specs.append("SW")
+    if bool_lw: specs.append("LW")
+    all_results = []
+    for spec in specs:
+        all_results.append(verify_one_spec(base_inputs_path, spec, v_date, cld=bool_cld, aer=bool_aer, code=code))
+    return all_results
+
 
 # GUI Logic
 def show_selections():
-    # Step 1: Get checkbox states
-    bool_cld = bool_cld_check.get()
-    bool_aer = bool_aer_check.get()
-    bool_sw = bool_sw_check.get()
-    bool_lw = bool_lw_check.get()
+    submit_btn.config(state="disabled")
+    try:
+        # Step 1: Get checkbox states
+        bool_cld = bool_cld_check.get()
+        bool_aer = bool_aer_check.get()
+        bool_sw = bool_sw_check.get()
+        bool_lw = bool_lw_check.get()
 
-    # Step 2: Convert calendar date
-    selected_date = calendar.get_date()
-    v_date = datetime.strptime(selected_date, "%m/%d/%y").replace(hour=12)
+        # Step 2: Convert calendar date
+        selected_date = calendar.get_date()
+        v_date = datetime.strptime(selected_date, "%m/%d/%y").replace(hour=12)
 
-    # Step 3: Update GUI with result
-    # result = f"Checkboxes: {[bool_cld, bool_aer, bool_sw, bool_lw]}\nSelected Date: {v_date}"
-    # result_label.config(text=result)
+        # Step 3: Update GUI with result
+        # result = f"Checkboxes: {[bool_cld, bool_aer, bool_sw, bool_lw]}\nSelected Date: {v_date}"
+        # result_label.config(text=result)
 
-    # Ejecución de funciones
+        # Ejecución de funciones
 
-    # La función main_kdis_disort_artdeco funciona correctamente
-    main_kdis_disort_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw)
+        # La función main_kdis_disort_artdeco funciona correctamente
+        main_kdis_disort_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw)
 
-    # atmosphere_artdeco "necesita retoques"; 
-    # te recomiendo revisar la implementación de ese módulo, 
-    # ya que puede requerir ajustes en los parámetros o en la forma de ejecución.
-    atmosphere_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
+        # atmosphere_artdeco "necesita retoques"; 
+        # te recomiendo revisar la implementación de ese módulo, 
+        # ya que puede requerir ajustes en los parámetros o en la forma de ejecución.
+        atmosphere_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
 
-    # La función surface_artdeco funciona correctamente
-    surface_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
+        # La función surface_artdeco funciona correctamente
+        surface_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
 
-    # Se ejecuta la función geometrics_artdeco
-    geometrics_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
+        # Se ejecuta la función geometrics_artdeco
+        geometrics_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
 
-    # Ejemplo de variables para la nube:
-    # v_cbh y v_cth representan las alturas base y tope del cirrus [km]
-    v_cbh = [1.0]   # Ejemplo: 1 km
-    v_cth = [2.0]   # Ejemplo: 2 km
-    k = 0  # Índice de la escena (en este ejemplo, el primero)
+        # Ejemplo de variables para la nube:
+        # v_cbh y v_cth representan las alturas base y tope del cirrus [km]
+        v_cbh = [1.0]   # Ejemplo: 1 km
+        v_cth = [2.0]   # Ejemplo: 2 km
+        k = 0  # Índice de la escena (en este ejemplo, el primero)
 
-    # v_h_lidar: perfil vertical de alturas (ejemplo de 0 a 20 km con 100 puntos)
-    y_nrb = np.linspace(0, 20, 100)
-    # t_par_z: perfil de temperatura en la nube (por ejemplo, de 250K a 270K)
-    t_par_z = [np.linspace(250, 270, 100)]
-    # a_par_z: perfil de coeficientes de extinción (por ejemplo, de 0.01 a 0.05 m^-1)
-    a_par_z = [np.linspace(0.01, 0.05, 100)]
+        # v_h_lidar: perfil vertical de alturas (ejemplo de 0 a 20 km con 100 puntos)
+        y_nrb = np.linspace(0, 20, 100)
+        # t_par_z: perfil de temperatura en la nube (por ejemplo, de 250K a 270K)
+        t_par_z = [np.linspace(250, 270, 100)]
+        # a_par_z: perfil de coeficientes de extinción (por ejemplo, de 0.01 a 0.05 m^-1)
+        a_par_z = [np.linspace(0.01, 0.05, 100)]
 
-    # Inicialización de las variables de salida de prop_rad_cirrus_artdeco
-    m_ext_cld, m_asy_cld, m_ssa_cld, m_sc_cld, m_abs_cld, v_iwc_cld = (None,)*6
+        # Inicialización de las variables de salida de prop_rad_cirrus_artdeco
+        m_ext_cld, m_asy_cld, m_ssa_cld, m_sc_cld, m_abs_cld, v_iwc_cld = (None,)*6
 
-    if bool_cld:
-        m_ext_cld, m_asy_cld, m_ssa_cld, m_sc_cld, m_abs_cld, v_iwc_cld = prop_rad_cirrus_artdeco(
-            path,
-            (v_cbh[k], v_cth[k]),      # prop_geo: (cbh, cth)
-            y_nrb,                     # Perfil de alturas del MPL
-            t_par_z[0] + 273.15,       # Temperatura en Kelvin (se suma 273.15 para conversión, si es necesario)
-            a_par_z[0] * 1e-3          # Extinción en m^-1 (multiplicada por 1e-3)
-        )
-    if bool_aer:
-        # Llamada a la función de aerosoles
-        data_aeronet_prof, data_aeronet_interpn = prop_rad_aer_artdeco(path, v_date)
+        if bool_cld:
+            m_ext_cld, m_asy_cld, m_ssa_cld, m_sc_cld, m_abs_cld, v_iwc_cld = prop_rad_cirrus_artdeco(
+                path,
+                (v_cbh[k], v_cth[k]),      # prop_geo: (cbh, cth)
+                y_nrb,                     # Perfil de alturas del MPL
+                t_par_z[0] + 273.15,       # Temperatura en Kelvin (se suma 273.15 para conversión, si es necesario)
+                a_par_z[0] * 1e-3          # Extinción en m^-1 (multiplicada por 1e-3)
+            )
+        if bool_aer:
+            # Llamada a la función de aerosoles
+            data_aeronet_prof, data_aeronet_interpn = prop_rad_aer_artdeco(path, v_date)
 
-    # Construcción de la "cell array" de propiedades de la nube
-    # (en MATLAB: prop_cld{1,1} = prop_geo; prop_cld{1,2} = m_ext_cld; etc.)
-    prop_cld = [None]*4
-    prop_cld[0] = m_ext_cld
-    prop_cld[1] = m_asy_cld
-    prop_cld[2] = m_ssa_cld
-    prop_cld[3] = m_sc_cld
+        # Construcción de la "cell array" de propiedades de la nube
+        # (en MATLAB: prop_cld{1,1} = prop_geo; prop_cld{1,2} = m_ext_cld; etc.)
+        prop_cld = [None]*4
+        prop_cld[0] = m_ext_cld
+        prop_cld[1] = m_asy_cld
+        prop_cld[2] = m_ssa_cld
+        prop_cld[3] = m_sc_cld
 
-    # Construcción de la "cell array" de aerosoles
-    # (en MATLAB: prop_aer{1,1} = data_aeronet_prof; prop_aer{1,2} = data_aeronet_interpn)
-    prop_aer = [None]*2
-    prop_aer[0] = data_aeronet_prof
-    prop_aer[1] = data_aeronet_interpn
+        # Construcción de la "cell array" de aerosoles
+        # (en MATLAB: prop_aer{1,1} = data_aeronet_prof; prop_aer{1,2} = data_aeronet_interpn)
+        prop_aer = [None]*2
+        prop_aer[0] = data_aeronet_prof
+        prop_aer[1] = data_aeronet_interpn
 
-    particles_artdeco(path,v_date, bool_cld, bool_aer, bool_sw, bool_lw, prop_cld, prop_aer)
+        particles_artdeco(path,v_date, bool_cld, bool_aer, bool_sw, bool_lw, prop_cld, prop_aer)
+        # 3) Verificación (no crea nada)
+        results = verify_all_specs(path, v_date, bool_sw=bool_sw, bool_lw=bool_lw, bool_cld=bool_cld, bool_aer=bool_aer)
+        tree.delete(*tree.get_children())
+        total_ok = total_warn = total_err = total_optmiss = 0
+        for r in results:
+                spec = r["spec"]
+                if not r["dir_exists"]:
+                    # Directorio del caso no existe
+                    # Mostramos al menos una fila informativa
+                    tree_insert_row(spec, r["config_dir"], "ERROR", "No existe la carpeta del caso")
+                    total_err += 1
+                for f in r["files"]:
+                    tree_insert_row(spec, f["path"], f["status"], f["note"])
+                    total_ok      += (f["status"] == "OK")
+                    total_warn    += (f["status"] == "WARN")
+                    total_err     += (f["status"] == "ERROR")
+                    total_optmiss += (f["status"] == "OPT_MISSING")
+        # 5) Resumen
+        msg = (f"Resumen verificación:\n"
+                f"  OK: {total_ok}\n"
+                f"  WARN (faltan/0B, carpeta presente): {total_warn}\n"
+                f"  ERROR (carpeta caso ausente): {total_err}\n"
+                f"  Opcionales ausentes: {total_optmiss}")
+        if total_err or total_warn:
+                messagebox.showwarning("ARTDECO - Verificación", msg)
+        else:
+                messagebox.showinfo("ARTDECO - Verificación", msg)
+
+    except Exception as e:
+        messagebox.showerror("ARTDECO", str(e))
+    finally:
+        submit_btn.config(state="normal")
+
 
 def resize_bg(event):
     global bg_image, bg_photo
@@ -122,6 +271,9 @@ def resize_bg(event):
     if bbox:
         _, _, _, calendar_bottom = bbox
         canvas.coords(submit_id, x_center, calendar_bottom + 20)
+        # Colocar la tabla bajo el botón
+        canvas.coords(tree_id, x_center, calendar_bottom + 60)
+
 
 # Variables
 path = os.path.abspath("INPUTS")
@@ -185,6 +337,33 @@ calendar_id = canvas.create_window(165, 140, anchor='n', window=calendar)
 # Submit button
 submit_btn = tk.Button(root, text="Submit", command=show_selections)
 submit_id = canvas.create_window(150, 400, anchor='n', window=submit_btn)
+
+# --- Tabla de verificación ---
+columns = ("spec","file","status","note")
+tree = ttk.Treeview(root, columns=columns, show="headings", height=12)
+for col, txt, w in [
+    ("spec","Spec",70),
+    ("file","Archivo (relativo a INPUTS)",540),
+    ("status","Estado",110),
+    ("note","Nota",220),
+]:
+    tree.heading(col, text=txt)
+    tree.column(col, width=w, stretch=True)
+
+tree_id = canvas.create_window(150, 450, anchor='n', window=tree)
+
+# Estilos por estado
+def _cfg_tags():
+    tree.tag_configure("OK", background="#d9fdd3")          # verde suave
+    tree.tag_configure("WARN", background="#fff4cc")        # ámbar
+    tree.tag_configure("ERROR", background="#ffd6d6")       # rojo suave
+    tree.tag_configure("OPT_MISSING", background="#e6f0ff") # azul claro (informativo)
+_cfg_tags()
+
+def tree_insert_row(spec, path_abs, status, note):
+    rel = os.path.relpath(path_abs, start=path) if os.path.isabs(path_abs) else path_abs
+    tree.insert("", "end", values=(spec, rel, status, note), tags=(status,))
+
 
 canvas.bind("<Configure>", resize_bg)
 
