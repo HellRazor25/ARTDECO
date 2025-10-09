@@ -223,7 +223,7 @@ def particles_artdeco(
         _write_text(dir_sw / "particles.py", tmp_sw)
 
     if bool_lw and tmp_lw:
-        dir_lw = base_path / "INPUTS" / str_type / "LW" / f"LW_{fmt_date}" / "config"
+        dir_lw = base_path / str_type / "LW" / f"LW_{fmt_date}" / "config"
         _write_text(dir_lw / "particles.py", tmp_lw)
 
     # ------------------------------------------------------------------ #
@@ -254,7 +254,7 @@ def particles_artdeco(
     # 10. Archivos ópticos SW
     # ------------------------------------------------------------------ #
     if bool_sw:
-        dir_sw = base_path / "INPUTS" / str_type / "SW" / f"SW_{fmt_date}" / "config"
+        dir_sw = base_path / str_type / "SW" / f"SW_{fmt_date}" / "config"
 
         # nube
         if bool_cld:
@@ -286,7 +286,7 @@ def particles_artdeco(
     # 11. Archivos ópticos LW  (sólo nube)
     # ------------------------------------------------------------------ #
     if bool_lw and bool_cld:
-        dir_lw = base_path / "INPUTS" / str_type / "LW" / f"LW_{fmt_date}" / "config"
+        dir_lw = base_path / str_type / "LW" / f"LW_{fmt_date}" / "config"
 
         for idx, z in enumerate(layers_cld, start=1):
             # λ_lw + canal 0.55 µm (posición λ_sw[3])
