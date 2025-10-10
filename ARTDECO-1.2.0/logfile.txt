@@ -4,7 +4,7 @@
 ##
 ## CONFIGURATION ERROR
 ##    |
-##    |_ particles.py : Problem with particle list. The particle "aerosol_lw_aeronet" appears more that once.
+##    |_ atmosphere.py : The file "./lib/atm/reference/atm_2025050712_lw_ppmv.dat" necessary for the specified atmospheric profile "2025050712_lw_ppmv" is not a valid file.
 ##                      
 ##
 ###########

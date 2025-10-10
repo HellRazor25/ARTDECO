@@ -10,4 +10,4 @@ touch $XAUTH
 xauth nlist "$DISPLAY" | sed -e 's/^..../ffff/' | xauth -f "$XAUTH" nmerge -
 
 #docker run -it --volume=$XSOCK:$XSOCK:rw --volume=$XAUTH:$XAUTH:rw --env="XAUTHORITY=${XAUTH}" --env="DISPLAY" app1:latest
-docker run -it --volume=$XSOCK:$XSOCK:rw --volume=$XAUTH:$XAUTH:rw --volume="$HOME/app1_outputs:/APP/INPUTS/INPUTS"  --env="XAUTHORITY=${XAUTH}" --env="DISPLAY" app1:latest
+docker run -it --volume=$XSOCK:$XSOCK:rw --volume=$XAUTH:$XAUTH:rw --volume="$HOME/app1_outputs/GAC:/APP/INPUTS/GAC" --volume="$HOME/app1_outputs/CLD:/APP/INPUTS/CLD" --volume="$HOME/app1_outputs/AER:/APP/INPUTS/AER" --env="XAUTHORITY=${XAUTH}" --env="DISPLAY" app1:latest

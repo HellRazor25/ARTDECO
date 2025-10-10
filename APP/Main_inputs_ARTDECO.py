@@ -234,6 +234,41 @@ def show_selections():
                 messagebox.showwarning("ARTDECO - Verificación", msg)
         else:
                 messagebox.showinfo("ARTDECO - Verificación", msg)
+                # --- Nueva lógica: control de simulación ARTDECO ---
+        # Eliminar cualquier botón previo de simulación
+        global sim_btn_id, sim_btn
+        try:
+            canvas.delete(sim_btn_id)
+        except Exception:
+            pass
+
+        if total_err or total_warn:
+            # Mostrar causa en mensaje
+            cause = []
+            if total_err:
+                cause.append("Errores en la estructura de carpetas o archivos ausentes.")
+            if total_warn:
+                cause.append("Archivos vacíos o incompletos.")
+            messagebox.showerror(
+                "ARTDECO - Simulación no posible",
+                f"No se puede ejecutar la simulación.\n\nCausas detectadas:\n- " + "\n- ".join(cause)
+            )
+        else:
+            # Si todo está correcto -> mostrar botón de simulación
+            date_str = v_date.strftime("%d/%m/%Y")
+            sim_btn = tk.Button(
+                root,
+                text=f"ARTDECO Simulation {date_str}",
+                bg="#4CAF50", fg="white",
+                font=("Arial", 11, "bold"),
+                command=lambda: run_artdeco_simulation(v_date)
+            )
+            sim_btn_id = canvas.create_window(150, 480, anchor="n", window=sim_btn)
+            messagebox.showinfo(
+                "ARTDECO - Simulación lista",
+                f"Todos los archivos están correctos.\nPuedes lanzar la simulación para {date_str}."
+            )
+
 
     except Exception as e:
         messagebox.showerror("ARTDECO", str(e))
@@ -363,6 +398,23 @@ _cfg_tags()
 def tree_insert_row(spec, path_abs, status, note):
     rel = os.path.relpath(path_abs, start=path) if os.path.isabs(path_abs) else path_abs
     tree.insert("", "end", values=(spec, rel, status, note), tags=(status,))
+
+
+def run_artdeco_simulation(v_date: datetime):
+    """
+    Ejecuta el modelo ARTDECO si los inputs han sido verificados correctamente.
+    """
+    try:
+        date_str = v_date.strftime("%Y%m%d%H")
+        msg = f"Ejecutando ARTDECO para el caso {date_str}...\n\n(Requiere que execute_ARTDECO.py esté configurado)"
+        messagebox.showinfo("ARTDECO Simulation", msg)
+
+        # Aquí puedes ejecutar tu script principal (ajústalo según tu entorno)
+        os.system("python3 execute_ARTDECO.py")
+
+    except Exception as e:
+        messagebox.showerror("Error en simulación ARTDECO", str(e))
+
 
 
 canvas.bind("<Configure>", resize_bg)

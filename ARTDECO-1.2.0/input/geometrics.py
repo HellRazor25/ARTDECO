@@ -30,7 +30,7 @@ Solar_configuration_mode = "angle"
 
 ## if Solar_configuration_mode = "angle", list of solar 
 ## zenith angles (in degree).
-Solar_zenith_angle_list = [29.54]
+Solar_zenith_angle_list = [24.654]
 
 ## if Solar_configuration_mode = "position", list of position-time
 ## with the format :
@@ -87,4 +87,3 @@ def BasicParameters(mode):
                          
 
     
-

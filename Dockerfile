@@ -30,6 +30,5 @@ RUN groupadd -g $GID $USERNAME && \
     echo "$USERNAME ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME && \
     chmod 0440 /etc/sudoers.d/$USERNAME
 
-# Run the Tkinter app
 CMD ["python3", "Main_inputs_ARTDECO.py"]
 

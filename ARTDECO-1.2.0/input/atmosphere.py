@@ -7,7 +7,7 @@
 
 ## Name of the atmospheric profile. The program will then be read in
 ## "./lib/atm/reference/atm_<name>.dat".
-Atmospheric_profile = "day_ppmv"
+Atmospheric_profile = "2025050712_lw_ppmv"
 
 ## Are the values of sampled concentration in ppmv ?
 Atmosphere_in_ppmv = True
@@ -31,4 +31,3 @@ def BasicParameters():
 
     ## Returns the parameters.
     return Atmosphere_in_ppmv, Atmospheric_profile, ugl
-

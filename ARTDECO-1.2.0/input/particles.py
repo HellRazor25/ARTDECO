@@ -13,10 +13,13 @@
 ##
 ## particle name : 
 Particle_option = [
-   ["aerosol_lw_aeronet", False, True, True, 0.0255, "layer",2],
-   ["aerosol_lw_aeronet", False, True, True, 0.179, "layer",3],
-   ["aerosol_lw_aeronet", False, True, True, 0.0255, "layer",4],
+   ["aerosol_lw", False, True, True, 0.00077, "layer", 0],
+   ["2025050712_1_cld_lw", False, True, True, 1553.29038, "layer", 1],
+   ["2025050712_2_cld_lw", False, True, True, -1553.96167, "layer", 2],
             ]
+
+
+
 
 
 
@@ -119,4 +122,3 @@ def PotterParameters():
 def DfitParameters():
     return Theta_cut, Fit_all
  
-

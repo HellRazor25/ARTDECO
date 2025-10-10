@@ -1,11 +1,9 @@
 import os
 
-file = "/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/" \
-"dates_ARTDECO.txt"
+file = "/mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/dates_ARTDECO.txt"
 
 # Simulations GAC
-directory_name = "/mnt/csl/work/cristina.gil.diaz/Dataset/" \
-"ARTDECO/INPUTS/EXAMPLES/PAC/LW/LW_"
+directory_name = "/home/fercho/app1_outputs/GAC/LW/LW_"
 
 # Checking if the file exists
 if not os.path.isfile(file):
@@ -29,4 +27,7 @@ for line in Lines:
       continue
    else:
       # Execution of the Python command
-      os.system("python3 Artdeco.py execute "+path)
+      print("--------------------------")
+      print("-----"+path+"------")
+      print("--------------------------")
+      os.system("python3 ARTDECO-1.2.0/Artdeco.py execute "+path)
