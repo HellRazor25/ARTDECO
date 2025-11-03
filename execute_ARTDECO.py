@@ -1,6 +1,6 @@
 import os
 
-file = "/mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/dates_ARTDECO.txt"
+file = "/APP/INPUTS"
 
 # Simulations GAC
 directory_name = "/home/fercho/app1_outputs/GAC/LW/LW_"
