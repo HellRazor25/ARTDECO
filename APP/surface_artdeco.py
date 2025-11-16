@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from netCDF4 import Dataset
 from datetime import datetime, timedelta
+import re
 
 r'''
 Variables que usaré para validar la función...las copio directamente de Main_inputs_ARTDECO.m
@@ -151,44 +152,58 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         print("------------------------------")
         print(sst,albedo)
         print("------------------------------")
-
+    def _set_kv(lines, key, value_literal):
+        """
+        Reemplaza 'key = ...' por 'key = {value_literal}' (o lo añade al final si no existe).
+        """
+        pat = re.compile(rf'^\s*{re.escape(key)}\s*=', re.I)
+        new_line = f'{key} = {value_literal}\n'
+        for i, ln in enumerate(lines):
+            if pat.match(ln):
+                lines[i] = new_line
+                return
+        lines.append(new_line)
     #############################################
     # 4. Creación de archivos de configuración para SW
     #############################################
     if bool_sw:
-        # Definición de la ruta de destino para archivos SW
-        sw_dir = os.path.join(path,  str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config")
-        os.makedirs(sw_dir, exist_ok=True)  # Crear directorio si no existe
-        
-        # Copia de la plantilla y modificación de líneas específicas:
-        # Línea para Surface_nature (índice 18 en Python, equivalente a línea 19 en MATLAB)
-        template_lines[18] = 'Surface_nature = "sw_' + date.strftime("%Y%m%d%H") + '"\n'
-        # Línea para Surface_temperature (índice 26 en Python)
-        template_lines[26] = 'Surface_temperature = ' + format(sst, ".4f") + '\n'
-        
-        # Escritura del archivo modificado en la ruta destino
-        sw_file_path = os.path.join(sw_dir, "surface.py")
-        with open(sw_file_path, "w") as f:
-            f.writelines(template_lines)
+        sw_dir = os.path.join(path, str_type, "SW", f"SW_{date:%Y%m%d%H}", "config")
+        os.makedirs(sw_dir, exist_ok=True)
+
+        with open(template_path, "r", encoding="utf-8") as f:
+            sw_lines = f.readlines()
+
+        # Para SW: nombre ligado al .dat (NO tocar Surface_albedo)
+        _set_kv(sw_lines, "Surface_nature", f'"sw_{date:%Y%m%d%H}"')
+
+        # Temperatura con fallback si NOAA vino NaN
+        sst_sw = float(sst) if np.isfinite(sst) else 301.15
+        _set_kv(sw_lines, "Surface_temperature", f"{sst_sw:.6f}")
+
+        with open(os.path.join(sw_dir, "surface.py"), "w", encoding="utf-8") as f:
+            f.writelines(sw_lines)
   
     #############################################
     # 5. Creación de archivos de configuración para LW
     #############################################
     if bool_lw:
-        # Definición de la ruta de destino para archivos LW
-        lw_dir = os.path.join(path,  str_type, "LW", "LW_" + date.strftime("%Y%m%d%H"), "config")
+        lw_dir = os.path.join(path, str_type, "LW", f"LW_{date:%Y%m%d%H}", "config")
         os.makedirs(lw_dir, exist_ok=True)
-        
-        # Modificación de la plantilla para LW:
-        template_lines[18] = 'Surface_nature = "cste"\n'
-        # Línea para Surface_albedo (índice 21 en Python, equivalente a línea 22 en MATLAB)
-        template_lines[21] = 'Surface_albedo = ' + format(albedo, ".4f") + '\n'
-        template_lines[26] = 'Surface_temperature = ' + format(sst, ".4f") + '\n'
-        
-        # Escritura del archivo modificado en la ruta destino
-        lw_file_path = os.path.join(lw_dir, "surface.py")
-        with open(lw_file_path, "w") as f:
-            f.writelines(template_lines)
+
+        with open(template_path, "r", encoding="utf-8") as f:
+            lw_lines = f.readlines()
+
+        # Para LW: cste + albedo numérico (si tu pipeline usa emisividad, albedo = 1 - emisividad)
+        _set_kv(lw_lines, "Surface_nature", '"cste"')
+
+        alb_lw = float(1 - np.nanmean(emissivity[indices])) if ('indices' in locals() and len(indices)>0 and np.isfinite(np.nanmean(emissivity[indices]))) else (float(albedo) if np.isfinite(albedo) else 0.0157)
+        _set_kv(lw_lines, "Surface_albedo", f"{alb_lw:.6f}")
+
+        sst_lw = float(sst) if np.isfinite(sst) else 301.15
+        _set_kv(lw_lines, "Surface_temperature", f"{sst_lw:.6f}")
+
+        with open(os.path.join(lw_dir, "surface.py"), "w", encoding="utf-8") as f:
+            f.writelines(lw_lines)
      
     #############################################
     # 6. Creación de archivo con perfil atmosférico (AERONET) para SW

@@ -66,87 +66,57 @@ def main_kdis_disort_artdeco(
 ) -> None:
     base_path = Path(base_path)
 
-    # 1. Tipo de escena atmosférica
+    # 1) Tipo de escena
     if bool_cld and bool_aer:
         str_type = "GAC"
-    elif bool_cld and not bool_aer:
+    elif bool_cld:
         str_type = "CLD"
-    elif not bool_cld and bool_aer:
+    elif bool_aer:
         str_type = "AER"
     else:
         str_type = "GAS"
 
-    # 2. Plantilla para main.py
-    main_template_path = base_path  / "templates" / "main.py"
+    # 2) Carga plantilla de main.py UNA vez (OK)
+    main_template_path = base_path / "templates" / "main.py"
     main_template_lines = _read_template(main_template_path)
 
-    # 3. Bucle para SW y LW (evitamos repetir código)
+    # 3) Itera por bandas y genera todo por carpeta
     for band, band_flag in (("SW", bool_sw), ("LW", bool_lw)):
         if not band_flag:
             continue
 
-        # 3.1. Directorio de destino (…/str_type/SW|LW/SW_yyyymmddhh/config)
         campaign = f"{band}_{date:%Y%m%d%H}"
-        dest_dir = (
-            base_path / str_type / band / campaign / "config"
-        )
+        dest_dir = base_path / str_type / band / campaign / "config"
         dest_dir.mkdir(parents=True, exist_ok=True)
 
-        # 3.2. Copiar disort.py
-        shutil.copy2(
-            base_path / "templates" / "disort.py",
-            dest_dir / "disort.py",
-        )
+        # 3.1 disort.py (genérico)
+        shutil.copy2(base_path / "templates" / "disort.py", dest_dir / "disort.py")
 
-        # 3.3. Personalizar main.py
-        lines = main_template_lines.copy()  # partimos siempre de la plantilla original
-
-        _replace_line(
-            lines,
-            "With_particles",
-            f'With_particles = {bool(bool_cld or bool_aer)}',
-            fallback_idx=6,  # línea 7 en MATLAB (0-based aquí)
-        )
-        _replace_line(
-            lines,
-            "Prefix_of_input_files",
-            f'Prefix_of_input_files = "{str_type}/{band}/{campaign}"',
-            fallback_idx=38,  # línea 39 en MATLAB
-        )
-        _replace_line(
-            lines,
-            "Output_directory",
-            f'Output_directory = "{str_type}/{band}/{campaign}"',
-            fallback_idx=50,  # línea 51 en MATLAB
-        )
-
+        # 3.2 main.py personalizado
+        lines = main_template_lines.copy()
+        _replace_line(lines, "With_particles",
+                      f'With_particles = {bool(bool_cld or bool_aer)}', fallback_idx=6)
+        _replace_line(lines, "Prefix_of_input_files",
+                      f'Prefix_of_input_files = "{str_type}/{band}/{campaign}"', fallback_idx=38)
+        _replace_line(lines, "Output_directory",
+                      f'Output_directory = "{str_type}/{band}/{campaign}"', fallback_idx=50)
         _write_file(dest_dir / "main.py", lines)
 
-    # 4. Plantilla y personalización de kdis.py
-    #    Se escribe en el último dest_dir calculado (igual que en el MATLAB original).
-    #    Si sólo se ha creado SW, ése será el destino; si sólo LW, idem.
-    #    Si se crean ambos, el fichero termina en LW_…/config.
-    kdis_template_path = base_path / "templates" / "kdis.py"
-    kdis_lines = _read_template(kdis_template_path)
+        # 3.3 kdis.py por banda
+        #    (si tienes plantillas separadas, usa kdis_sw.py / kdis_lw.py; ver bloque de “opción manual” más abajo)
+        kdis_template_path = base_path / "templates" / "kdis.py"
+        kdis_lines = _read_template(kdis_template_path)
 
-    k_dis_model = '"gamesw_1"' if bool_sw else '"gamelw_1"'
-    _replace_line(
-        kdis_lines,
-        "K_distribution_parameterization",
-        f"K_distribution_parameterization = {k_dis_model}",
-        fallback_idx=9,  # línea 10 MATLAB
-    )
-    _replace_line(
-        kdis_lines,
-        "Wavelength_start",
-        f"Wavelength_start = {min_wvl:.3f}",
-        fallback_idx=29,
-    )
-    _replace_line(
-        kdis_lines,
-        "Wavelength_end",
-        f"Wavelength_end = {max_wvl:.3f}",
-        fallback_idx=30,
-    )
+        k_dis_model = '"gamesw_1"' if band == "SW" else '"gamelw_1"'
+        _replace_line(kdis_lines, "K_distribution_parameterization",
+                      f"K_distribution_parameterization = {k_dis_model}", fallback_idx=9)
+        _replace_line(kdis_lines, "Wavelength_start",
+                      f"Wavelength_start = {min_wvl:.3f}", fallback_idx=29)
+        _replace_line(kdis_lines, "Wavelength_end",
+                      f"Wavelength_end = {max_wvl:.3f}", fallback_idx=30)
 
-    _write_file(dest_dir / "kdis.py", kdis_lines)
+        _write_file(dest_dir / "kdis.py", kdis_lines)
+
+    # 4) (opcional) si ninguna banda está activa, avisa/lanza excepción
+    if not (bool_sw or bool_lw):
+        raise ValueError("Debes activar al menos una banda: bool_sw o bool_lw.")
