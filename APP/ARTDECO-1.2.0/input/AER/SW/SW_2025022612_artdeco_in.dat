@@ -1,0 +1,55 @@
+verbose print_down_rad atm_in_ppmv 
+#
+kdis gamesw_1
+#
+co2,o3,h2o
+#
+none
+#
+0.406 0.408
+#
+-1 
+#
+2025022612_1_aer_sw yes yes no 1e-05 layer 0.005
+2025022612_2_aer_sw yes yes no 1e-05 layer 0.01
+2025022612_3_aer_sw yes yes no 4e-05 layer 0.02
+2025022612_4_aer_sw yes yes no 4e-05 layer 0.03
+2025022612_5_aer_sw yes yes no 4e-05 layer 0.04
+2025022612_6_aer_sw yes yes no 4e-05 layer 0.05
+2025022612_7_aer_sw yes yes no 0.00158 layer 0.1
+2025022612_8_aer_sw yes yes no 0.00328 layer 0.2
+2025022612_9_aer_sw yes yes no 0.0062 layer 0.4
+2025022612_10_aer_sw yes yes no 0.00481 layer 0.6
+2025022612_11_aer_sw yes yes no 0.00442 layer 0.8
+2025022612_12_aer_sw yes yes no 0.00383 layer 1.0
+2025022612_13_aer_sw yes yes no 0.00435 layer 2.0
+#
+dm
+#
+10
+#
+disort
+#
+no
+#
+yes
+#
+1
+#
+current_atm_ppmv
+#
+lambert sw_2025022612 
+#
+287.7371
+#
+kurudz_medium
+#
+no
+#
+50.036 
+#
+none
+#
+0.0 
+#
+0.0 90.0 180.0 

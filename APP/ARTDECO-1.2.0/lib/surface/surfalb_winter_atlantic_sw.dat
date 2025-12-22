@@ -1,0 +1,19 @@
+#
+# Surface albedo : black
+#
+# Number of sampled values :
+ 10
+# wavelength        albedo
+#  (microns)
+   0.2		0.0624
+   0.44		0.0624
+   0.55		0.0624
+   0.675	0.0624
+   0.87		0.0624
+   1.02		0.0624
+   1.24		0.0624
+   1.65		0.0624
+   2.13		0.0624
+   4.0		0.0624
+
+ 

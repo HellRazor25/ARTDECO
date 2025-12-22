@@ -1,0 +1,18 @@
+#  
+#  ARTDECO flux output for each wavelength 
+#  
+# number of wavelengths
+   1
+# number of solar zenith angles
+   1
+# number of sampled altitudes 
+   2
+##################
+# Wavelength (microns) 
+       0.412000000
+# Solar zenithal angle (deg) 
+60.000
+#     ALTITUDE           PRESSION           FLUX DW          FLUX UP           FLUX DIR
+#       (KM)               (hPa)             (W.M-2)          (W.M-2)          (W.M-2) 
+     100.000000000       0.000300000       0.500000000       0.123552141       0.500000000
+       0.000000000    1037.630000000       0.376447859       0.000000000       0.260394798

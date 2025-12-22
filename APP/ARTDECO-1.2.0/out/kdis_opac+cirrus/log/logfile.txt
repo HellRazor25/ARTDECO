@@ -1,0 +1,1128 @@
+
+ in_root --> input/test_cirrus_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+  
+ Start Read from :    /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/input/test_cirrus_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                                        
+ ===========================================
+            Running ARTDECO v 1.0
+ 
+   (sub. read_data) read artdeco_in.dat
+ 
+  >>>>>>               keywords : verbose print_betal flux_only
+  
+  >>>>>>               Output root name  : kdis_opac+cirrus
+ 
+  >>>>>>               mode :    kdis                       gamelw_3
+ 
+  >>>>>>               gas :  co2
+                               o3
+                               h2o
+ 
+  >>>>>>               no filter 
+ 
+  >>>>>>               bondary wavelengths :     8.00000     20.00000
+ 
+  >>>>>>               depol_value :   -1.00000
+ 
+  >>>>>>               particle(s) :                       opac_fog
+  >>>>>>                                         baum_ghm_cirrus_40
+ 
+  >>>>>>               truncation method : none
+ 
+  >>>>>>               nbetal :       8
+ 
+  >>>>>>               RTE solver : disort
+ 
+  >>>>>>               Thermal emission : yes
+ 
+  >>>>>>               nmat :    1
+ 
+  >>>>>>               Atmosphere profile : current_atm
+  
+  >>>>>>               surface :  lambert      cste =    0.03000
+  >>>>>>               surface temperature =     -1.00000
+  
+  >>>>>>               Incident radiation field : kurudz_medium
+ 
+  >>>>>>                       sza :   60.00000
+  
+   (sub. read_data) finish read artdeco_in.dat
+  
+     --> read  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/kdis/kdis_gamelw_3_def.dat
+ 
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/input/uniform_gases_conc.dat
+ 
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/atm/atm_current_atm.dat
+ 
+ Nb gases in kdis    :            3
+ Nb gases in uniform :            1
+ Nb gases in atm     :            2
+ 
+  
+   (sub. read_data) read artdeco_constant.dat/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/input/artdeco_constants.dat
+  
+ 
+  >>>>>>                     mm_air       :    28.969999999999999     
+  >>>>>>                     mm_o3        :    48.000000000000000     
+  >>>>>>                     amu          :    1.6605389210000000E-024
+  >>>>>>                     reflamb      :   0.55000000000000004     
+  >>>>>>                     cp_air       :    1.0120000000000000     
+  
+   (sub. read_data) create the output directory /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/out/kdis_opac+cirrus/
+  
+  
+   (sub. read_data) Start to read k-distribution input files
+  
+     --> read  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/kdis/kdis_gamelw_3_def.dat
+     --> read  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/kdis/kdis_gamelw_3_co2.dat
+     --> read  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/kdis/kdis_gamelw_3_o3.dat
+     --> read  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/kdis/kdis_gamelw_3_h2o.dat
+  
+   (sub. read_data) finish read k-distribution input files
+  
+  
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/input/od_spec.dat
+ 
+   (sub. read_data) find file /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/betal/betal_opac_fog.dat
+   (sub. read_data) no file /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/opt/opt_baum_ghm_cirrus_40.dat
+ 
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/betal/betal_opac_fog.dat
+ 
+ ptcle_opt_exist F
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/prop/prop_baum_ghm_cirrus_40.dat
+  
+   (sub. read_data) read Baum cirrus particles LUT  
+ 
+   NOTE: The depolarization factor is taken to be wavelengths independant
+ 
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/input/uniform_gases_conc.dat
+ 
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/atm/atm_current_atm.dat
+  
+   (sub. read_data) read particle vertical distribution files
+  
+     --> read  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/input/vdist/vdist_opac_fog.dat
+     --> read  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/input/vdist/vdist_baum_ghm_cirrus_40.dat
+  
+   (sub. read_data) read /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/solrad/solrad_kdis_gamelw_3_kurudz_medium.dat
+ 
+   (sub. get_opt)           39  new optical prop. will be computed
+ 
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     0.55000  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     8.00000  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     8.13008  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     8.26446  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     8.40336  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     8.54701  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     8.69565  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     8.84956  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     9.00901  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     9.17431  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     9.34580  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     9.52381  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     9.70874  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @     9.90099  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    10.10101  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    10.30928  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    10.52632  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    10.75269  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    10.98901  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    11.23596  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    11.49425  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    11.76471  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    12.04819  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    12.34568  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    12.65823  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    12.98701  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    13.33333  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    13.69863  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    14.08451  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    14.49275  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    14.92537  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    15.38462  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    15.87302  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    16.39344  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    16.94915  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    17.54386  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    18.18182  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    18.86792  microns
+   (sub. get_opt) compute optical properties for   baum_ghm_cirrus_40 @    19.60784  microns
+ icase, ptcle_nang_phasemat_new           1         498
+ icase, ptcle_nang_phasemat_new           2         498
+ icase, ptcle_nang_phasemat_new           3         498
+ icase, ptcle_nang_phasemat_new           4         498
+ icase, ptcle_nang_phasemat_new           5         498
+ icase, ptcle_nang_phasemat_new           6         498
+ icase, ptcle_nang_phasemat_new           7         498
+ icase, ptcle_nang_phasemat_new           8         498
+ icase, ptcle_nang_phasemat_new           9         498
+ icase, ptcle_nang_phasemat_new          10         498
+ icase, ptcle_nang_phasemat_new          11         498
+ icase, ptcle_nang_phasemat_new          12         498
+ icase, ptcle_nang_phasemat_new          13         498
+ icase, ptcle_nang_phasemat_new          14         498
+ icase, ptcle_nang_phasemat_new          15         498
+ icase, ptcle_nang_phasemat_new          16         498
+ icase, ptcle_nang_phasemat_new          17         498
+ icase, ptcle_nang_phasemat_new          18         498
+ icase, ptcle_nang_phasemat_new          19         498
+ icase, ptcle_nang_phasemat_new          20         498
+ icase, ptcle_nang_phasemat_new          21         498
+ icase, ptcle_nang_phasemat_new          22         498
+ icase, ptcle_nang_phasemat_new          23         498
+ icase, ptcle_nang_phasemat_new          24         498
+ icase, ptcle_nang_phasemat_new          25         498
+ icase, ptcle_nang_phasemat_new          26         498
+ icase, ptcle_nang_phasemat_new          27         498
+ icase, ptcle_nang_phasemat_new          28         498
+ icase, ptcle_nang_phasemat_new          29         498
+ icase, ptcle_nang_phasemat_new          30         498
+ icase, ptcle_nang_phasemat_new          31         498
+ icase, ptcle_nang_phasemat_new          32         498
+ icase, ptcle_nang_phasemat_new          33         498
+ icase, ptcle_nang_phasemat_new          34         498
+ icase, ptcle_nang_phasemat_new          35         498
+ icase, ptcle_nang_phasemat_new          36         498
+ icase, ptcle_nang_phasemat_new          37         498
+ icase, ptcle_nang_phasemat_new          38         498
+ icase, ptcle_nang_phasemat_new          39         498
+ 
+   (sub. get_opt) Set-up the optical properties variables for Betal expansion and RT
+ 
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     8.00000  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     8.13008  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     8.26446  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     8.40336  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     8.54701  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     8.69565  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     8.84956  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     9.00901  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     9.17431  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     9.34580  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     9.52381  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     9.70874  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @     9.90099  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    10.10101  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    10.30928  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    10.52632  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    10.75269  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    10.98901  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    11.23596  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    11.49425  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    11.76471  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    12.04819  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    12.34568  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    12.65823  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    12.98701  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    13.33333  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    13.69863  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    14.08451  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    14.49275  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    14.92537  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    15.38462  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    15.87302  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    16.39344  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    16.94915  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    17.54386  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    18.18182  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    18.86792  microns
+   (sub. get_betal) Read from  Betal_l for             opac_fog @    19.60784  microns
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     8.00000  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9990214111193063     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027680375418067     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     8.13008  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9990077864104443     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027509460571755     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     8.26446  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989901579853582     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027348116640331     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     8.40336  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9990049259407878     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027187926327281     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     8.54701  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989968848317983     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027053540710122     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     8.69565  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989724234121888     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026940288133197     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     8.84956  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989846753981195     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026845928556436     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     9.00901  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989382551376165     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026765120047281     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     9.17431  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989347356220797     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026713297489245     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     9.34580  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989684589283090     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026710511893682     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     9.52381  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989279264311475     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026885910000161     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     9.70874  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9989285633021379     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027072121349048     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @     9.90099  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9988951684480782     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027362739162831     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    10.10101  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9988614975088739     
+     (get_betal) Phasemat recomp int (trapz) =   2.0028337791380162     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    10.30928  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9988500706195165     
+     (get_betal) Phasemat recomp int (trapz) =   2.0029333343640765     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    10.52632  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9988623120010856     
+     (get_betal) Phasemat recomp int (trapz) =   2.0030159936463363     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    10.75269  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9988103343635799     
+     (get_betal) Phasemat recomp int (trapz) =   2.0030260664596473     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    10.98901  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9987867019459495     
+     (get_betal) Phasemat recomp int (trapz) =   2.0029816355424517     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    11.23596  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9987198771315926     
+     (get_betal) Phasemat recomp int (trapz) =   2.0029073406748461     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    11.49425  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9986983819310846     
+     (get_betal) Phasemat recomp int (trapz) =   2.0028679846348170     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    11.76471  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9986804140095555     
+     (get_betal) Phasemat recomp int (trapz) =   2.0028301041734888     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    12.04819  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9986673734006859     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027947674445921     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    12.34568  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9986555064732001     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027643405464315     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    12.65823  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9986243709112466     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027332270507112     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    12.98701  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9986060554602780     
+     (get_betal) Phasemat recomp int (trapz) =   2.0027037258748375     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    13.33333  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9985821553494725     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026701902684758     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    13.69863  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9985559455963178     
+     (get_betal) Phasemat recomp int (trapz) =   2.0026380942039248     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    14.08451  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9985169468140884     
+     (get_betal) Phasemat recomp int (trapz) =   2.0025940690039619     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    14.49275  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984834582617186     
+     (get_betal) Phasemat recomp int (trapz) =   2.0025437082445601     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    14.92537  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984883558842550     
+     (get_betal) Phasemat recomp int (trapz) =   2.0024859550194289     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    15.38462  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984778009331206     
+     (get_betal) Phasemat recomp int (trapz) =   2.0024326741147398     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    15.87302  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9985054709953780     
+     (get_betal) Phasemat recomp int (trapz) =   2.0023791998764371     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    16.39344  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9985349555315981     
+     (get_betal) Phasemat recomp int (trapz) =   2.0023222206758913     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    16.94915  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984571600581771     
+     (get_betal) Phasemat recomp int (trapz) =   2.0022669332915131     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    17.54386  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984917542100320     
+     (get_betal) Phasemat recomp int (trapz) =   2.0021850952186631     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    18.18182  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984793694368266     
+     (get_betal) Phasemat recomp int (trapz) =   2.0021064564563309     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    18.86792  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984717381277253     
+     (get_betal) Phasemat recomp int (trapz) =   2.0020396953993429     
+     (get_betal) trunc coeff=   0.0000000000000000     
+   (sub. get_betal) Get Betal_l (no truncation) for   baum_ghm_cirrus_40 @    19.60784  microns
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9984595004033510     
+     (get_betal) Phasemat recomp int (trapz) =   2.0019999480319579     
+     (get_betal) trunc coeff=   0.0000000000000000     
+  
+   (sub. get_solrad) Select the solar radiation for the band to be used 
+  
+   (sub. get_solrad) exit OK
+  
+ 
+   (sub. get_layers) allocate arrays...
+ 
+   (sub. get_layers) set layer properties
+ 
+   (sub. get_layers)     lambda       Tot. Ray. Opacity
+                        8.0000000        0.0000021
+                        8.1300810        0.0000020
+                        8.2644620        0.0000018
+                        8.4033610        0.0000017
+                        8.5470090        0.0000016
+                        8.6956520        0.0000015
+                        8.8495580        0.0000014
+                        9.0090090        0.0000013
+                        9.1743120        0.0000012
+                        9.3457950        0.0000011
+                        9.5238090        0.0000010
+                        9.7087380        0.0000010
+                        9.9009900        0.0000009
+                       10.1010100        0.0000008
+                       10.3092780        0.0000008
+                       10.5263160        0.0000007
+                       10.7526880        0.0000006
+                       10.9890110        0.0000006
+                       11.2359550        0.0000005
+                       11.4942530        0.0000005
+                       11.7647060        0.0000004
+                       12.0481930        0.0000004
+                       12.3456790        0.0000004
+                       12.6582280        0.0000003
+                       12.9870130        0.0000003
+                       13.3333330        0.0000003
+                       13.6986300        0.0000002
+                       14.0845070        0.0000002
+                       14.4927540        0.0000002
+                       14.9253730        0.0000002
+                       15.3846150        0.0000002
+                       15.8730150        0.0000001
+                       16.3934420        0.0000001
+                       16.9491520        0.0000001
+                       17.5438590        0.0000001
+                       18.1818180        0.0000001
+                       18.8679240        0.0000001
+                       19.6078430        0.0000001
+  
+   (sub. get_layers) exit OK
+  
+ 
+   (sub. call_od) set DISORT arguments
+ 
+                  DISORT will be called    2916  times
+                  (maximum number of call per wavelength is     240)
+ 
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   63
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     8.00000  microns with nai=    60
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+ ******* WARNING >>>>>>  CHEKIN--vertical temperature step may be too large for good accuracy
+
+
+
+ >>>>>>  TOO MANY WARNING MESSAGES --  They will no longer be printed  <<<<<<<
+
+
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   64
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     8.13008  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   65
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     8.26446  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   66
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     8.40336  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   67
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     8.54701  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   68
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     8.69565  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   69
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     8.84956  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   70
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     9.00901  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   71
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=     9.17431  microns with nai=    40
+                  run DISORT for lambda=     9.34580  microns with nai=   160
+                  run DISORT for lambda=     9.52381  microns with nai=   160
+                  run DISORT for lambda=     9.70874  microns with nai=    80
+                  run DISORT for lambda=     9.90099  microns with nai=    80
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   76
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    10.10101  microns with nai=    16
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   77
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    10.30928  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   78
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    10.52632  microns with nai=    20
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   79
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    10.75269  microns with nai=    20
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   80
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    10.98901  microns with nai=    20
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   81
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    11.23596  microns with nai=    20
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   82
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    11.49425  microns with nai=    20
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   83
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    11.76471  microns with nai=    20
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   84
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    12.04819  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   85
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    12.34568  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   86
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    12.65823  microns with nai=    80
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   87
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    12.98701  microns with nai=    80
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   88
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    13.33333  microns with nai=   120
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   89
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000100000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    13.69863  microns with nai=   240
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   90
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    14.08451  microns with nai=   240
+                  run DISORT for lambda=    14.49275  microns with nai=   240
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   92
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000100000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    14.92537  microns with nai=   240
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   93
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    15.38462  microns with nai=   120
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   94
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    15.87302  microns with nai=   120
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   95
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    16.39344  microns with nai=   120
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   96
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    16.94915  microns with nai=    60
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   97
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    17.54386  microns with nai=    60
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   98
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    18.18182  microns with nai=    40
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band   99
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    18.86792  microns with nai=    20
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (sub. set_gasabs)    WARNING 
+   For k-dis band  100
+    The weight of the effective (ai,ki) is not normalized to 1.0
+   SUM(ai_eff) =      1.00000000000000
+  We renormalize it 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+                  run DISORT for lambda=    19.60784  microns with nai=    20
+   
+   (sub. call_od) finished to run DISORT
+   
+ 
+   (sub. get_band_int) compute integrated radiative values 
+ 
+   (sub. write_data) write result files in directory /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/out/kdis_opac+cirrus/
+ 
+ 
+           Exit ARTDECO OK                  
+       - CPU time      0.52244E+01 sec(s) -
+ ===========================================

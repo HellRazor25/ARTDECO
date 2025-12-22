@@ -1,0 +1,10 @@
+# 
+#  Transmission filter file 
+#  for use in ARTDECO 
+# 
+# nlambda 
+   2
+# 
+# lamb(microns)    transmission 
+   0.40700     1.00000
+   0.55400     1.00000

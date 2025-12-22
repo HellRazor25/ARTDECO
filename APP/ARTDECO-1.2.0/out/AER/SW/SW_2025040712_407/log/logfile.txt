@@ -1,0 +1,3011 @@
+
+ in_root --> input/AER/SW/SW_2025040712_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+  
+ Start Read from :    /home/usuaris/csl/constan/ARTDECO-1.2.0/input/AER/SW/SW_2025040712_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                                                   
+ ===========================================
+            Running ARTDECO v 1.0
+ 
+   (sub. read_data) read artdeco_in.dat
+ 
+  >>>>>>               keywords : verbose print_down_rad atm_in_ppmv
+  
+  >>>>>>               Output root name  : AER/SW/SW_2025040712
+ 
+  >>>>>>               mode :    kdis                       gamesw_1
+ 
+  >>>>>>               gas :  co2
+                               o3
+                               h2o
+ 
+  >>>>>>               no filter 
+ 
+  >>>>>>               bondary wavelengths :     0.40600      0.40800
+ 
+  >>>>>>               depol_value :   -1.00000
+ 
+  >>>>>>               particle(s) :            2025040712_1_aer_sw
+  >>>>>>                                        2025040712_2_aer_sw
+  >>>>>>                                        2025040712_3_aer_sw
+  >>>>>>                                        2025040712_4_aer_sw
+  >>>>>>                                        2025040712_5_aer_sw
+  >>>>>>                                        2025040712_6_aer_sw
+  >>>>>>                                        2025040712_7_aer_sw
+  >>>>>>                                        2025040712_8_aer_sw
+  >>>>>>                                        2025040712_9_aer_sw
+  >>>>>>                                       2025040712_10_aer_sw
+  >>>>>>                                       2025040712_11_aer_sw
+  >>>>>>                                       2025040712_12_aer_sw
+  >>>>>>                                       2025040712_13_aer_sw
+  >>>>>>                                       2025040712_14_aer_sw
+  >>>>>>                                       2025040712_15_aer_sw
+  >>>>>>                                       2025040712_16_aer_sw
+  >>>>>>                                       2025040712_17_aer_sw
+  >>>>>>                                       2025040712_18_aer_sw
+ 
+  >>>>>>               truncation method : dm
+ 
+  >>>>>>               nbetal :      10
+ 
+  >>>>>>               RTE solver : disort
+ 
+  >>>>>>               Thermal emission : yes
+ 
+  >>>>>>               nmat :    1
+ 
+  >>>>>>               Atmosphere profile : current_atm_ppmv
+  
+  >>>>>>               surface: lambert sw_2025040712
+  >>>>>>               surface temperature =    294.04880
+  
+  >>>>>>               Incident radiation field : kurudz_medium
+ 
+  >>>>>>                       sza :   34.50800
+ 
+  >>>>>>                       vza :  180.00000
+                                        0.00000
+ 
+  >>>>>>                       vaa :    0.00000
+                                       90.00000
+                                      180.00000
+  
+   (sub. read_data) finish read artdeco_in.dat
+  
+     --> read  /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_def.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/input/uniform_gases_conc.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/atm/atm_current_atm_ppmv.dat
+ 
+ Nb gases in kdis    :            3
+ Nb gases in uniform :            1
+ Nb gases in atm     :            2
+ 
+  
+   (sub. read_data) read artdeco_constant.dat/home/usuaris/csl/constan/ARTDECO-1.2.0/input/artdeco_constants.dat
+  
+ 
+  >>>>>>                     mm_air       :    28.969999999999999     
+  >>>>>>                     mm_o3        :    48.000000000000000     
+  >>>>>>                     amu          :    1.6605389210000000E-024
+  >>>>>>                     reflamb      :   0.55000000000000004     
+  >>>>>>                     cp_air       :    1.0120000000000000     
+  
+   (sub. read_data) create the output directory /home/usuaris/csl/constan/ARTDECO-1.2.0/out/AER/SW/SW_2025040712/
+  
+  
+   (sub. read_data) Start to read k-distribution input files
+  
+     --> read  /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_def.dat
+     --> read  /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_co2.dat
+     --> read  /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_o3.dat
+     --> read  /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_h2o.dat
+  
+   (sub. read_data) finish read k-distribution input files
+  
+  
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/input/od_spec.dat
+ 
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_1_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_2_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_3_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_4_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_5_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_6_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_7_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_8_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_9_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_10_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_11_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_12_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_13_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_14_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_15_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_16_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_17_aer_sw.dat
+   (sub. read_data) find file /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_18_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_1_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_2_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_3_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_4_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_5_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_6_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_7_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_8_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_9_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_10_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_11_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_12_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_13_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_14_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_15_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_16_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_17_aer_sw.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/opt/opt_2025040712_18_aer_sw.dat
+ 
+ 
+   NOTE: The depolarization factor is taken to be wavelengths independant
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/input/uniform_gases_conc.dat
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/atm/atm_current_atm_ppmv.dat
+  
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/surface/surfalb_sw_2025040712.dat
+  
+                     Interpolate the surface albedo to working wavelengths
+  
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO-1.2.0/lib/solrad/solrad_kdis_gamesw_1_kurudz_medium.dat
+ 
+   (sub. get_opt)            0  new optical prop. will be computed
+ 
+   (sub. get_opt) Set-up the optical properties variables for Betal expansion and RT
+ 
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_1_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_2_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_3_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_4_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_5_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_6_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_7_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_8_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for  2025040712_9_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_10_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_11_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_12_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_13_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_14_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_15_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_16_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_17_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40593  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40609  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40626  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40642  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40659  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40675  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40692  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40708  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40725  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40742  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40758  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40775  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40791  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+   (sub. get_betal) Get Betal_l (Delta-M) for 2025040712_18_aer_sw @     0.40808  microns
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+   (sub. get_betal)  WARNING:
+          if betal(1,nbetal) = 0
+          we force betal(2:6,nbetal) = 0 
+          This may change at some point !! 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+     (get_betal) Phasemat int  (gauss)       =   1.9999997246606696     
+     (get_betal) Phasemat recomp int (trapz) =   2.0005281618940289     
+     (get_betal) trunc coeff=   2.3759677035483883E-002
+  
+   (sub. get_solrad) Select the solar radiation for the band to be used 
+  
+   (sub. get_solrad) exit OK
+  
+ 
+   (sub. get_layers) allocate arrays...
+ 
+   (sub. get_layers) set layer properties
+ 
+   (sub. get_layers)     lambda       Tot. Ray. Opacity
+                        0.4059270        0.3363983
+                        0.4060910        0.3358354
+                        0.4062560        0.3352704
+                        0.4064210        0.3347065
+                        0.4065870        0.3341404
+                        0.4067520        0.3335789
+                        0.4069180        0.3330152
+                        0.4070830        0.3324561
+                        0.4072490        0.3318948
+                        0.4074150        0.3313347
+                        0.4075810        0.3307758
+                        0.4077470        0.3302181
+                        0.4079140        0.3296582
+                        0.4080800        0.3291028
+  
+   (sub. get_layers) exit OK
+  
+ 
+   (sub. call_od) set DISORT arguments
+ 
+                  DISORT will be called      14  times
+                  (maximum number of call per wavelength is       1)
+ 
+                  run DISORT for lambda=     0.40593  microns with nai=     1
+                  run DISORT for lambda=     0.40609  microns with nai=     1
+                  run DISORT for lambda=     0.40626  microns with nai=     1
+                  run DISORT for lambda=     0.40642  microns with nai=     1
+                  run DISORT for lambda=     0.40659  microns with nai=     1
+                  run DISORT for lambda=     0.40675  microns with nai=     1
+                  run DISORT for lambda=     0.40692  microns with nai=     1
+                  run DISORT for lambda=     0.40708  microns with nai=     1
+                  run DISORT for lambda=     0.40725  microns with nai=     1
+                  run DISORT for lambda=     0.40742  microns with nai=     1
+                  run DISORT for lambda=     0.40758  microns with nai=     1
+                  run DISORT for lambda=     0.40775  microns with nai=     1
+                  run DISORT for lambda=     0.40791  microns with nai=     1
+                  run DISORT for lambda=     0.40808  microns with nai=     1
+   
+   (sub. call_od) finished to run DISORT
+   
+ 
+   (sub. get_band_int) compute integrated radiative values 
+ 
+   (sub. write_data) write result files in directory /home/usuaris/csl/constan/ARTDECO-1.2.0/out/AER/SW/SW_2025040712/
+ 
+ 
+           Exit ARTDECO OK                  
+       - CPU time      0.13808E+02 sec(s) -
+ ===========================================

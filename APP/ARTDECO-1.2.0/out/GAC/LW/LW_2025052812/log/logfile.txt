@@ -1,0 +1,96 @@
+
+ in_root --> input/GAC/LW/LW_2025052812_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+  
+ Start Read from :    /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/input/GAC/LW/LW_2025052812_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                    
+ ===========================================
+            Running ARTDECO v 1.0
+ 
+   (sub. read_data) read artdeco_in.dat
+ 
+  >>>>>>               keywords : verbose flux_only atm_in_ppmv
+  
+  >>>>>>               Output root name  : GAC/LW/LW_2025052812
+ 
+  >>>>>>               mode :    kdis                       gamesw_1
+ 
+  >>>>>>               gas :  co2
+                               o3
+                               h2o
+ 
+  >>>>>>               no filter 
+ 
+  >>>>>>               bondary wavelengths :     0.35000      0.40800
+ 
+  >>>>>>               depol_value :   -1.00000
+ 
+  >>>>>>               particle(s) :                     aerosol_lw
+  >>>>>>                                        2025052812_1_cld_lw
+  >>>>>>                                        2025052812_2_cld_lw
+ 
+  >>>>>>               truncation method : dm
+ 
+  >>>>>>               nbetal :      10
+ 
+  >>>>>>               RTE solver : disort
+ 
+  >>>>>>               Thermal emission : yes
+ 
+  >>>>>>               nmat :    1
+ 
+  >>>>>>               Atmosphere profile : current_atm_ppmv
+  
+  >>>>>>               surface :  lambert      cste =    0.01560
+  >>>>>>               surface temperature =    295.14620
+  
+  >>>>>>               Incident radiation field : kurudz_medium
+ 
+  >>>>>>                       sza :   20.02900
+  
+   (sub. read_data) finish read artdeco_in.dat
+  
+     --> read  /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_def.dat
+ 
+   (sub. read_data) read /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/input/uniform_gases_conc.dat
+ 
+   (sub. read_data) read /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/atm/atm_current_atm_ppmv.dat
+ 
+ Nb gases in kdis    :            3
+ Nb gases in uniform :            1
+ Nb gases in atm     :            2
+ 
+  
+   (sub. read_data) read artdeco_constant.dat/mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/input/artdeco_constants.dat
+  
+ 
+  >>>>>>                     mm_air       :    28.969999999999999     
+  >>>>>>                     mm_o3        :    48.000000000000000     
+  >>>>>>                     amu          :    1.6605389210000000E-024
+  >>>>>>                     reflamb      :   0.55000000000000004     
+  >>>>>>                     cp_air       :    1.0120000000000000     
+  
+   (sub. read_data) create the output directory /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/out/GAC/LW/LW_2025052812/
+  
+  
+   (sub. read_data) Start to read k-distribution input files
+  
+     --> read  /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_def.dat
+     --> read  /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_co2.dat
+     --> read  /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_o3.dat
+     --> read  /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/kdis/kdis_gamesw_1_h2o.dat
+  
+   (sub. read_data) finish read k-distribution input files
+  
+  
+   (sub. read_data) read /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/input/od_spec.dat
+ 
+   (sub. read_data) no file /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/opt/opt_aerosol_lw.dat
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (in sub. read_data)  : ERROR 
+  You need to provide an optical properties file   
+  for particle aerosol_lw
+  if you want interpolated optical properties 
+  Required file is :
+ /mnt/c/Users/ferna/Documents/ARTDECO/Automatización_CGD/ARTDECO-1.2.0/lib/opt/opt_aerosol_lw.dat
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 

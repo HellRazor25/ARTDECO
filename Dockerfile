@@ -12,8 +12,8 @@ COPY requirements.txt .
 # Download Package Information and install dependencies
 RUN apt-get update -y && \
     apt-get install -y xauth && \
-    apt-get install -y python3-tk tk sudo && \
-    rm -rf /var/lib/apt/lists/* && \ 
+    apt-get install -y python3-tk tk sudo libgfortran5 && \
+    rm -rf /var/lib/apt/lists/* && \
     pip install --no-cache-dir -r requirements.txt
 
 ARG UID=1000
@@ -31,4 +31,3 @@ RUN groupadd -g $GID $USERNAME && \
     chmod 0440 /etc/sudoers.d/$USERNAME
 
 CMD ["python3", "Main_inputs_ARTDECO.py"]
-

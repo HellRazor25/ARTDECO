@@ -1,0 +1,15 @@
+# 
+# Refractive index taken form aeronet
+# 
+# Material :
+# aeronet
+# 
+#  nlambda = 
+5
+# wavelength          ref.real         ref.imag  
+#   [um]      
+0.44000     1.591400e+00      1.591600e-02
+0.67500     1.600000e+00      2.722700e-02
+0.87000     1.600000e+00      4.076900e-02
+1.02000     1.600000e+00      4.636100e-02
+200.0000     1.600000e+00      4.636100e-02

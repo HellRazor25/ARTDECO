@@ -1,0 +1,284 @@
+
+ in_root --> input/kokha_ref_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+  
+ Start Read from :    /home/usuaris/csl/constan/ARTDECO/ARTDECO-1.2.0/ARTDECO-1.2.0/input/kokha_ref_artdeco_in.dat                                                                                                                                                                                                                                                                                                                                                                                                                        
+ ===========================================
+            Running ARTDECO v 1.0
+ 
+   (sub. read_data) read artdeco_in.dat
+ 
+  >>>>>>               keywords : verbose print_betal print_recomp print_down_rad
+  
+  >>>>>>               Output root name  : kokhanovsky_rayleigh_disort
+ 
+  >>>>>>               mode : mono
+ 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+  (in sub. read_data)  : WARNING                  
+        In monochromatic mode, ARTDECO does not   
+        account for gas absorption (and emission) 
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+  >>>>>>               gas :  none
+ 
+  >>>>>>               no filter 
+ 
+  >>>>>>               wavelengths :    0.41200
+ 
+  >>>>>>               depol_value :    0.00000
+ 
+  >>>>>>               no particle 
+ 
+  >>>>>>               truncation method : none
+ 
+  >>>>>>               nbetal :      -1
+ 
+  >>>>>>               RTE solver : disort
+ 
+  >>>>>>               Thermal emission : no
+ 
+  >>>>>>               nmat :    1
+ 
+  >>>>>>               Atmosphere profile : current_atm
+  
+  >>>>>>               surface :  lambert      cste =    0.00000
+  >>>>>>               surface temperature =     -1.00000
+ 
+  >>>>>>                       sza :   60.00000
+ 
+  >>>>>>                       vza :  180.00000
+                                      179.00000
+                                      178.00000
+                                      177.00000
+                                      176.00000
+                                      175.00000
+                                      174.00000
+                                      173.00000
+                                      172.00000
+                                      171.00000
+                                      170.00000
+                                      169.00000
+                                      168.00000
+                                      167.00000
+                                      166.00000
+                                      165.00000
+                                      164.00000
+                                      163.00000
+                                      162.00000
+                                      161.00000
+                                      160.00000
+                                      159.00000
+                                      158.00000
+                                      157.00000
+                                      156.00000
+                                      155.00000
+                                      154.00000
+                                      153.00000
+                                      152.00000
+                                      151.00000
+                                      150.00000
+                                      149.00000
+                                      148.00000
+                                      147.00000
+                                      146.00000
+                                      145.00000
+                                      144.00000
+                                      143.00000
+                                      142.00000
+                                      141.00000
+                                      140.00000
+                                      139.00000
+                                      138.00000
+                                      137.00000
+                                      136.00000
+                                      135.00000
+                                      134.00000
+                                      133.00000
+                                      132.00000
+                                      131.00000
+                                      130.00000
+                                      129.00000
+                                      128.00000
+                                      127.00000
+                                      126.00000
+                                      125.00000
+                                      124.00000
+                                      123.00000
+                                      122.00000
+                                      121.00000
+                                      120.00000
+                                      119.00000
+                                      118.00000
+                                      117.00000
+                                      116.00000
+                                      115.00000
+                                      114.00000
+                                      113.00000
+                                      112.00000
+                                      111.00000
+                                      110.00000
+                                      109.00000
+                                      108.00000
+                                      107.00000
+                                      106.00000
+                                      105.00000
+                                      104.00000
+                                      103.00000
+                                      102.00000
+                                      101.00000
+                                      100.00000
+                                       99.00000
+                                       98.00000
+                                       97.00000
+                                       96.00000
+                                       95.00000
+                                       94.00000
+                                       93.00000
+                                       92.00000
+                                       91.00000
+                                       89.00000
+                                       88.00000
+                                       87.00000
+                                       86.00000
+                                       85.00000
+                                       84.00000
+                                       83.00000
+                                       82.00000
+                                       81.00000
+                                       80.00000
+                                       79.00000
+                                       78.00000
+                                       77.00000
+                                       76.00000
+                                       75.00000
+                                       74.00000
+                                       73.00000
+                                       72.00000
+                                       71.00000
+                                       70.00000
+                                       69.00000
+                                       68.00000
+                                       67.00000
+                                       66.00000
+                                       65.00000
+                                       64.00000
+                                       63.00000
+                                       62.00000
+                                       61.00000
+                                       60.00000
+                                       59.00000
+                                       58.00000
+                                       57.00000
+                                       56.00000
+                                       55.00000
+                                       54.00000
+                                       53.00000
+                                       52.00000
+                                       51.00000
+                                       50.00000
+                                       49.00000
+                                       48.00000
+                                       47.00000
+                                       46.00000
+                                       45.00000
+                                       44.00000
+                                       43.00000
+                                       42.00000
+                                       41.00000
+                                       40.00000
+                                       39.00000
+                                       38.00000
+                                       37.00000
+                                       36.00000
+                                       35.00000
+                                       34.00000
+                                       33.00000
+                                       32.00000
+                                       31.00000
+                                       30.00000
+                                       29.00000
+                                       28.00000
+                                       27.00000
+                                       26.00000
+                                       25.00000
+                                       24.00000
+                                       23.00000
+                                       22.00000
+                                       21.00000
+                                       20.00000
+                                       19.00000
+                                       18.00000
+                                       17.00000
+                                       16.00000
+                                       15.00000
+                                       14.00000
+                                       13.00000
+                                       12.00000
+                                       11.00000
+                                       10.00000
+                                        9.00000
+                                        8.00000
+                                        7.00000
+                                        6.00000
+                                        5.00000
+                                        4.00000
+                                        3.00000
+                                        2.00000
+                                        1.00000
+                                        0.00000
+ 
+  >>>>>>                       vaa :    0.00000
+                                       90.00000
+                                      180.00000
+  
+   (sub. read_data) finish read artdeco_in.dat
+  
+  
+   (sub. read_data) read artdeco_constant.dat/home/usuaris/csl/constan/ARTDECO/ARTDECO-1.2.0/ARTDECO-1.2.0/input/artdeco_constants.dat
+  
+ 
+  >>>>>>                     mm_air       :    28.969999999999999     
+  >>>>>>                     mm_o3        :    48.000000000000000     
+  >>>>>>                     amu          :    1.6605389210000000E-024
+  >>>>>>                     reflamb      :   0.55000000000000004     
+  >>>>>>                     cp_air       :    1.0120000000000000     
+  
+   (sub. read_data) create the output directory /home/usuaris/csl/constan/ARTDECO/ARTDECO-1.2.0/ARTDECO-1.2.0/out/kokhanovsky_rayleigh_disort/
+  
+  
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO/ARTDECO-1.2.0/ARTDECO-1.2.0/input/od_spec.dat
+ 
+   NOTE: The depolarization factor is taken to be wavelengths independant
+ 
+   (sub. read_data) read /home/usuaris/csl/constan/ARTDECO/ARTDECO-1.2.0/ARTDECO-1.2.0/lib/atm/atm_current_atm.dat
+  
+   (sub. get_solrad) Reflectivity are computed in mono mode --> F0 = 1.0
+  
+   (sub. get_solrad) exit OK
+  
+ 
+   (sub. get_layers) allocate arrays...
+ 
+   (sub. get_layers) set layer properties
+ 
+   (sub. get_layers)     lambda       Tot. Ray. Opacity
+                        0.4120000        0.3262047
+  
+   (sub. get_layers) exit OK
+  
+ 
+   (sub. call_od) set DISORT arguments
+ 
+                  DISORT will be called       1  times
+ 
+                  run DISORT for lambda=     0.41200  microns
+   
+   (sub. call_od) finished to run DISORT
+   
+ 
+   (sub. write_data) write result files in directory /home/usuaris/csl/constan/ARTDECO/ARTDECO-1.2.0/ARTDECO-1.2.0/out/kokhanovsky_rayleigh_disort/
+ 
+ 
+           Exit ARTDECO OK                  
+       - CPU time      0.11973E-01 sec(s) -
+ ===========================================

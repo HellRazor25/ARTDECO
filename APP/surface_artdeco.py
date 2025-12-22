@@ -6,186 +6,304 @@ from netCDF4 import Dataset
 from datetime import datetime, timedelta
 import re
 
-r'''
-Variables que usaré para validar la función...las copio directamente de Main_inputs_ARTDECO.m
-
-
-path = 'C:\Users\ferna\Desktop\ARTDECO - FERNANDO'
-min_wvl = 0.350; % Minimum wavelenth in the spectral range (microns)
-max_wvl = 0.408; % Maximum wavelenth in the spectral range (microns)
-v_date = datenum(2025,2,3,12,0,0);
-v_date = datetime(2025, 2, 3, 12, 0, 0)
-bool_cld = False
-bool_aer = True
-bool_sw = True
-bool_lw = False
-lat_place = 41.38
-lon_place = 2.11
-'''
 
 def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place):
     """
-    Función que genera los archivos de superficie para ARTDECO en simulaciones SW y LW.
-    
-    Parámetros:
-        path (str): Ruta base de trabajo.
-        min_wvl (float): Longitud de onda mínima (en micras) del rango espectral.
-        max_wvl (float): Longitud de onda máxima (en micras) del rango espectral.
-        date (datetime): Fecha y hora de interés (objeto datetime).
-            date --> fecha y hora de simulación en matlab se carga con 
-                    v_date = datenum(2025,2,3,12,0,0);  -  % All the dates are scanned - 
-                    if hour(v_date(k)) == 0
-                        bool_sw = false;
-                    end
+    Genera los archivos de superficie para ARTDECO en SW y/o LW.
 
-        bool_cld (bool): Indica si la escena atmosférica tiene nubes.
-        bool_aer (bool): Indica si la escena atmosférica tiene aerosoles.
-        bool_sw (bool): Si se desea generar el archivo para simulación en SW.
-        bool_lw (bool): Si se desea generar el archivo para simulación en LW.
-        lat_place (float): Latitud del lugar de la escena.
-        lon_place (float): Longitud del lugar de la escena.
+    - SW: crea surface.py + surfalb_<case>.dat (albedo espectral, desde AERONET, con dependencia eliminada > 1.02 µm)
+    - LW: crea surface.py con Surface_parameters/Surface_nature = cste y valores constantes (albedo = 1 - emisividad)
     """
-    
-    #############################################
-    # 1. Determinación del tipo de escena (str_type)
-    #############################################
+
+    # -------------------------
+    # Helpers
+    # -------------------------
+    def _set_kv(lines, key, value_literal):
+        """Reemplaza 'key = ...' por 'key = {value_literal}' (o lo añade al final si no existe)."""
+        pat = re.compile(rf'^(\s*){re.escape(key)}\s*=', re.I)
+        for i, ln in enumerate(lines):
+            m = pat.match(ln)
+            if m:
+                indent = m.group(1)
+                lines[i] = f'{indent}{key} = {value_literal}\n'
+                return
+        lines.append(f'{key} = {value_literal}\n')
+            
+
+    def _safe_float(x):
+        try:
+            v = float(np.asarray(x).squeeze())
+            return v if np.isfinite(v) else float("nan")
+        except Exception:
+            return float("nan")
+
+    def _season_months(dt):
+        """Devuelve lista de meses de la estación (DJF/MAM/JJA/SON)."""
+        m = dt.month
+        if m in (12, 1, 2):   # Winter
+            return [12, 1, 2]
+        if m in (3, 4, 5):    # Spring
+            return [3, 4, 5]
+        if m in (6, 7, 8):    # Summer
+            return [6, 7, 8]
+        return [9, 10, 11]    # Autumn
+
+    def _read_lambda_grid_sw():
+        """
+        Intenta leer lambda_GAME_SW.txt (o parecido) si existe.
+        Si no existe, crea una malla razonable entre min_wvl y max_wvl.
+        """
+        candidates = []
+        candidates += glob.glob(os.path.join(path, "resources", "*lambda*SW*.*"))
+        candidates += glob.glob(os.path.join(path, "resources", "*lambda*sw*.*"))
+
+        for f in candidates:
+            try:
+                arr = np.loadtxt(f)
+                if arr.ndim == 1:
+                    w = arr
+                else:
+                    w = arr[:, 0]
+                w = w.astype(float)
+                w = w[(w >= min_wvl) & (w <= max_wvl)]
+                if w.size >= 2:
+                    return np.unique(w)
+            except Exception:
+                pass
+
+        # Fallback: ~200 puntos como en el ejemplo del manual
+        n = 208
+        if max_wvl <= min_wvl:
+            return np.array([min_wvl], dtype=float)
+        return np.linspace(min_wvl, max_wvl, n, dtype=float)
+
+    def _write_surfalb_dat(out_file, wvl_um, alb):
+        """
+        Formato como el ejemplo del manual:
+        # ...
+        <N>
+        # wavelength        albedo
+        # (microns)
+        <wvl> <alb>
+        """
+        wvl_um = np.asarray(wvl_um, dtype=float).ravel()
+        alb = np.asarray(alb, dtype=float).ravel()
+        if wvl_um.size != alb.size:
+            raise ValueError("wvl_um y alb deben tener el mismo tamaño")
+
+        with open(out_file, "w", encoding="utf-8") as f:
+            f.write("# Surface albedo : AERONET (seasonal mean)\n")
+            f.write("# Number of sampled values :\n")
+            f.write(f"{wvl_um.size}\n")
+            f.write("# wavelength        albedo\n")
+            f.write("# (microns)\n")
+            for w, a in zip(wvl_um, alb):
+                f.write(f"{w:0.7f}   {a:0.7f}\n")
+
+    # -------------------------
+    # Normaliza date
+    # -------------------------
+    if isinstance(date, str):
+        # Acepta "YYYY-mm-dd HH:MM:SS" o "YYYYmmddHH"
+        try:
+            date = datetime.strptime(date, "%Y-%m-%d %H:%M:%S")
+        except Exception:
+            date = datetime.strptime(date, "%Y%m%d%H")
+
+    if not isinstance(date, datetime):
+        raise TypeError("date debe ser datetime o string compatible")
+
+    # -------------------------
+    # 1) Tipo de escena
+    # -------------------------
     if bool_cld and bool_aer:
-        str_type = 'GAC'
+        str_type = "GAC"
     elif bool_cld and not bool_aer:
-        str_type = 'CLD'
-    elif not bool_cld and bool_aer:
-        str_type = 'AER'
+        str_type = "CLD"
+    elif (not bool_cld) and bool_aer:
+        str_type = "AER"
     else:
-        str_type = 'GAS'
-    
-    #############################################
-    # 2. Lectura del archivo plantilla "surface.py"
-    #############################################
-    template_path = os.path.join(path,  "templates","surface.py")
-    with open(template_path, "r") as file:
-        # Se lee todo el contenido y se almacena en una lista de líneas
-        template_lines = file.readlines()
+        str_type = "GAS"
 
-    
-    #############################################
-    # 3. Lectura de datos NetCDF para cálculo de SST y albedo
-    #############################################
-    #intentamos recuperar los archivos de internet, falta el codigo para recuperar de esta pagina 
-    #pagina web: https://urs.earthdata.nasa.gov/users/new
-    #user: fercho
-    #pw: ElJivarito1993!
+    # -------------------------
+    # 2) Carga plantilla surface.py
+    # -------------------------
+    template_path = os.path.join(path, "templates", "surface.py")
+    if not os.path.isfile(template_path):
+        raise FileNotFoundError(f"No existe plantilla surface.py en: {template_path}")
 
+    with open(template_path, "r", encoding="utf-8") as f:
+        template_lines = f.readlines()
 
-    # Buscamos el primer archivo que contenga 'NOAA20' y extensión .nc en el directorio 'path'
-    nc_files = glob.glob(os.path.join(path,"resources","NOAA20.nc"))
-    if not nc_files:
-        raise FileNotFoundError("No se encontró ningún archivo NOAA20.nc en la ruta indicada.")
-    
-    nc_file = nc_files[0]
-    
-    # Abrir el archivo NetCDF en modo lectura
-    with Dataset(nc_file, 'r') as nc:
-        # Imprimir las variables y grupos disponibles para depuración
-        #print("Variables en el grupo raíz:", nc.variables.keys())
-        #print("Grupos en el archivo:", nc.groups.keys())
-        #print("Información de la variable 'Conditions':", nc.variables['Conditions'])
-        
-        # Acceder al grupo 'Time_and_Position'
-        tp_group = nc.groups['Time_and_Position']
-        # Leer la longitud y latitud
-        lon_noaa = tp_group.variables['instrument_fov_longitude'][:]
-        lat_noaa = tp_group.variables['instrument_fov_latitude'][:]
-        # Leer el vector de tiempo (se asume que representa días desde 1970-01-01)
-        aux_time = nc.variables['time'][:]
-        # Convertir cada valor en aux_time a un objeto datetime
-        time_noaa = np.array([datetime(1970, 1, 1) + timedelta(days=float(t)) for t in aux_time])
-        
-        # Acceder al grupo 'TOA_and_Surface_Fluxes' para la emisividad
-        toa_group = nc.groups['TOA_and_Surface_Fluxes']
-        emissivity = toa_group.variables['longwave_surface_emissivity'][:]
-        
-        # Acceder al grupo 'Full_Footprint_Area' para la temperatura superficial
-        ffa_group = nc.groups['Full_Footprint_Area']
-        sst_noaa = ffa_group.variables['surface_skin_temperature'][:]
-        print("lon: ",lon_noaa,"lat: ", lat_noaa,"aux_time: ", aux_time,"toa: ", toa_group,"time_noaa: ", time_noaa,"emi: ", emissivity,"ffa: ", ffa_group,"sst: ", sst_noaa)
-   
+    # -------------------------
+    # 3) NOAA20 (emisividad + SST) con fallback (NO debe romper SW si falta)
+    # -------------------------
+    sst = float("nan")
+    emiss_sel = float("nan")
 
-    # Selección de datos cercanos a la ubicación y fecha de interés
-    # Se define una máscara para los datos que estén dentro de ±0.5° de la latitud y longitud deseadas
-    mask = (
-        (lon_noaa < (lon_place + 0.5)) & (lon_noaa > (lon_place - 0.5)) &
-        (lat_noaa < (lat_place + 0.5)) & (lat_noaa > (lat_place - 0.5))
-    )
-    # Se filtran los tiempos para que coincidan en año, mes y día con la fecha objetivo
-    time_years = np.array([t.year for t in time_noaa])
-    time_months = np.array([t.month for t in time_noaa])
-    time_days = np.array([t.day for t in time_noaa])
-    mask &= (time_years == date.year) & (time_months == date.month) & (time_days == date.day)
-    
-    indices = np.where(mask)[0]
+    try:
+        nc_file = os.path.join(path, "resources", "NOAA20.nc")
+        if not os.path.isfile(nc_file):
+            raise FileNotFoundError("No se encontró NOAA20.nc")
 
-    if len(indices) > 1:
-        # Si hay más de un registro, se selecciona el que tenga menor diferencia temporal con 'date'
-        diffs = np.array([abs((time_noaa[i] - date).total_seconds()) for i in indices])
-        idx_selected = indices[np.argmin(diffs)]
-        sst = sst_noaa[idx_selected]
-        albedo = 1 - emissivity[idx_selected]
-    elif len(indices) == 1:
-        idx_selected = indices[0]
-        sst = sst_noaa[idx_selected]
-        albedo = 1 - emissivity[idx_selected]
-    else:
-        # Si no se encontró coincidencia exacta en día, se busca registros que coincidan en mes y hora
-        mask_alt = (
+        with Dataset(nc_file, "r") as nc:
+            tp_group = nc.groups["Time_and_Position"]
+            lon_noaa = tp_group.variables["instrument_fov_longitude"][:]
+            lat_noaa = tp_group.variables["instrument_fov_latitude"][:]
+
+            aux_time = nc.variables["time"][:]
+            time_noaa = np.array([datetime(1970, 1, 1) + timedelta(days=float(t)) for t in aux_time])
+
+            toa_group = nc.groups["TOA_and_Surface_Fluxes"]
+            emissivity = toa_group.variables["longwave_surface_emissivity"][:]
+
+            ffa_group = nc.groups["Full_Footprint_Area"]
+            sst_noaa = ffa_group.variables["surface_skin_temperature"][:]
+
+        # Selección por lat/lon ±0.5°
+        mask = (
             (lon_noaa < (lon_place + 0.5)) & (lon_noaa > (lon_place - 0.5)) &
             (lat_noaa < (lat_place + 0.5)) & (lat_noaa > (lat_place - 0.5))
         )
-        time_hours = np.array([t.hour for t in time_noaa])
-        mask_alt &= (time_months == date.month) & (time_hours == date.hour)
-        indices_alt = np.where(mask_alt)[0]
-        if len(indices_alt) == 0:
-            raise ValueError("No se encontraron registros alternativos para la fecha y ubicación especificadas.")
-        # Se calcula el promedio (ignorando posibles NaN) de los valores encontrados
-        sst = np.nanmean(sst_noaa[indices_alt])
-        albedo = 1 - np.nanmean(emissivity[indices_alt])
 
-        print("------------------------------")
-        print(sst,albedo)
-        print("------------------------------")
-    def _set_kv(lines, key, value_literal):
-        """
-        Reemplaza 'key = ...' por 'key = {value_literal}' (o lo añade al final si no existe).
-        """
-        pat = re.compile(rf'^\s*{re.escape(key)}\s*=', re.I)
-        new_line = f'{key} = {value_literal}\n'
-        for i, ln in enumerate(lines):
-            if pat.match(ln):
-                lines[i] = new_line
-                return
-        lines.append(new_line)
-    #############################################
-    # 4. Creación de archivos de configuración para SW
-    #############################################
+        # Coincidencia día
+        time_years = np.array([t.year for t in time_noaa])
+        time_months = np.array([t.month for t in time_noaa])
+        time_days = np.array([t.day for t in time_noaa])
+        mask_day = mask & (time_years == date.year) & (time_months == date.month) & (time_days == date.day)
+        indices = np.where(mask_day)[0]
+
+        if indices.size >= 1:
+            if indices.size > 1:
+                diffs = np.array([abs((time_noaa[i] - date).total_seconds()) for i in indices])
+                idx_selected = indices[np.argmin(diffs)]
+            else:
+                idx_selected = indices[0]
+            sst = _safe_float(sst_noaa[idx_selected])
+            emiss_sel = _safe_float(emissivity[idx_selected])
+        else:
+            # Fallback: mismo mes y hora
+            time_hours = np.array([t.hour for t in time_noaa])
+            mask_alt = mask & (time_months == date.month) & (time_hours == date.hour)
+            indices_alt = np.where(mask_alt)[0]
+            if indices_alt.size >= 1:
+                sst = _safe_float(np.nanmean(sst_noaa[indices_alt]))
+                emiss_sel = _safe_float(np.nanmean(emissivity[indices_alt]))
+
+    except Exception:
+        # No abortamos: en LW aplicaremos defaults, en SW solo afecta a Surface_temperature si la usas
+        sst = float("nan")
+        emiss_sel = float("nan")
+
+    # Defaults manual
+    SST_DEFAULT = 301.15
+    EMISS_DEFAULT = 0.984300  # => albedo 0.015700
+    # -------------------------
+    # 4) SW: surface.py + surfalb_case.dat
+    # -------------------------
+    created = {}
+
     if bool_sw:
         sw_dir = os.path.join(path, str_type, "SW", f"SW_{date:%Y%m%d%H}", "config")
         os.makedirs(sw_dir, exist_ok=True)
 
+        # Case/tag SW (como el ejemplo: "..._sw")
+        case_sw = f"{date:%Y%m%d%H}_sw"
+        surfalb_base = f"surfalb_{case_sw}"
+        surfalb_file = os.path.join(sw_dir, f"{surfalb_base}.dat")
+
+        # --- 4.1) Genera surfalb_*.dat desde AERONET (seasonal mean + interp + constante > 1.02)
+        aeronet_files = glob.glob(os.path.join(path, "resources", "*AERONET_INVERSION_L15*"))
+        if not aeronet_files:
+            raise FileNotFoundError("No se encontró ningún archivo AERONET_INVERSION_L15 en /resources")
+
+        aeronet_file = aeronet_files[0]
+
+        usecols = [
+            "Date(dd:mm:yyyy)",
+            "Time(hh:mm:ss)",
+            "Surface_Albedo[440m]",
+            "Surface_Albedo[675m]",
+            "Surface_Albedo[870m]",
+            "Surface_Albedo[1020m]",
+        ]
+        df = pd.read_csv(aeronet_file, delimiter=",", skiprows=6, usecols=usecols)
+
+        df["date_col"] = pd.to_datetime(df["Date(dd:mm:yyyy)"], format="%d:%m:%Y", errors="coerce")
+        # hora -> time
+        df["time_col"] = pd.to_datetime(df["Time(hh:mm:ss)"], format="%H:%M:%S", errors="coerce").dt.time
+        df["datetime"] = df.apply(
+            lambda row: datetime.combine(row["date_col"].date(), row["time_col"]) if pd.notna(row["date_col"]) and row["time_col"] is not pd.NaT else pd.NaT,
+            axis=1,
+        )
+
+        # Estación del año (promedio estacional)
+        season_months = _season_months(date)
+        df_season = df[df["date_col"].dt.month.isin(season_months)].copy()
+
+        # Ajuste de año para DJF: si es enero/febrero, incluye diciembre del año anterior
+        if date.month in (1, 2):
+            df_season = df_season[
+                (df_season["date_col"].dt.year == date.year) |
+                ((df_season["date_col"].dt.year == date.year - 1) & (df_season["date_col"].dt.month == 12))
+            ]
+        else:
+            df_season = df_season[df_season["date_col"].dt.year == date.year]
+
+        alb_cols = ["Surface_Albedo[440m]", "Surface_Albedo[675m]", "Surface_Albedo[870m]", "Surface_Albedo[1020m]"]
+
+        # Si hay datos estacionales válidos, media; si no, usa el registro más cercano a date
+        if df_season[alb_cols].dropna(how="all").shape[0] >= 1:
+            alb_vals = df_season[alb_cols].astype(float).mean(skipna=True).values
+        else:
+            df["diff"] = df["datetime"].apply(lambda t: abs((t - date).total_seconds()) if pd.notna(t) else np.inf)
+            idx = df["diff"].idxmin()
+            alb_vals = df.loc[idx, alb_cols].astype(float).values
+
+        # Longitudes de onda AERONET (micras)
+        lambda_aeronet = np.array([0.440, 0.675, 0.870, 1.020], dtype=float)
+
+        # Malla espectral de salida
+        wvl_um = _read_lambda_grid_sw()
+
+        # Interpolación (lineal) hasta 1.02 µm
+        alb_interp = np.interp(wvl_um, lambda_aeronet, alb_vals)
+
+        # Quita dependencia espectral > 1.02 µm (constante igual al valor en 1.02)
+        alb_1020 = float(alb_vals[-1]) if np.isfinite(alb_vals[-1]) else float(np.interp(1.020, lambda_aeronet, alb_vals))
+        alb_interp = np.where(wvl_um > 1.020, alb_1020, alb_interp)
+
+        # Escribe surfalb_*.dat
+        _write_surfalb_dat(surfalb_file, wvl_um, alb_interp)
+        created["sw_surfalb_dat"] = surfalb_file
+
+        # --- 4.2) Escribe surface.py SW (apunta al surfalb_<case>.dat)
         with open(template_path, "r", encoding="utf-8") as f:
             sw_lines = f.readlines()
 
-        # Para SW: nombre ligado al .dat (NO tocar Surface_albedo)
-        _set_kv(sw_lines, "Surface_nature", f'"sw_{date:%Y%m%d%H}"')
+        # Lo que aparece en el manual suele ser Surface_nature = "<case>_sw"
+        _set_kv(sw_lines, "Surface_type", '"lambert"')
+        _set_kv(sw_lines, "Surface_nature", f'"{case_sw}"')
 
-        # Temperatura con fallback si NOAA vino NaN
-        sst_sw = float(sst) if np.isfinite(sst) else 301.15
+        # Por si tu plantilla usa Surface_parameters en vez de Surface_nature
+        _set_kv(sw_lines, "Surface_parameters", f'["lambert","{case_sw}"]')
+
+        # Temperatura de superficie (si no hay NOAA, default)
+        sst_sw = sst if np.isfinite(sst) else SST_DEFAULT
         _set_kv(sw_lines, "Surface_temperature", f"{sst_sw:.6f}")
 
-        with open(os.path.join(sw_dir, "surface.py"), "w", encoding="utf-8") as f:
+        # Si tu plantilla tiene emisividad (aunque SW no la “necesite”)
+        if np.isfinite(emiss_sel):
+            _set_kv(sw_lines, "Surface_emissivity", f"{float(emiss_sel):.6f}")
+
+        sw_surface_py = os.path.join(sw_dir, "surface.py")
+        with open(sw_surface_py, "w", encoding="utf-8") as f:
             f.writelines(sw_lines)
-  
-    #############################################
-    # 5. Creación de archivos de configuración para LW
-    #############################################
+        created["sw_surface_py"] = sw_surface_py
+
+    # -------------------------
+    # 5) LW: surface.py constante (cste), albedo = 1 - emisividad
+    # -------------------------
     if bool_lw:
         lw_dir = os.path.join(path, str_type, "LW", f"LW_{date:%Y%m%d%H}", "config")
         os.makedirs(lw_dir, exist_ok=True)
@@ -193,96 +311,22 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         with open(template_path, "r", encoding="utf-8") as f:
             lw_lines = f.readlines()
 
-        # Para LW: cste + albedo numérico (si tu pipeline usa emisividad, albedo = 1 - emisividad)
+        _set_kv(lw_lines, "Surface_type", '"lambert"')
         _set_kv(lw_lines, "Surface_nature", '"cste"')
+        _set_kv(lw_lines, "Surface_parameters", '["lambert","cste"]')
 
-        alb_lw = float(1 - np.nanmean(emissivity[indices])) if ('indices' in locals() and len(indices)>0 and np.isfinite(np.nanmean(emissivity[indices]))) else (float(albedo) if np.isfinite(albedo) else 0.0157)
-        _set_kv(lw_lines, "Surface_albedo", f"{alb_lw:.6f}")
+        emiss_lw = emiss_sel if np.isfinite(emiss_sel) else EMISS_DEFAULT
+        alb_lw = 1.0 - emiss_lw
 
-        sst_lw = float(sst) if np.isfinite(sst) else 301.15
-        _set_kv(lw_lines, "Surface_temperature", f"{sst_lw:.6f}")
+        _set_kv(lw_lines, "Surface_emissivity", f"{float(emiss_lw):.6f}")
+        _set_kv(lw_lines, "Surface_albedo", f"{float(alb_lw):.6f}")
 
-        with open(os.path.join(lw_dir, "surface.py"), "w", encoding="utf-8") as f:
+        sst_lw = sst if np.isfinite(sst) else SST_DEFAULT
+        _set_kv(lw_lines, "Surface_temperature", f"{float(sst_lw):.6f}")
+
+        lw_surface_py = os.path.join(lw_dir, "surface.py")
+        with open(lw_surface_py, "w", encoding="utf-8") as f:
             f.writelines(lw_lines)
-     
-    #############################################
-    # 6. Creación de archivo con perfil atmosférico (AERONET) para SW
-    #############################################
-    if bool_sw:
-        # Buscar el archivo que contenga 'AERONET_INVERSION_L15' en su nombre
-        aeronet_files = glob.glob(os.path.join(path, "resources","*AERONET_INVERSION_L15*"))
-        print(path)
-        if not aeronet_files:
-            raise FileNotFoundError("No se encontró ningún archivo AERONET_INVERSION_L15 en la ruta indicada.")
-        aeronet_file = aeronet_files[0]
-         
-        # Lectura del archivo CSV usando pandas.
-        # Se asume que las primeras 6 filas son de encabezado, archivo BARCELONA_AERONET_INVER....se hace skip de las primeras filas de encabezado
-        usecols = ["Date(dd:mm:yyyy)", "Time(hh:mm:ss)", "Surface_Albedo[440m]", 
-                   "Surface_Albedo[675m]", "Surface_Albedo[870m]", "Surface_Albedo[1020m]"]
-        df = pd.read_csv(aeronet_file, delimiter=",", skiprows=6, usecols=usecols)
+        created["lw_surface_py"] = lw_surface_py
 
-        # Convertir las columnas de fecha y hora a objetos datetime.
-        # Se asume que el formato de fecha es "dd:MM:yyyy" y de hora "HH:mm:ss"
-        df["Dateddmmyyyy"] = pd.to_datetime(df["Date(dd:mm:yyyy)"], format="%d:%m:%Y", errors='coerce')
-        df["Timehhmmss"] = pd.to_datetime(df["Time(hh:mm:ss)"], format="%H:%M:%S", errors='coerce').dt.time
-        # Combinar fecha y hora en una única columna datetime
-        df["datetime"] = df.apply(lambda row: datetime.combine(row["Dateddmmyyyy"].date(), row["Timehhmmss"]), axis=1)
-        
-        # Encontrar el registro cuya fecha-hora sea el más cercano a la fecha de interés
-        df["diff"] = df["datetime"].apply(lambda t: abs((t - date).total_seconds()))
-        idx = df["diff"].idxmin()
-        selected_row = df.loc[idx]
-        
-        # Definición de los valores de longitudes de onda AERONET (en micras)
-        lambda_aeronet = np.array([440, 675, 870, 1020]) * 1e-3  # conversión de nm a micras
-        num_albedo = len(lambda_aeronet)
-        # Se comprueba si es necesario añadir un valor extra para cubrir el rango espectral
-        bool_min = False
-        bool_max = False
-        if min_wvl < lambda_aeronet[0]:
-            bool_min = True
-            num_albedo += 1
-        if max_wvl > lambda_aeronet[-1]:
-            bool_max = True
-            num_albedo += 1
-        
-        # Definir la ruta de salida para el archivo de albedo SW
-        alb_file_name = "surfalb_sw_" + date.strftime("%Y%m%d%H") + ".dat"
-        alb_file_path = os.path.join(path,  str_type, "SW", "SW_" + date.strftime("%Y%m%d%H"), "config", alb_file_name)
-        os.makedirs(os.path.dirname(alb_file_path), exist_ok=True)
-        
-        # Apertura y escritura del archivo de albedo
-        with open(alb_file_path, "w") as f:
-            # Escribir cabecera
-            f.write("#\n")
-            f.write("# Surface albedo :\n")
-            f.write("#\n")
-            f.write("# Number of sampled values :\n")
-            f.write(f"{num_albedo}\n")
-            f.write("# wavelength        albedo\n")
-            f.write("#  (microns)\n")
-            
-            # Si es necesario, escribir el primer valor (para min_wvl)
-            if bool_min:
-                # Se aplica una corrección para fijar la resolución (ejemplo: truncar a 1 decimal)
-                wavelength_min = np.fix(min_wvl * 10) / 10
-                # Se utiliza el albedo correspondiente al primer canal (440 nm) como referencia
-                alb_min = np.nanmean([selected_row["Surface_Albedo[440m]"]])
-                f.write(f"{wavelength_min:1.4f} \t {alb_min:1.4f}\n")
-            
-            # Escribir para cada longitud de onda definida en AERONET
-            # Se asume el orden de columnas: 440, 675, 870 y 1020 nm
-            albedo_values = [selected_row["Surface_Albedo[440m]"],
-                             selected_row["Surface_Albedo[675m]"],
-                             selected_row["Surface_Albedo[870m]"],
-                             selected_row["Surface_Albedo[1020m]"]]
-            for lam, alb in zip(lambda_aeronet, albedo_values):
-                f.write(f"{lam:1.4f} \t {np.nanmean([alb]):1.4f}\n")
-            
-            # Si es necesario, escribir el último valor (para max_wvl)
-            if bool_max:
-                alb_max = np.nanmean([selected_row["Surface_Albedo[1020m]"]])
-                f.write(f"{max_wvl:1.4f} \t {alb_max:1.4f}\n")
-r'''
-'''
+    return created

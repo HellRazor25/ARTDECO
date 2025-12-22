@@ -1,0 +1,291 @@
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_constants.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_constants.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_common.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_common.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_utility.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_utility.o
+artdeco_utility.f90:547:51:
+
+     if (h.eq.0.0_dp) pause 'bad xa input in splint'
+                                                   1
+Warning: Deleted feature: PAUSE statement at (1)
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/numerical_methods       && make -f nm_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '  DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/numerical_methods'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -c nm_type.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_type.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -c nm_util.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_util.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -c nm_nm.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_nm.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -c nm_sort.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_sort.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -c nm_get_index.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_get_index.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -c nm_sort2.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_sort2.o    
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -c nm_gauss_nodes.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_gauss_nodes.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/numerical_methods'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/numerical_methods       && make -f nm_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '  DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/numerical_methods'
+make[1]: Nothing to be done for 'ALL'.
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/numerical_methods'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/surface     && make -f surface_makefile.mk FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '  DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod MAINDIR=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c brdf_ocean.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/brdf_ocean.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c brdf_pavel.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/brdf_pavel.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c surface_brdf.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/surface_brdf.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/numerical_methods       && make -f nm_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '  DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/numerical_methods'
+make[1]: Nothing to be done for 'ALL'.
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/numerical_methods'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/cont     && make -f cont_makefile.mk    FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/cont'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp    -std=legacy  -c cont_continuum.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/cont_continuum.o
+cont_continuum.f:2771:19:
+
+       COMMON /SH2O/ V1,V2,DV,NPT,                                         F02580
+                   1
+Warning: Padding of 4 bytes required before 's0000' in COMMON 'sh2o' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:3241:19:
+
+       COMMON /S260/ V1,V2,DV,NPT,                                         F07530
+                   1
+Warning: Padding of 4 bytes required before 's0000' in COMMON 's260' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:3711:19:
+
+       COMMON /FH2O/ V1,V2,DV,NPT,                                         F12500
+                   1
+Warning: Padding of 4 bytes required before 'f0000' in COMMON 'fh2o' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:4176:20:
+
+       COMMON /O3HUV/  V1C,V2C,DVC,NC,
+                    1
+Warning: Padding of 4 bytes required before 'c02281' in COMMON 'o3huv' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:4222:21:
+
+       COMMON /O3CHAP/ V1O1,V2O1,DVO1,NPT1,O3DIF1(55)
+                     1
+Warning: Padding of 4 bytes required before 'o3dif1' in COMMON 'o3chap' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:4253:20:
+
+       COMMON /O3HH0/  V1C,V2C,DVC,NC,
+                    1
+Warning: Padding of 4 bytes required before 'o30001' in COMMON 'o3hh0' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:4862:20:
+
+       COMMON /O3HH1/  V1C,V2C,DVC,NC,
+                    1
+Warning: Padding of 4 bytes required before 'o31001' in COMMON 'o3hh1' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:5446:20:
+
+       COMMON /O3HH2/  V1C,V2C,DVC,NC,
+                    1
+Warning: Padding of 4 bytes required before 'o32001' in COMMON 'o3hh2' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8009:19:
+
+       COMMON /FCO2/ V1,V2,DV,NPT,C0000(2),
+                   1
+Warning: Padding of 4 bytes required before 'c0000' in COMMON 'fco2' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8312:19:
+
+       COMMON /FH2O/ V1S3,V2S3,DVS3,NPTS3,FH2O(2003)
+                   1
+Warning: Padding of 4 bytes required before 'fh2o' in COMMON 'fh2o' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8311:19:
+
+       COMMON /S260/ V1S2,V2S2,DVS2,NPTS2,SH2OT1(2003)
+                   1
+Warning: Padding of 4 bytes required before 'sh2ot1' in COMMON 's260' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8310:19:
+
+       COMMON /SH2O/ V1S1,V2S1,DVS1,NPTS1,SH2OT0(2003)
+                   1
+Warning: Padding of 4 bytes required before 'sh2ot0' in COMMON 'sh2o' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:191:19:
+
+       COMMON /FCO2/ V1S,V2S,DVS,NPTS,S(1003)
+                   1
+Warning: Padding of 4 bytes required before 's' in COMMON 'fco2' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:211:21:
+
+       COMMON /O3CHAP/ V1O1,V2O1,DVO1,NPT1,O3CH(55)
+                     1
+Warning: Padding of 4 bytes required before 'o3ch' in COMMON 'o3chap' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:212:20:
+
+       COMMON /O3HH0/ V10S,V20S,DV0S,NPTS0,S0(2687)
+                    1
+Warning: Padding of 4 bytes required before 's0' in COMMON 'o3hh0' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:213:20:
+
+       COMMON /O3HH1/ V11S,V21S,DV1S,NPTS1,S1(2690)
+                    1
+Warning: Padding of 4 bytes required before 's1' in COMMON 'o3hh1' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:214:20:
+
+       COMMON /O3HH2/ V12S,V22S,DV2S,NPTS2,S2(2690)
+                    1
+Warning: Padding of 4 bytes required before 's2' in COMMON 'o3hh2' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:210:20:
+
+       COMMON /O3HUV/  V1S,V2S,DVS,NPTS,S(133)
+                    1
+Warning: Padding of 4 bytes required before 's' in COMMON 'o3huv' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8254:21:
+
+       COMMON /O3CHAP/ V1O1,V2O1,DVO1,NPT1,O3CH(55)
+                     1
+Warning: Padding of 4 bytes required before 'o3ch' in COMMON 'o3chap' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8255:20:
+
+       COMMON /O3HH0/ V10S,V20S,DV0S,NPTS0,S0(2687)
+                    1
+Warning: Padding of 4 bytes required before 's0' in COMMON 'o3hh0' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8256:20:
+
+       COMMON /O3HH1/ V11S,V21S,DV1S,NPTS1,S1(2690)
+                    1
+Warning: Padding of 4 bytes required before 's1' in COMMON 'o3hh1' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8257:20:
+
+       COMMON /O3HH2/ V12S,V22S,DV2S,NPTS2,S2(2690)
+                    1
+Warning: Padding of 4 bytes required before 's2' in COMMON 'o3hh2' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8253:20:
+
+       COMMON /O3HUV/  V1S,V2S,DVS,NPTS,S(133)
+                    1
+Warning: Padding of 4 bytes required before 's' in COMMON 'o3huv' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+cont_continuum.f:8339:19:
+
+       COMMON /FCO2/ V1S,V2S,DVS,NPTS,S(1003)
+                   1
+Warning: Padding of 4 bytes required before 's' in COMMON 'fco2' at (1); reorder elements or use -fno-align-commons [-Walign-commons]
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/cont'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_layers.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_layers.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_inout.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_inout.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/mie3     && make -f mie3_makefile.mk    FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/mie3'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -std=legacy  -fdefault-double-8 -fdefault-real-8 -c mie3.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mie3.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/mie3'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/hm       && make -f hm_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/hm'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -fimplicit-none  -fdefault-double-8 -fdefault-real-8 -c hm_utility.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_utility.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -fimplicit-none  -fdefault-double-8 -fdefault-real-8 -c hm_rhm1p1.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_rhm1p1.o
+hm_rhm1p1.f90:604:13:
+
+         pause
+             1
+Warning: Deleted feature: PAUSE statement at (1)
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -fimplicit-none  -fdefault-double-8 -fdefault-real-8 -c hm_ihm2p0.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_ihm2p0.o
+hm_ihm2p0.f90:950:13:
+
+         pause
+             1
+Warning: Deleted feature: PAUSE statement at (1)
+hm_ihm2p0.f90:1325:13:
+
+         pause
+             1
+Warning: Deleted feature: PAUSE statement at (1)
+hm_ihm2p0.f90:2677:10:
+
+      pause
+          1
+Warning: Deleted feature: PAUSE statement at (1)
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -fimplicit-none  -fdefault-double-8 -fdefault-real-8 -c hm_phm2p4.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_phm2p4.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/hm'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/hm       && make -f hm_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/hm'
+make[1]: Nothing to be done for 'ALL'.
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/hm'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/hm       && make -f hm_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/hm'
+make[1]: Nothing to be done for 'ALL'.
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/hm'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -fopenmp -c artdeco_get_opt.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_get_opt.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/trunc    && make -f trunc_makefile.mk   FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/trunc'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -fdefault-double-8 -fdefault-real-8  -c trunc_constants.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_constants.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -fdefault-double-8 -fdefault-real-8  -c trunc_mathsub.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_mathsub.o
+trunc_mathsub.f:207:72:
+
+             if(its.eq.100) pause 'no convergence in svdcmp'
+                                                                        1
+Warning: Deleted feature: PAUSE statement at (1)
+trunc_mathsub.f:505:72:
+
+          if (jstack .gt. NSTACK) pause 'NSTACK too small in sort2'
+                                                                        1
+Warning: Deleted feature: PAUSE statement at (1)
+trunc_mathsub.f:633:72:
+
+       IF (h .eq. 0.) pause 'bad xa input in splint'
+                                                                        1
+Warning: Deleted feature: PAUSE statement at (1)
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -fdefault-double-8 -fdefault-real-8  -c trunc_compBl.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_compBl.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -fdefault-double-8 -fdefault-real-8  -c trunc_deltafit.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_deltafit.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -fdefault-double-8 -fdefault-real-8  -c trunc_potter.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_potter.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none -fdefault-double-8 -fdefault-real-8  -c trunc_DM.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_DM.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/trunc'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/trunc    && make -f trunc_makefile.mk   FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/trunc'
+make[1]: Nothing to be done for 'ALL'.
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/trunc'
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/trunc    && make -f trunc_makefile.mk   FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/trunc'
+make[1]: Nothing to be done for 'ALL'.
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/trunc'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_get_betal.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_get_betal.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/sol      && make -f sol_makefile.mk     FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '  DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/sol'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -c sol_solrad.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/sol_solrad.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/sol'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_solrad.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_solrad.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/ad       && make -f ad_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/ad'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -fdefault-double-8 -fdefault-real-8 -std=legacy  -c ad_supermatrix.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/ad_supermatrix.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -fdefault-double-8 -fdefault-real-8 -std=legacy  -c ad_addoub.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/ad_addoub.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/ad'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -fopenmp -c artdeco_call_ad.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_ad.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/disort       && make -f od_makefile.mk      FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod DIR_SURF=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/surface MAINDIR=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/disort'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none  -fdefault-double-8 -fdefault-real-8  -c od_disortutils.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_disortutils.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none  -fdefault-double-8 -fdefault-real-8  -c od_rdi1mach.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_rdi1mach.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/surface       && make -f surface_makefile.mk FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '  DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod MAINDIR=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src && cd ..
+make[2]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+make[2]: Nothing to be done for 'ALL'.
+make[2]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none  -fdefault-double-8 -fdefault-real-8  -c od_bdref.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_bdref.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fimplicit-none  -fdefault-double-8 -fdefault-real-8  -c od_disort.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_disort.o
+od_disort.f:628:53:
+
+             CALL LEPOLY( NCOS, MAZIM, MXCMU, NSTR-1, ANGCOS, SQT, YLM0 )
+                                                     1
+Warning: Rank mismatch in argument 'mu' at (1) (rank-1 and scalar) [-Wargument-mismatch]
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/disort'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_sinsca.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_sinsca.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_call_od.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_od.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/mcrad1d  && make -f mcrad1d_makefile.mk FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' FLAGOMP=-fopenmp DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod DIR_SURF=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/surface MAINDIR=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/mcrad1d'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c mcrad1d_interpolate.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_interpolate.o 
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c mcrad1d_constants.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_constants.o 
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c mcrad1d_ziggurat.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_ziggurat.o 
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c mcrad1d_common.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_common.o 
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/surface       && make -f surface_makefile.mk FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '   DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod MAINDIR=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src  && cd ..
+make[2]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+make[2]: Nothing to be done for 'ALL'.
+make[2]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod   -c mcrad1d_submain.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_submain.o 
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fopenmp -c mcrad1d_main.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_main.o 
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/mcrad1d'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_call_mcrad1d.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_mcrad1d.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/doad     && make -f doad_makefile.mk    FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp ' DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod DIR_SURF=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/surface MAINDIR=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src && cd ..
+make[1]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/doad'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fdefault-double-8 -fdefault-real-8 -c doad_base.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_base.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fdefault-double-8 -fdefault-real-8 -c doad_rgrndm.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_rgrndm.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fdefault-double-8 -fdefault-real-8 -c doad_ssurf.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_ssurf.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fdefault-double-8 -fdefault-real-8 -c doad_gau_xmu.f -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_gau_xmu.o
+cd /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src/surface       && make -f surface_makefile.mk FC='gfortran' FFLAGS='-m64 -O2 -fbounds-check -fPIC -cpp '  DIROBJ=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj DIRMOD=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod MAINDIR=/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../src  && cd ..
+make[2]: Entering directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+make[2]: Nothing to be done for 'ALL'.
+make[2]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/surface'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fdefault-double-8 -fdefault-real-8 -c doad_get_surf.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_get_surf.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fdefault-double-8 -fdefault-real-8 -c doad_plkavg.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_plkavg.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp   -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod  -fdefault-double-8 -fdefault-real-8 -c doad_doad.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_doad.o
+make[1]: Leaving directory '/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/doad'
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_call_doad.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_doad.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -c artdeco_band_int.f90 -o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_band_int.o
+gfortran -m64 -O2 -fbounds-check -fPIC -cpp  -J/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -I/mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../mod -fimplicit-none  -fopenmp /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_constants.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_common.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_utility.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_inout.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_get_opt.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_get_betal.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_solrad.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_layers.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_ad.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_od.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_mcrad1d.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_sinsca.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_call_doad.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/artdeco_band_int.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_get_index.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_util.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_sort.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_sort2.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_gauss_nodes.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_nm.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/nm_type.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mie3.o  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_phm2p4.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_rhm1p1.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_ihm2p0.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/hm_utility.o  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_constants.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_compBl.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_mathsub.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_deltafit.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_potter.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/trunc_DM.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/ad_addoub.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/ad_supermatrix.o  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_disortutils.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_rdi1mach.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_bdref.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/od_disort.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_ziggurat.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_common.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_constants.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_interpolate.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_submain.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/mcrad1d_main.o  /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/surface_brdf.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/brdf_ocean.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/brdf_pavel.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_doad.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_base.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_rgrndm.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_ssurf.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_gau_xmu.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_plkavg.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/doad_get_surf.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/cont_continuum.o /mnt/csl/work/cristina.gil.diaz/ARTDECO-1.2.0/ARTDECO-1.2.0/src/../obj/sol_solrad.o artdeco.f90 -o artdeco

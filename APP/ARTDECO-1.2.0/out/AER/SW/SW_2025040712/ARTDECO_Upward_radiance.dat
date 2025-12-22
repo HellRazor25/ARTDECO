@@ -1,0 +1,42 @@
+# ARTDECO : output file
+# Radiances at the top of the atmosphere (W/m2/sr)
+#   
+# Result given for each geometry
+# sza : solar zenith angle(s) (degree)
+# vza : view  zenith angle(s) (degree)
+# vaa : view azimuthal angle(s) (degree)
+#
+# total number of geometries
+           3
+# nsza, nvza, nvaa
+           1           1           3
+# number of elements of the Stokes vector
+# 4 = full polarization, 3 = 3x3 approximation, 1 = scalar
+           1
+# number of wavelengths
+           3
+##################
+# Wavelength (microns) 
+       0.350877000
+# CPU time for RT in sec(s) 
+     0.645637512E-03
+#         sza               vza              vaa              theta              I                 dI
+      34.508000000       0.000000000       0.000000000     145.492000000       0.176481005       0.000000000
+      34.508000000       0.000000000      90.000000000     145.492000000       0.176481005       0.000000000
+      34.508000000       0.000000000     180.000000000     145.492000000       0.176481005       0.000000000
+# Wavelength (microns) 
+       0.353357000
+# CPU time for RT in sec(s) 
+     0.496864319E-03
+#         sza               vza              vaa              theta              I                 dI
+      34.508000000       0.000000000       0.000000000     145.492000000       0.172229440       0.000000000
+      34.508000000       0.000000000      90.000000000     145.492000000       0.172229440       0.000000000
+      34.508000000       0.000000000     180.000000000     145.492000000       0.172229440       0.000000000
+# Wavelength (microns) 
+       0.355872000
+# CPU time for RT in sec(s) 
+     0.493049622E-03
+#         sza               vza              vaa              theta              I                 dI
+      34.508000000       0.000000000       0.000000000     145.492000000       0.160514591       0.000000000
+      34.508000000       0.000000000      90.000000000     145.492000000       0.160514591       0.000000000
+      34.508000000       0.000000000     180.000000000     145.492000000       0.160514591       0.000000000

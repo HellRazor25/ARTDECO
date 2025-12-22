@@ -1,0 +1,30 @@
+# 
+# Solar irradiance on TOA (in W m-2 perpendicular to the light propagation)
+# 
+# varsol is a correction factor applied to
+# account for sun-earth distance evolution during a year
+# The incoming flux a TOA is then F0 x varsol
+# 
+# Number of wavelengths :
+          14
+# Number of solar configurations (sza / date / geographical coordinates)
+           1
+################## 
+#  lambda (microns)    F0 (W m-2) 
+       0.405927000       0.236597039
+       0.406091000       0.294795529
+       0.406256000       0.347334201
+       0.406421000       0.163369131
+       0.406587000       0.243753896
+       0.406752000       0.248090851
+       0.406918000       0.279079355
+       0.407083000       0.292179183
+       0.407249000       0.174645735
+       0.407415000       0.292462277
+       0.407581000       0.303723373
+       0.407747000       0.239602516
+       0.407914000       0.222466207
+       0.408080000       0.272033907
+################## 
+#    sza         varsol       lon.        lat.    day of year    hour (TU)  
+        34.5         1.0      -999.0      -999.0        -999.0            -999.0
