@@ -109,13 +109,26 @@ def main_kdis_disort_artdeco(
 
         k_dis_model = '"gamesw_1"' if band == "SW" else '"gamelw_1"'
         _replace_line(kdis_lines, "K_distribution_parameterization",
-                      f"K_distribution_parameterization = {k_dis_model}", fallback_idx=9)
+                    f"K_distribution_parameterization = {k_dis_model}", fallback_idx=9)
+
+        # --- NUEVO: rango espectral fijo por banda (según manual) ---
+        _replace_line(kdis_lines, "Wavelength_unit",
+                    'Wavelength_unit = "mum"', fallback_idx=28)
+
+        if band == "SW":
+            wl_start = 0.2
+            wl_end = 4.0
+        else:
+            wl_start = 4.0
+            wl_end = 50.0
+
         _replace_line(kdis_lines, "Wavelength_start",
-                      f"Wavelength_start = {min_wvl:.3f}", fallback_idx=29)
+                    f"Wavelength_start = {wl_start:.1f}", fallback_idx=29)
         _replace_line(kdis_lines, "Wavelength_end",
-                      f"Wavelength_end = {max_wvl:.3f}", fallback_idx=30)
+                    f"Wavelength_end = {wl_end:.1f}", fallback_idx=30)
 
         _write_file(dest_dir / "kdis.py", kdis_lines)
+
 
     # 4) (opcional) si ninguna banda está activa, avisa/lanza excepción
     if not (bool_sw or bool_lw):

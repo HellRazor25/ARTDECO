@@ -51,7 +51,8 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     def _read_lambda_grid_sw():
         """
         Intenta leer lambda_GAME_SW.txt (o parecido) si existe.
-        Si no existe, crea una malla razonable entre min_wvl y max_wvl.
+        Si el fichero encontrado NO cubre completamente [min_wvl, max_wvl],
+        se ignora y se crea una malla fallback que sí cubra el rango.
         """
         candidates = []
         candidates += glob.glob(os.path.join(path, "resources", "*lambda*SW*.*"))
@@ -60,22 +61,38 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         for f in candidates:
             try:
                 arr = np.loadtxt(f)
+
                 if arr.ndim == 1:
                     w = arr
                 else:
                     w = arr[:, 0]
-                w = w.astype(float)
+
+                w = np.asarray(w, dtype=float).ravel()
+                w = w[np.isfinite(w)]
+                if w.size < 2:
+                    continue
+
+                w = np.unique(w)
+
+                # Si el grid NO cubre el rango completo del caso SW, no lo uses
+                wmin, wmax = float(w.min()), float(w.max())
+                if (wmin > (min_wvl + 1e-6)) or (wmax < (max_wvl - 1e-6)):
+                    continue
+
+                # Ya cubre: recorta exactamente al rango del caso
                 w = w[(w >= min_wvl) & (w <= max_wvl)]
                 if w.size >= 2:
-                    return np.unique(w)
+                    return w
+
             except Exception:
                 pass
 
-        # Fallback: ~200 puntos como en el ejemplo del manual
+        # Fallback: ~200 puntos como en el ejemplo del manual (cubre el rango)
         n = 208
         if max_wvl <= min_wvl:
             return np.array([min_wvl], dtype=float)
         return np.linspace(min_wvl, max_wvl, n, dtype=float)
+
 
     def _write_surfalb_dat(out_file, wvl_um, alb):
         """

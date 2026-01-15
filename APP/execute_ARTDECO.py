@@ -19,6 +19,77 @@ DATES_FILE = Path("/APP/dates_ARTDECO.txt")
 # -----------------------------
 # Helpers de pre-flight
 # -----------------------------
+def ensure_reference_opt_files(config_dir: Path, artdeco_workdir: Path, spec: str) -> None:
+    """
+    Copia:
+      config/opt_*.dat  ->  ARTDECO/lib/opt/opt_*.dat
+
+    Y además:
+    - Si el caso tiene partículas (detectadas en config/particles.py),
+      ARTDECO espera un fichero por partícula con nombre:
+        opt_<particle_name>.dat
+      Ej: particle = 2025050112_1_cld_lw  -> opt_2025050112_1_cld_lw.dat
+
+    - Si solo existe un opt "case" (p.ej. opt_<date>_cld_case_lw.dat),
+      se duplica para cada partícula faltante con el nombre requerido.
+    """
+    spec_l = spec.lower()
+    dst_dir = artdeco_workdir / "lib" / "opt"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+
+    # 0) Limpieza: evita contaminación SW/LW para este spec
+    for old in dst_dir.glob(f"opt_*_{spec_l}.dat"):
+        if old.is_file():
+            old.unlink(missing_ok=True)
+
+    # 1) Copia directa de opt_*.dat desde config al lib/opt
+    opt_files = sorted(config_dir.glob("opt_*.dat"))
+    if not opt_files:
+        # sin opt files -> ARTDECO fallará si hay partículas, pero lo dejamos que lo diga ARTDECO
+        return
+
+    for src in opt_files:
+        if src.stat().st_size == 0:
+            continue
+        shutil.copy2(src, dst_dir / src.name)
+
+    # 2) Detectar partículas desde particles.py (si existe)
+    particles_py = config_dir / "particles.py"
+    if not particles_py.is_file():
+        return
+
+    try:
+        txt = particles_py.read_text(encoding="utf-8", errors="ignore")
+    except Exception:
+        return
+
+    # Extrae nombres del estilo: 2025050112_1_cld_lw  / 2025050112_2_cld_lw  / ..._aer_lw ...
+    # (funciona igual en SW: ..._sw)
+    # Nota: date exacta no la sabemos aquí, pero el patrón de 10 dígitos sí.
+    particle_names = sorted(set(re.findall(r"\b(\d{10}_\d+_(?:cld|aer)_" + re.escape(spec_l) + r")\b", txt)))
+    if not particle_names:
+        return
+
+    # 3) Elegir un "opt base" para duplicar:
+    #    Preferimos uno que contenga "_case_" (tu formato actual), si no, el primero que haya.
+    base_opt = None
+    for f in opt_files:
+        if "_case_" in f.name:
+            base_opt = f
+            break
+    if base_opt is None:
+        base_opt = opt_files[0]
+
+    # 4) Crear copias faltantes con el nombre requerido por partícula
+    for pname in particle_names:
+        needed_name = f"opt_{pname}.dat"
+        needed_path = dst_dir / needed_name
+        if needed_path.is_file() and needed_path.stat().st_size > 0:
+            continue  # ya existe
+
+        # Duplicamos el base opt al nombre requerido
+        if base_opt.is_file() and base_opt.stat().st_size > 0:
+            shutil.copy2(base_opt, needed_path)
 
 
 
@@ -124,6 +195,17 @@ def ensure_reference_atm_profile(config_dir: Path, artdeco_workdir: Path, date_s
         print(f"[PRE][ERROR] No existe o vacío: {src}")
         return
 
+    # Limpieza: evita que ARTDECO reutilice un "current" previo incompatible
+    current_atm = artdeco_workdir / "lib" / "atm" / "atm_current_atm_ppmv.dat"
+    if current_atm.is_file():
+        print(f"[PRE] ATM limpiando current: {current_atm} ({_safe_stat(current_atm)})")
+        current_atm.unlink(missing_ok=True)
+
+    # Limpia el reference del mismo caso si existía
+    if dst.is_file():
+        print(f"[PRE] ATM limpiando reference: {dst} ({_safe_stat(dst)})")
+        dst.unlink(missing_ok=True)
+
     shutil.copy2(src, dst)
     print(f"[PRE] Copiado -> {dst} ({_safe_stat(dst)})")
 
@@ -160,6 +242,14 @@ def ensure_reference_surface_if_needed(config_dir: Path, artdeco_workdir: Path, 
     if spec != "SW":
         return  # <- clave: LW no necesita surfalb_*.dat
 
+    # Limpieza: evita contaminación entre casos SW
+    dst_dir = artdeco_workdir / "lib" / "surface"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for old in list(dst_dir.glob("surfalb_*_sw.dat")) + list(dst_dir.glob("surfbrdf_*_sw.dat")):
+        if old.is_file():
+            print(f"[PRE] SURF limpiando destino: {old} ({_safe_stat(old)})")
+            old.unlink(missing_ok=True)
+
     surface_py = config_dir / "surface.py"
     parsed = parse_surface_parameters(surface_py)
     if not parsed:
@@ -167,9 +257,6 @@ def ensure_reference_surface_if_needed(config_dir: Path, artdeco_workdir: Path, 
         return
 
     fam, kind = parsed
-
-    dst_dir = artdeco_workdir / "lib" / "surface"
-    dst_dir.mkdir(parents=True, exist_ok=True)
 
     if fam == "lambert":
         if kind == "cste":
@@ -200,6 +287,33 @@ def ensure_reference_surface_if_needed(config_dir: Path, artdeco_workdir: Path, 
     print(f"[PRE] SURF src: {src} ({_safe_stat(src)})")
     shutil.copy2(src, dst)
     print(f"[PRE] Copiado -> {dst} ({_safe_stat(dst)})")
+
+
+def clean_case_artdeco_state(artdeco_workdir: Path, code: str, spec: str, date_str: str) -> None:
+    """
+    Limpia inputs/outputs generados por ARTDECO para evitar reutilización entre SW y LW
+    y entre ejecuciones del mismo caso.
+    """
+    spec_u = spec.upper()
+
+    # 1) Limpia input del caso dentro del workdir ARTDECO (evita que reutilice un *_artdeco_in.dat viejo)
+    in_case_dir = artdeco_workdir / "input" / code / spec_u / f"{spec_u}_{date_str}"
+    in_case_file = artdeco_workdir / "input" / code / spec_u / f"{spec_u}_{date_str}_artdeco_in.dat"
+
+    if in_case_file.is_file():
+        print(f"[PRE] INPUT limpiando fichero caso: {in_case_file} ({_safe_stat(in_case_file)})")
+        in_case_file.unlink(missing_ok=True)
+
+    if in_case_dir.is_dir():
+        print(f"[PRE] INPUT limpiando carpeta caso: {in_case_dir}")
+        shutil.rmtree(in_case_dir, ignore_errors=True)
+
+    # 2) Limpia outputs del caso (ARTDECO escribe en /out/<code>/<spec>/<spec>_<date>/)
+    out_case_dir = artdeco_workdir / "out" / code / spec_u / f"{spec_u}_{date_str}"
+    if out_case_dir.is_dir():
+        print(f"[PRE] OUT limpiando carpeta caso: {out_case_dir}")
+        shutil.rmtree(out_case_dir, ignore_errors=True)
+
 
 def read_dates_file(dates_file: Path):
     """
@@ -241,10 +355,17 @@ def run_artdeco_for_case(config_dir: Path, date_str: str, spec: str) -> None:
     workdir = ARTDECO_ROOT
     (workdir / "input").mkdir(parents=True, exist_ok=True)
 
+    # Deriva code desde el path del config: /APP/INPUTS/<CODE>/<SPEC>/<SPEC>_<DATE>/config
+    code = config_dir.parents[2].name.upper()
+    spec = spec.upper()
+
+    clean_case_artdeco_state(workdir, code, spec, date_str)
+
     clean_disort_cache(workdir)
     ensure_reference_disort_py(workdir)
 
     ensure_reference_atm_profile(config_dir, workdir, date_str, spec)
+    ensure_reference_opt_files(config_dir, workdir, spec)
 
     if spec.upper() == "SW":
         ensure_reference_surface_if_needed(config_dir, workdir, spec)
@@ -253,44 +374,55 @@ def run_artdeco_for_case(config_dir: Path, date_str: str, spec: str) -> None:
     subprocess.run(cmd, check=True, cwd=str(workdir))
 
 
-
 def move_outputs(code: str, spec: str, date_str: str):
     spec = spec.upper()
+    code = code.upper()
 
-    # Por si ARTDECO no crea la carpeta, la dejamos lista (no molesta)
-    (ARTDECO_OUTPUTS_ROOT / spec).mkdir(parents=True, exist_ok=True)
-
-    src_dir = ARTDECO_OUTPUTS_ROOT / spec
+    # Origen real: /APP/ARTDECO-1.2.0/out/<CODE>/<SPEC>/<SPEC>_<DATE>/
+    src_dir = ARTDECO_ROOT / "out" / code / spec / f"{spec}_{date_str}"
     if not src_dir.is_dir():
         print(f"[WARN] No existe carpeta de outputs de ARTDECO para {spec}: {src_dir}")
         return
 
     dst_dir = OUTPUTS_MOUNT / code / spec / f"{spec}_{date_str}"
-    dst_dir.mkdir(parents=True, exist_ok=True)
 
-    files = list(src_dir.glob("*"))
-    if not files:
-        print(f"[WARN] No hay archivos de salida que mover en {src_dir}")
-        return
+    # Limpia destino para evitar mezclar outputs viejos con nuevos
+    if dst_dir.is_dir():
+        shutil.rmtree(dst_dir, ignore_errors=True)
 
-    print(f"Moviendo salidas de {src_dir} -> {dst_dir}")
-    for f in files:
-        dst = dst_dir / f.name
-        print(f"  {f.name} -> {dst}")
-        shutil.move(str(f), str(dst))
+    dst_dir.parent.mkdir(parents=True, exist_ok=True)
+
+    # Copia TODO el árbol (incluye subcarpetas como log/)
+    shutil.copytree(src_dir, dst_dir)
+
+    # Limpia origen del caso (deja /out limpio)
+    shutil.rmtree(src_dir, ignore_errors=True)
+
 
 def main():
+    # Permite que la GUI fuerce ejecutar solo SW o solo LW:
+    #   ARTDECO_SPECS=SW
+    #   ARTDECO_SPECS=LW
+    # Si no se define, ejecuta ambos (comportamiento antiguo).
+    specs_env = os.getenv("ARTDECO_SPECS", "SW,LW")
+    raw = [s.strip().upper() for s in re.split(r"[,\s]+", specs_env) if s.strip()]
+    specs = [s for s in raw if s in ("SW", "LW")]
+    if not specs:
+        specs = ["SW", "LW"]
+
     code, dates = read_dates_file(DATES_FILE)
+
     print(f"Código de escena: {code}")
     print(f"Nº de casos: {len(dates)}")
     print("Fechas:", ", ".join(dates))
+    print("Specs:", ", ".join(specs))
 
     for date_str in dates:
         print("\n--------------------------------------")
         print(f"Procesando caso {date_str}")
         print("--------------------------------------\n")
 
-        for spec in ("SW", "LW"):
+        for spec in specs:
             config_dir = build_config_dir(code, spec, date_str)
 
             if not config_dir.is_dir():
@@ -302,13 +434,13 @@ def main():
                 move_outputs(code, spec, date_str)
             except subprocess.CalledProcessError as e:
                 print(f"[ERROR] Falló ARTDECO en {code}/{spec}/{date_str}: {e}")
-                # seguimos con el siguiente (no abortar todo el batch)
                 continue
             except Exception as e:
                 print(f"[ERROR] Error inesperado en {code}/{spec}/{date_str}: {e}")
                 continue
 
     print("\n✅ Batch terminado (con posibles errores por caso; revisa logs).")
+
 
 if __name__ == "__main__":
     main()

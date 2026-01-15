@@ -203,79 +203,132 @@ def tree_insert_row(spec, path_abs, status, note):
     tree.insert("", "end", values=(spec, rel, status, note), tags=(status,))
 
 
-def run_artdeco_simulation(v_date: datetime, bool_sw: bool, bool_lw: bool, bool_cld: bool, bool_aer: bool):
+
+
+def run_artdeco_simulation(v_date: datetime, spec: str, bool_cld: bool, bool_aer: bool):
     """
-    Ejecuta ARTDECO usando execute_ARTDECO.py.
-    - Siempre escribe dates_ARTDECO.txt antes (para que el ejecutor sepa qué correr).
-    - Si EXEC_MODE="local": llama python3 execute_ARTDECO.py
-    - Si EXEC_MODE="docker": hace docker run montando INPUTS/OUTPUTS + dates file
+    Ejecuta ARTDECO para UNA sola spec (SW o LW) y enseña SOLO los logs de ARTDECO
+    (leyéndolos desde /APP/OUTPUTS/<CODE>/<SPEC>/<SPEC>_<DATE>/log).
+
+    - Captura stdout/stderr del ejecutor para no spamear la UI con prints [PRE], etc.
+    - Pasa ARTDECO_SPECS=SW o LW para que execute_ARTDECO.py ejecute solo ese espectro.
     """
+    def _read_artdeco_logs(code: str, spec_u: str, ymdh: str, max_chars: int = 250_000) -> str:
+        log_dir = os.path.join("/APP/OUTPUTS", code, spec_u, f"{spec_u}_{ymdh}", "log")
+        if not os.path.isdir(log_dir):
+            return f"[INFO] No existe directorio de logs: {log_dir}\n"
+
+        # lee todos los ficheros dentro de log/ (recursivo)
+        files = []
+        for rootdir, _, filenames in os.walk(log_dir):
+            for fn in filenames:
+                files.append(os.path.join(rootdir, fn))
+        files.sort()
+
+        if not files:
+            return f"[INFO] Directorio log vacío: {log_dir}\n"
+
+        out = [f"== LOGDIR: {log_dir} ==\n"]
+        total = 0
+        for f in files:
+            try:
+                with open(f, "r", encoding="utf-8", errors="ignore") as fh:
+                    data = fh.read()
+            except Exception as e:
+                data = f"[ERROR] No pude leer {f}: {e}\n"
+
+            chunk = f"\n--- {os.path.basename(f)} ---\n{data}"
+            total += len(chunk)
+            if total > max_chars:
+                out.append("\n[INFO] (logs truncados por tamaño)\n")
+                break
+            out.append(chunk)
+
+        return "".join(out)
+
+    def _show_logs_window(title: str, content: str):
+        top = tk.Toplevel(root)
+        top.title(title)
+        top.geometry("900x600")
+
+        frm = ttk.Frame(top)
+        frm.pack(fill="both", expand=True)
+
+        yscroll = ttk.Scrollbar(frm, orient="vertical")
+        yscroll.pack(side="right", fill="y")
+
+        txt = tk.Text(frm, wrap="word", yscrollcommand=yscroll.set)
+        txt.pack(side="left", fill="both", expand=True)
+        yscroll.config(command=txt.yview)
+
+        txt.insert("1.0", content)
+        txt.config(state="disabled")
+
     try:
+        spec = spec.upper().strip()
+        if spec not in ("SW", "LW"):
+            raise ValueError("spec debe ser 'SW' o 'LW'")
+
         code = build_scene_code(bool_cld, bool_aer)
-        date_str = v_date.strftime("%Y%m%d%H")
+        ymdh = v_date.strftime("%Y%m%d%H")
 
-        # 1) Escribimos el dates file (un caso por botón)
-        write_dates_artdeco_file(code, [date_str], DATES_FILE_LOCAL)
+        # 1) dates file (un caso)
+        write_dates_artdeco_file(code, [ymdh], DATES_FILE_LOCAL)
 
-        # 2) Ejecutamos
+        # 2) Ejecutar (solo esa spec)
         if EXEC_MODE == "local":
             if not os.path.isfile(EXECUTOR_SCRIPT):
                 raise FileNotFoundError(f"No existe el ejecutor: {EXECUTOR_SCRIPT}")
 
-            msg = (
-                f"Ejecutando ARTDECO en modo LOCAL\n\n"
-                f"Case: {code} {date_str}\n"
-                f"Executor: {EXECUTOR_SCRIPT}\n"
-                f"Dates file: {DATES_FILE_LOCAL}\n"
-            )
-            messagebox.showinfo("ARTDECO Simulation", msg)
-
-            # Pasa por env vars por si tu ejecutor las usa (opcional)
             env = os.environ.copy()
             env["ARTDECO_DATES_FILE"] = DATES_FILE_LOCAL
+            env["ARTDECO_SPECS"] = spec  # <- clave: solo SW o solo LW
 
-            subprocess.run(["python3", EXECUTOR_SCRIPT], check=True, env=env)
+            # Capturamos output para NO enseñar logs tuyos (prints [PRE], etc.)
+            p = subprocess.run(
+                ["python3", EXECUTOR_SCRIPT],
+                env=env,
+                text=True,
+                capture_output=True
+            )
+
+            if p.returncode != 0:
+                raise RuntimeError(
+                    f"ARTDECO falló (returncode={p.returncode})\n\n"
+                    f"STDOUT:\n{p.stdout}\n\nSTDERR:\n{p.stderr}"
+                )
 
         elif EXEC_MODE == "docker":
-            # Asegurar carpeta outputs local
             os.makedirs(DOCKER_HOST_OUTPUTS_DIR, exist_ok=True)
 
-            # Construimos docker run
-            # Nota: el ejecutor dentro del contenedor debe leer DOCKER_CONTAINER_DATES
-            # (tú puedes hacer que el ejecutor lea por env var ARTDECO_DATES_FILE)
             cmd = [
                 "docker", "run", "--rm",
                 "-v", f"{path}:{DOCKER_CONTAINER_INPUTS}",
                 "-v", f"{DOCKER_HOST_OUTPUTS_DIR}:{DOCKER_CONTAINER_OUTPUTS}",
                 "-v", f"{DATES_FILE_LOCAL}:{DOCKER_CONTAINER_DATES}",
                 "-e", f"ARTDECO_DATES_FILE={DOCKER_CONTAINER_DATES}",
+                "-e", f"ARTDECO_SPECS={spec}",  # <- clave
                 DOCKER_IMAGE,
                 "python3", "/APP/execute_ARTDECO.py"
             ]
 
-            msg = (
-                f"Ejecutando ARTDECO en modo DOCKER\n\n"
-                f"Case: {code} {date_str}\n"
-                f"Imagen: {DOCKER_IMAGE}\n"
-                f"Inputs mount: {path} -> {DOCKER_CONTAINER_INPUTS}\n"
-                f"Outputs mount: {DOCKER_HOST_OUTPUTS_DIR} -> {DOCKER_CONTAINER_OUTPUTS}\n"
-                f"Dates mount: {DATES_FILE_LOCAL} -> {DOCKER_CONTAINER_DATES}\n\n"
-                f"Comando:\n{' '.join(cmd)}"
-            )
-            messagebox.showinfo("ARTDECO Simulation", msg)
-
-            subprocess.run(cmd, check=True)
-
+            p = subprocess.run(cmd, text=True, capture_output=True)
+            if p.returncode != 0:
+                raise RuntimeError(
+                    f"ARTDECO (docker) falló (returncode={p.returncode})\n\n"
+                    f"STDOUT:\n{p.stdout}\n\nSTDERR:\n{p.stderr}"
+                )
         else:
             raise ValueError(f"EXEC_MODE inválido: {EXEC_MODE}")
 
-        messagebox.showinfo("ARTDECO", "✅ Ejecución finalizada (si no viste errores en consola).")
+        # 3) Mostrar logs reales de ARTDECO desde /APP/OUTPUTS/.../log
+        logs_txt = _read_artdeco_logs(code, spec, ymdh)
+        _show_logs_window(f"ARTDECO logs {code}/{spec}/{ymdh}", logs_txt)
 
-    except subprocess.CalledProcessError as e:
-        messagebox.showerror("ARTDECO - Error ejecución", f"El proceso devolvió error:\n{e}")
+        messagebox.showinfo("ARTDECO", f"✅ Ejecución finalizada: {code}/{spec}/{ymdh}")
+
     except Exception as e:
         messagebox.showerror("ARTDECO - Error", str(e))
-
 
 def show_selections():
     submit_btn.config(state="disabled")
@@ -295,11 +348,8 @@ def show_selections():
 
         # 3) Generación inputs (.py/.dat)
         main_kdis_disort_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw)
-
         atmosphere_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
-
         surface_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
-
         geometrics_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
 
         # 4) Props radiativas
@@ -381,7 +431,7 @@ def show_selections():
         else:
             messagebox.showinfo("ARTDECO - Verificación", msg)
 
-        # 8) Control del botón de simulación (solo ERROR bloquea)
+        # 8) Botones de simulación: ahora son 2 (SW y LW) y aparecen solo si el usuario los selecciona
         global sim_btn_id, sim_btn
         try:
             canvas.delete(sim_btn_id)
@@ -394,29 +444,47 @@ def show_selections():
                 "No se puede ejecutar la simulación porque hay ERRORES.\n\n"
                 "Revisa la tabla (status = ERROR)."
             )
-        else:
-            date_str = v_date.strftime("%d/%m/%Y")
-            sim_btn = tk.Button(
-                root,
-                text=f"ARTDECO Simulation {date_str}",
+            return
+
+        # Creamos un frame con botones, para insertar en el canvas como un único widget
+        btn_frame = tk.Frame(root)
+
+        ymdh_txt = v_date.strftime("%Y%m%d%H")
+        nice_date = v_date.strftime("%d/%m/%Y %H:00")
+
+        if bool_sw:
+            tk.Button(
+                btn_frame,
+                text=f"Ejecutar ARTDECO SW ({nice_date})",
                 bg="#4CAF50",
                 fg="white",
                 font=("Arial", 11, "bold"),
-                command=lambda d=v_date, sw=bool_sw, lw=bool_lw, cld=bool_cld, aer=bool_aer: run_artdeco_simulation(d, sw, lw, cld, aer)
-            )
-            sim_btn_id = canvas.create_window(150, 480, anchor="n", window=sim_btn)
+                command=lambda d=v_date, cld=bool_cld, aer=bool_aer: run_artdeco_simulation(d, "SW", cld, aer)
+            ).pack(side="left", padx=6, pady=4)
 
-            if total_warn:
-                messagebox.showinfo(
-                    "ARTDECO - Simulación con avisos",
-                    f"Hay {total_warn} WARN, pero no ERRORES.\n\n"
-                    f"Puedes lanzar la simulación para {date_str}."
-                )
-            else:
-                messagebox.showinfo(
-                    "ARTDECO - Simulación lista",
-                    f"Todo correcto.\nPuedes lanzar la simulación para {date_str}."
-                )
+        if bool_lw:
+            tk.Button(
+                btn_frame,
+                text=f"Ejecutar ARTDECO LW ({nice_date})",
+                bg="#2196F3",
+                fg="white",
+                font=("Arial", 11, "bold"),
+                command=lambda d=v_date, cld=bool_cld, aer=bool_aer: run_artdeco_simulation(d, "LW", cld, aer)
+            ).pack(side="left", padx=6, pady=4)
+
+        sim_btn_id = canvas.create_window(150, 480, anchor="n", window=btn_frame)
+
+        if total_warn:
+            messagebox.showinfo(
+                "ARTDECO - Simulación con avisos",
+                f"Hay {total_warn} WARN, pero no ERRORES.\n\n"
+                f"Puedes lanzar la simulación (SW/LW) para {nice_date}."
+            )
+        else:
+            messagebox.showinfo(
+                "ARTDECO - Simulación lista",
+                f"Todo correcto.\nPuedes lanzar la simulación (SW/LW) para {nice_date}."
+            )
 
     except Exception as e:
         messagebox.showerror("ARTDECO", str(e))
