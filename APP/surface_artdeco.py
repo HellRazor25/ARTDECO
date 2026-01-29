@@ -13,6 +13,12 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
 
     - SW: crea surface.py + surfalb_<case>.dat (albedo espectral, desde AERONET, con dependencia eliminada > 1.02 µm)
     - LW: crea surface.py con Surface_parameters/Surface_nature = cste y valores constantes (albedo = 1 - emisividad)
+
+    FIX SW:
+    ARTDECO puede usar working wavelengths SW fuera de [min_wvl, max_wvl] (p.ej. 0.2–4.0).
+    Si el surfalb sólo cubre 0.35–0.408, la interpolación falla ("out of range").
+    Por eso, en SW extendemos (padding) el fichero para cubrir [0.2, 4.0] con albedo constante
+    en los extremos (igual al primer/último valor disponible).
     """
 
     # -------------------------
@@ -28,7 +34,6 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
                 lines[i] = f'{indent}{key} = {value_literal}\n'
                 return
         lines.append(f'{key} = {value_literal}\n')
-            
 
     def _safe_float(x):
         try:
@@ -51,8 +56,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     def _read_lambda_grid_sw():
         """
         Intenta leer lambda_GAME_SW.txt (o parecido) si existe.
-        Si el fichero encontrado NO cubre completamente [min_wvl, max_wvl],
-        se ignora y se crea una malla fallback que sí cubra el rango.
+        Si no existe, crea una malla razonable entre min_wvl y max_wvl.
         """
         candidates = []
         candidates += glob.glob(os.path.join(path, "resources", "*lambda*SW*.*"))
@@ -61,38 +65,22 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         for f in candidates:
             try:
                 arr = np.loadtxt(f)
-
                 if arr.ndim == 1:
                     w = arr
                 else:
                     w = arr[:, 0]
-
-                w = np.asarray(w, dtype=float).ravel()
-                w = w[np.isfinite(w)]
-                if w.size < 2:
-                    continue
-
-                w = np.unique(w)
-
-                # Si el grid NO cubre el rango completo del caso SW, no lo uses
-                wmin, wmax = float(w.min()), float(w.max())
-                if (wmin > (min_wvl + 1e-6)) or (wmax < (max_wvl - 1e-6)):
-                    continue
-
-                # Ya cubre: recorta exactamente al rango del caso
+                w = w.astype(float)
                 w = w[(w >= min_wvl) & (w <= max_wvl)]
                 if w.size >= 2:
-                    return w
-
+                    return np.unique(w)
             except Exception:
                 pass
 
-        # Fallback: ~200 puntos como en el ejemplo del manual (cubre el rango)
+        # Fallback: ~200 puntos como en el ejemplo del manual
         n = 208
         if max_wvl <= min_wvl:
             return np.array([min_wvl], dtype=float)
         return np.linspace(min_wvl, max_wvl, n, dtype=float)
-
 
     def _write_surfalb_dat(out_file, wvl_um, alb):
         """
@@ -116,6 +104,40 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
             f.write("# (microns)\n")
             for w, a in zip(wvl_um, alb):
                 f.write(f"{w:0.7f}   {a:0.7f}\n")
+
+    def _pad_surfalb_sw_range(wvl_um, alb, wmin=0.2, wmax=4.0):
+        """
+        Extiende el rango del surfalb para evitar 'Working wavelength out of range'.
+        - Si faltan puntos por debajo, añade wmin con albedo = primer valor.
+        - Si faltan puntos por arriba, añade wmax con albedo = último valor.
+        Mantiene orden creciente y elimina duplicados.
+        """
+        wvl_um = np.asarray(wvl_um, dtype=float).ravel()
+        alb = np.asarray(alb, dtype=float).ravel()
+        if wvl_um.size == 0:
+            return wvl_um, alb
+
+        # Asegura orden creciente
+        order = np.argsort(wvl_um)
+        wvl_um = wvl_um[order]
+        alb = alb[order]
+
+        # Elimina duplicados (conserva el primero)
+        uniq_w, idx = np.unique(wvl_um, return_index=True)
+        wvl_um = uniq_w
+        alb = alb[idx]
+
+        # Padding inferior
+        if wvl_um[0] > wmin:
+            wvl_um = np.insert(wvl_um, 0, float(wmin))
+            alb = np.insert(alb, 0, float(alb[0]))
+
+        # Padding superior
+        if wvl_um[-1] < wmax:
+            wvl_um = np.append(wvl_um, float(wmax))
+            alb = np.append(alb, float(alb[-1]))
+
+        return wvl_um, alb
 
     # -------------------------
     # Normaliza date
@@ -215,6 +237,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     # Defaults manual
     SST_DEFAULT = 301.15
     EMISS_DEFAULT = 0.984300  # => albedo 0.015700
+
     # -------------------------
     # 4) SW: surface.py + surfalb_case.dat
     # -------------------------
@@ -247,18 +270,16 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         df = pd.read_csv(aeronet_file, delimiter=",", skiprows=6, usecols=usecols)
 
         df["date_col"] = pd.to_datetime(df["Date(dd:mm:yyyy)"], format="%d:%m:%Y", errors="coerce")
-        # hora -> time
         df["time_col"] = pd.to_datetime(df["Time(hh:mm:ss)"], format="%H:%M:%S", errors="coerce").dt.time
         df["datetime"] = df.apply(
-            lambda row: datetime.combine(row["date_col"].date(), row["time_col"]) if pd.notna(row["date_col"]) and row["time_col"] is not pd.NaT else pd.NaT,
+            lambda row: datetime.combine(row["date_col"].date(), row["time_col"])
+            if pd.notna(row["date_col"]) and row["time_col"] is not pd.NaT else pd.NaT,
             axis=1,
         )
 
-        # Estación del año (promedio estacional)
         season_months = _season_months(date)
         df_season = df[df["date_col"].dt.month.isin(season_months)].copy()
 
-        # Ajuste de año para DJF: si es enero/febrero, incluye diciembre del año anterior
         if date.month in (1, 2):
             df_season = df_season[
                 (df_season["date_col"].dt.year == date.year) |
@@ -269,7 +290,6 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
 
         alb_cols = ["Surface_Albedo[440m]", "Surface_Albedo[675m]", "Surface_Albedo[870m]", "Surface_Albedo[1020m]"]
 
-        # Si hay datos estacionales válidos, media; si no, usa el registro más cercano a date
         if df_season[alb_cols].dropna(how="all").shape[0] >= 1:
             alb_vals = df_season[alb_cols].astype(float).mean(skipna=True).values
         else:
@@ -277,20 +297,19 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
             idx = df["diff"].idxmin()
             alb_vals = df.loc[idx, alb_cols].astype(float).values
 
-        # Longitudes de onda AERONET (micras)
         lambda_aeronet = np.array([0.440, 0.675, 0.870, 1.020], dtype=float)
 
-        # Malla espectral de salida
+        # Malla espectral de salida (inicialmente en tu min/max)
         wvl_um = _read_lambda_grid_sw()
 
-        # Interpolación (lineal) hasta 1.02 µm
         alb_interp = np.interp(wvl_um, lambda_aeronet, alb_vals)
 
-        # Quita dependencia espectral > 1.02 µm (constante igual al valor en 1.02)
         alb_1020 = float(alb_vals[-1]) if np.isfinite(alb_vals[-1]) else float(np.interp(1.020, lambda_aeronet, alb_vals))
         alb_interp = np.where(wvl_um > 1.020, alb_1020, alb_interp)
 
-        # Escribe surfalb_*.dat
+        # --- FIX: padding SW para cubrir el dominio de trabajo típico (0.2–4.0) ---
+        wvl_um, alb_interp = _pad_surfalb_sw_range(wvl_um, alb_interp, wmin=0.2, wmax=4.0)
+
         _write_surfalb_dat(surfalb_file, wvl_um, alb_interp)
         created["sw_surfalb_dat"] = surfalb_file
 
@@ -298,18 +317,13 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         with open(template_path, "r", encoding="utf-8") as f:
             sw_lines = f.readlines()
 
-        # Lo que aparece en el manual suele ser Surface_nature = "<case>_sw"
         _set_kv(sw_lines, "Surface_type", '"lambert"')
         _set_kv(sw_lines, "Surface_nature", f'"{case_sw}"')
-
-        # Por si tu plantilla usa Surface_parameters en vez de Surface_nature
         _set_kv(sw_lines, "Surface_parameters", f'["lambert","{case_sw}"]')
 
-        # Temperatura de superficie (si no hay NOAA, default)
         sst_sw = sst if np.isfinite(sst) else SST_DEFAULT
         _set_kv(sw_lines, "Surface_temperature", f"{sst_sw:.6f}")
 
-        # Si tu plantilla tiene emisividad (aunque SW no la “necesite”)
         if np.isfinite(emiss_sel):
             _set_kv(sw_lines, "Surface_emissivity", f"{float(emiss_sel):.6f}")
 

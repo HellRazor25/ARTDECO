@@ -44,9 +44,13 @@ DOCKER_CONTAINER_OUTPUTS = "/APP/OUTPUTS"
 DOCKER_CONTAINER_DATES = "/APP/dates_ARTDECO.txt"  # ruta dentro del contenedor
 DOCKER_HOST_OUTPUTS_DIR = os.path.abspath("OUTPUTS")  # carpeta local para outputs (montada)
 
-# Parámetros de escena (los tuyos)
-min_wvl = 0.350
-max_wvl = 0.408
+# Rangos espectrales por spec (micras)
+SW_MIN_WVL = 0.350
+SW_MAX_WVL = 0.408
+
+LW_MIN_WVL = 4.000
+LW_MAX_WVL = 50.000
+
 lat_place = 41.38
 lon_place = 2.11
 BACKGROUND_PATH = "006_Tibidabo.png"
@@ -347,10 +351,50 @@ def show_selections():
         v_date = datetime.strptime(selected_date, "%m/%d/%y").replace(hour=12)
 
         # 3) Generación inputs (.py/.dat)
-        main_kdis_disort_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw)
+        #    Importante: SW y LW pueden tener rangos distintos -> generamos por spec.
+
+        # Atmosfera / geometría no dependen del rango espectral (en tu pipeline actual),
+        # así que se pueden generar en una sola pasada con los flags que el usuario marcó.
         atmosphere_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
-        surface_artdeco(path, min_wvl, max_wvl, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
         geometrics_artdeco(path, v_date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place)
+
+        # SW
+        if bool_sw:
+            main_kdis_disort_artdeco(
+                path,
+                SW_MIN_WVL, SW_MAX_WVL,
+                v_date,
+                bool_cld, bool_aer,
+                True, False
+            )
+            surface_artdeco(
+                path,
+                SW_MIN_WVL, SW_MAX_WVL,
+                v_date,
+                bool_cld, bool_aer,
+                True, False,
+                lat_place, lon_place
+            )
+
+        # LW
+        if bool_lw:
+            main_kdis_disort_artdeco(
+                path,
+                LW_MIN_WVL, LW_MAX_WVL,
+                v_date,
+                bool_cld, bool_aer,
+                False, True
+            )
+            surface_artdeco(
+                path,
+                LW_MIN_WVL, LW_MAX_WVL,
+                v_date,
+                bool_cld, bool_aer,
+                False, True,
+                lat_place, lon_place
+            )
+
+
 
         # 4) Props radiativas
         v_cbh = [1.0]  # km

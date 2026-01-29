@@ -63,12 +63,32 @@ def ensure_reference_opt_files(config_dir: Path, artdeco_workdir: Path, spec: st
     except Exception:
         return
 
-    # Extrae nombres del estilo: 2025050112_1_cld_lw  / 2025050112_2_cld_lw  / ..._aer_lw ...
-    # (funciona igual en SW: ..._sw)
-    # Nota: date exacta no la sabemos aquí, pero el patrón de 10 dígitos sí.
-    particle_names = sorted(set(re.findall(r"\b(\d{10}_\d+_(?:cld|aer)_" + re.escape(spec_l) + r")\b", txt)))
+    # Extrae nombres de partículas:
+    #  A) Formato con fecha: 2025050112_1_cld_lw, 2025050112_2_aer_lw, etc.
+    #  B) Formato genérico: aerosol_lw, aerosol_sw, cloud_lw, cloud_sw, etc.
+    particle_names = set()
+
+    # A) con fecha
+    particle_names.update(
+        re.findall(
+            r"\b(\d{10}_\d+_(?:cld|aer)_" + re.escape(spec_l) + r")\b",
+            txt
+        )
+    )
+
+    # B) genéricas (lo mínimo para cubrir tu caso actual: aerosol_lw / aerosol_sw)
+    # Si quieres ampliar en el futuro, añade más prefijos aquí.
+    particle_names.update(
+        re.findall(
+            r"\b(aerosol_" + re.escape(spec_l) + r")\b",
+            txt
+        )
+    )
+
+    particle_names = sorted(particle_names)
     if not particle_names:
         return
+
 
     # 3) Elegir un "opt base" para duplicar:
     #    Preferimos uno que contenga "_case_" (tu formato actual), si no, el primero que haya.
@@ -142,24 +162,29 @@ def ensure_reference_disort_py(artdeco_workdir: Path) -> None:
     shutil.copy2(src, dst)
     print(f"[PRE] Copiado -> {dst} ({_safe_stat(dst)})")
 
-
-
 def ensure_reference_surface_sw(config_dir: Path, artdeco_workdir: Path, date_str: str) -> None:
     """
-    Para SW, ARTDECO va a buscar (según tu surface.py actual):
-        ./lib/surface/surfalb_sw_<date_str>.dat
+    Para SW, ARTDECO va a buscar (según surface.py / ArtdecoClass.py):
+        ./lib/surface/surfalb_<Surface_nature>.dat
 
-    Así que copiamos desde el config del caso hacia lib/surface con ese nombre exacto.
+    En tu generación, Surface_nature = "<YYYYMMDDHH>_sw"
+    y el fichero que generas en config es:
+        surfalb_<YYYYMMDDHH>_sw.dat
+
+    Así que copiamos exactamente ese nombre.
     """
     dst_dir = artdeco_workdir / "lib" / "surface"
     dst_dir.mkdir(parents=True, exist_ok=True)
 
-    dst_name = f"surfalb_sw_{date_str}.dat"
+    # Nombre correcto esperado por ARTDECO (coincide con Surface_nature del caso)
+    kind = f"{date_str}_sw"
+    dst_name = f"surfalb_{kind}.dat"
     dst = dst_dir / dst_name
 
     candidates = [
-        config_dir / dst_name,          # lo que tú generas ahora
-        config_dir / "surfalb_case.dat" # fallback (manual SW)
+        config_dir / dst_name,           # lo que generas ahora (surfalb_YYYYMMDDHH_sw.dat)
+        config_dir / "surfalb_case.dat", # fallback antiguo
+        config_dir / f"surfalb_sw_{date_str}.dat",  # fallback por si existe el naming invertido
     ]
 
     src = next((p for p in candidates if p.is_file() and p.stat().st_size > 0), None)
@@ -368,7 +393,8 @@ def run_artdeco_for_case(config_dir: Path, date_str: str, spec: str) -> None:
     ensure_reference_opt_files(config_dir, workdir, spec)
 
     if spec.upper() == "SW":
-        ensure_reference_surface_if_needed(config_dir, workdir, spec)
+        ensure_reference_surface_sw(config_dir, workdir, date_str)
+
 
     cmd = ["python3", str(ARTDECO_RUNNER), "execute", str(config_dir)]
     subprocess.run(cmd, check=True, cwd=str(workdir))
