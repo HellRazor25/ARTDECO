@@ -91,20 +91,33 @@ def prop_rad_cirrus_artdeco(path, prop_geo, v_h_lidar, v_temp_cld, v_ext_cld):
     # --- Bloque 9: Conversión de altitudes a ARTDECO y cálculo de perfiles ---
     cbh = prop_geo[0]
     cth = prop_geo[1]
-    cbh_mpl = np.argmin(np.abs(v_h_lidar - cbh))
-    cth_mpl = np.argmin(np.abs(v_h_lidar - cth))
-    v_h_lidar_cloud = v_h_lidar[cbh_mpl:cth_mpl+1]
+    n_cloud_layers = min(21, len(z_artdeco_lw) - 1)
+    v_h_lidar = np.asarray(v_h_lidar, dtype=float)
+    v_temp_cld = np.asarray(v_temp_cld, dtype=float)
+    v_ext_cld = np.asarray(v_ext_cld, dtype=float)
+    if not (0 <= cbh < cth <= z_artdeco_lw[n_cloud_layers]):
+        raise ValueError("Geometría de nube inválida o fuera de la malla vertical.")
+    if v_h_lidar.shape != v_temp_cld.shape or v_h_lidar.shape != v_ext_cld.shape:
+        raise ValueError("Altura, temperatura y extinción de nube deben tener la misma forma.")
+    cloud_mask = (v_h_lidar >= cbh) & (v_h_lidar <= cth)
+    if not np.any(cloud_mask):
+        raise ValueError("No hay muestras dentro de la geometría de nube.")
+    v_h_lidar_cloud = v_h_lidar[cloud_mask]
+    if (np.any(~np.isfinite(v_temp_cld[cloud_mask]))
+            or np.any((v_temp_cld[cloud_mask] < 150) | (v_temp_cld[cloud_mask] > 300))
+            or np.any(~np.isfinite(v_ext_cld[cloud_mask])) or np.any(v_ext_cld[cloud_mask] <= 0)):
+        raise ValueError("Nube requiere temperatura de hielo en kelvin (150–300 K) y extinción positiva en m⁻¹.")
 
-    indices_base = np.where(z_artdeco_lw <= np.min(v_h_lidar_cloud))[0]
+    indices_base = np.where(z_artdeco_lw <= cbh)[0]
     base_artdeco = indices_base[-1] if len(indices_base) > 0 else 0
-    indices_top = np.where(z_artdeco_lw >= np.max(v_h_lidar_cloud))[0]
+    indices_top = np.where(z_artdeco_lw >= cth)[0]
     top_artdeco = indices_top[0] if len(indices_top) > 0 else len(z_artdeco_lw)-1
 
-    v_temp_cld_cloud = v_temp_cld[cbh_mpl:cth_mpl+1]
-    v_ext_cld_cloud = v_ext_cld[cbh_mpl:cth_mpl+1]
+    v_temp_cld_cloud = v_temp_cld[cloud_mask]
+    v_ext_cld_cloud = v_ext_cld[cloud_mask]
 
-    v_temp_cld_artdeco = np.full(21, np.nan)
-    v_ext_cld_artdeco = np.full(21, np.nan)
+    v_temp_cld_artdeco = np.full(n_cloud_layers, np.nan)
+    v_ext_cld_artdeco = np.full(n_cloud_layers, np.nan)
     for z_p in range(base_artdeco, top_artdeco):
         mask = (v_h_lidar_cloud >= z_artdeco_lw[z_p]) & (v_h_lidar_cloud < z_artdeco_lw[z_p+1])
         if np.any(mask):
@@ -119,17 +132,20 @@ def prop_rad_cirrus_artdeco(path, prop_geo, v_h_lidar, v_temp_cld, v_ext_cld):
                                 coef_sc_row[0], coef_sc_row[1], coef_sc_row[2],
                                 coef_sc_row[3], coef_sc_row[4], coef_sc_row[5])
     iwc_sol_artdeco = 10 ** (np.array(f_liwc_values))
+    active = np.isfinite(v_temp_cld_artdeco)
+    if np.any(~np.isfinite(iwc_sol_artdeco[active])) or np.any(iwc_sol_artdeco[active] <= 0):
+        raise ValueError("La inversión Baran no produjo IWC positivo y finito.")
     v_iwc_cld = iwc_sol_artdeco
 
     # --- Bloque 11: Cálculo de las matrices espectrales ---
     lambda_game = np.concatenate([lambda_artdeco_sw, lambda_artdeco_lw])
-    m_ext_cld = np.zeros((21, len(lambda_game)))
-    m_asy_cld = np.zeros((21, len(lambda_game)))
-    m_ssa_cld = np.zeros((21, len(lambda_game)))
-    m_sc_cld = np.zeros((21, len(lambda_game)))
-    m_abs_cld = np.zeros((21, len(lambda_game)))
+    m_ext_cld = np.zeros((n_cloud_layers, len(lambda_game)))
+    m_asy_cld = np.zeros((n_cloud_layers, len(lambda_game)))
+    m_ssa_cld = np.zeros((n_cloud_layers, len(lambda_game)))
+    m_sc_cld = np.zeros((n_cloud_layers, len(lambda_game)))
+    m_abs_cld = np.zeros((n_cloud_layers, len(lambda_game)))
     
-    for j in range(21):
+    for j in range(n_cloud_layers):
         if not np.isnan(v_temp_cld_artdeco[j]):
             log_iwc = np.log10(iwc_sol_artdeco[j]) if iwc_sol_artdeco[j] > 0 else -np.inf
             v_sc = 10 ** (fl6_coef_func(v_temp_cld_artdeco[j], log_iwc,
@@ -163,4 +179,8 @@ def prop_rad_cirrus_artdeco(path, prop_geo, v_h_lidar, v_temp_cld, v_ext_cld):
             m_sc_cld[j, :] = np.real(f_sc(lambda_game))
             m_abs_cld[j, :] = np.real(f_abs(lambda_game))
     
+    if (not all(np.all(np.isfinite(v)) for v in (m_ext_cld, m_ssa_cld, m_asy_cld))
+            or np.any(m_ext_cld < 0) or np.any((m_ssa_cld < 0) | (m_ssa_cld > 1))
+            or np.any(np.abs(m_asy_cld) >= 1)):
+        raise ValueError("La parametrización Baran produjo propiedades fuera de los límites físicos.")
     return m_ext_cld, m_asy_cld, m_ssa_cld, m_sc_cld, m_abs_cld, v_iwc_cld

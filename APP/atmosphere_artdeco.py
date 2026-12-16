@@ -3,18 +3,106 @@ import numpy as np
 import datetime
 from datetime import timedelta
 import glob
+import re
+import warnings
+from pathlib import Path
 import pandas as pd
 from netCDF4 import Dataset
 from scipy.interpolate import interp1d
 from radiosoun import radiosoun
 
 
+# La misma atmósfera estándar ya distribuida con ARTDECO: AFGL US standard.
+# El fichero contiene densidades (cm^-3), por lo que su configuración usa False
+# en Atmosphere_in_ppmv. No se debe etiquetar esas densidades como ppmv.
+STANDARD_ATMOSPHERIC_PROFILE = "afgl_us62"
+
+
+def standard_atmosphere_path(path):
+    """Localiza el .dat estándar existente, sin generar un perfil por fecha.
+
+    ``path`` es INPUTS. Primero se busca el ARTDECO vecino a ese directorio;
+    después, el distribuido junto a este módulo. No se elige otra climatología.
+    """
+    candidates = [
+        Path(path).resolve().parent / "ARTDECO-1.2.0",
+        Path(__file__).resolve().parent / "ARTDECO-1.2.0",
+    ]
+    for root in candidates:
+        source = root / "lib/atm/reference" / f"atm_{STANDARD_ATMOSPHERIC_PROFILE}.dat"
+        if source.is_file():
+            return source
+    raise FileNotFoundError(
+        "No hay radiosondeo válido y falta la atmósfera estándar existente "
+        f"atm_{STANDARD_ATMOSPHERIC_PROFILE}.dat de ARTDECO-1.2.0."
+    )
+
+
+def read_standard_atmosphere(path):
+    """Devuelve (perfil, fichero), con columnas z, p, T, H2O y O3 en ppmv.
+
+    Esta conversión sirve al código Python que necesita consultar el perfil.
+    ARTDECO sigue leyendo el fichero original en cm^-3 con el flag False.
+    La fracción molar se calcula como densidad del gas / densidad del aire;
+    ppmv = 1e6 * fracción molar. No se modifica ni se convierte el .dat original.
+    """
+    source = standard_atmosphere_path(path)
+    lines = source.read_text(encoding="utf-8").splitlines()
+    nlevels, ngases = int(lines[3]), int(lines[5])
+    species = [line.strip().lower() for line in lines[7:7 + ngases]]
+    sampled = np.loadtxt(source, skiprows=8 + ngases, ndmin=2)
+    if sampled.shape != (nlevels, 4 + ngases) or not {"h2o", "o3"}.issubset(species):
+        raise ValueError(f"Formato inválido de la atmósfera estándar: {source}")
+    if not np.all(np.isfinite(sampled)) or np.any(sampled[:, 1:4] <= 0):
+        raise ValueError(f"Presión, temperatura o densidad inválida en {source}")
+    gases = np.column_stack([
+        sampled[:, 4 + species.index(gas)] / sampled[:, 3] * 1e6
+        for gas in ("h2o", "o3")
+    ])
+    if np.any(gases < 0) or np.any(gases >= 1e6):
+        raise ValueError(f"Concentración de gases inválida en {source}")
+    return np.column_stack((sampled[:, :3], gases)), source
+
+
+def use_standard_atmosphere(path, config_dir, reason="No hay un perfil atmosférico fechado válido"):
+    """Configura el estándar existente cuando el .dat del día es opcional.
+
+    Conserva los gases uniformes y todos los demás ajustes de la plantilla.
+    Devuelve la procedencia para que la interfaz pueda mostrar qué se utilizó.
+    No crea atm_<fecha>.dat: el simulador leerá directamente su estándar.
+    """
+    _, source = read_standard_atmosphere(path)
+    destination = Path(config_dir) / "atmosphere.py"
+    template = destination if destination.is_file() else Path(path) / "templates/atmosphere.py"
+    text = template.read_text(encoding="utf-8")
+    values = {
+        "Atmospheric_profile": repr(STANDARD_ATMOSPHERIC_PROFILE),
+        "Atmosphere_in_ppmv": "False",
+    }
+    for key, value in values.items():
+        text, count = re.subn(rf"^{key}\s*=.*$", f"{key} = {value}", text, flags=re.MULTILINE)
+        if count != 1:
+            raise ValueError(f"La plantilla debe declarar una vez {key}: {template}")
+    # Los comentarios viajan con la copia de config a OUTPUTS/logs. El motivo
+    # se limita a una línea para conservar un módulo Python válido.
+    clean_reason = " ".join(str(reason).split())
+    text += (f"\n# Sin radiosondeo válido: {clean_reason}\n"
+             f"# Se utiliza la atmósfera estándar existente: {source.name}\n")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(text, encoding="utf-8")
+    return {"source": str(source), "kind": "standard", "reason": clean_reason,
+            "atmospheric_profile": STANDARD_ATMOSPHERIC_PROFILE, "in_ppmv": False}
+
+
 def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place):
     """
-    Genera atmosphere.py (config) y los ficheros atm_<YYYYMMDDHH>_<sw|lw>_ppmv.dat para ARTDECO.
+    Genera atmosphere.py y, si hay radiosondeo, atm_<fecha>_<sw|lw>_ppmv.dat.
 
-       Crea los archivos atmosféricos para ARTDECO (SW y LW) a partir de insumos y perfiles termodinámicos.
-    
+    El perfil atmosférico fechado es opcional. Si el sondeo local o su descarga
+    no existe, falla o no contiene datos válidos, se configura el .dat estándar
+    afgl_us62 ya incluido en ARTDECO. No se sustituye por un sondeo de otro día.
+    Devuelve un diccionario de procedencia: ``kind`` es sounding o standard.
+
     Parámetros:
       - path (str): Ruta base donde se encuentran los archivos de entrada y se generarán los archivos.
       - date (datetime.datetime): Fecha y hora de la simulación.
@@ -25,7 +113,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
       - lat_place (float): Latitud del lugar de la simulación.
       - lon_place (float): Longitud del lugar de la simulación.
     
-    Se mantiene la misma estructura de directorios que en MATLAB y se realizan los siguientes pasos:
+    Para un sondeo válido se mantiene la estructura de directorios de MATLAB:
       1. Se determina el tipo de atmósfera a usar según la presencia de nubes y aerosoles.
       2. Se lee y modifica la plantilla de archivo (atmosphere.py) para cada tipo (SW/LW).
       3. Se leen los perfiles verticales (alturas) de los archivos correspondientes.
@@ -43,6 +131,8 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
       3) El "number of sampled altitude" se rellena con len(perfil) real (no hardcode 31/40).
       4) Las filas numéricas se escriben con espacios (no tabs) y con \n final.
     """
+    if not bool_sw and not bool_lw:
+        raise ValueError("Selecciona SW, LW o ambas bandas.")
     # 1) Determinar tipo escena
     if bool_cld and bool_aer:
         str_type = "GAC"
@@ -52,6 +142,27 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         str_type = "AER"
     else:
         str_type = "GAS"
+
+    # Se consulta únicamente el sondeo 00/12 UTC correspondiente. Un fallo de
+    # ese dato opcional no bloquea CLD/AER/GAC, ni obliga a generar atm_case.dat.
+    path_rs = os.path.join(path, "resources", "Radiosoundings")
+    try:
+        data_rs = reading_rs(date, path_rs)
+    except (OSError, RuntimeError, ValueError, IndexError, pd.errors.ParserError) as exc:
+        reason = f"{type(exc).__name__}: {exc}"
+        provenance = None
+        for enabled, band in ((bool_sw, "SW"), (bool_lw, "LW")):
+            if enabled:
+                config_dir = Path(path) / str_type / band / f"{band}_{date:%Y%m%d%H}" / "config"
+                provenance = use_standard_atmosphere(path, config_dir, reason)
+        provenance["requested_date"] = date.isoformat()
+        warnings.warn(
+            f"Sin radiosondeo válido para {date:%Y-%m-%d %H:00} UTC ({reason}). "
+            f"Se utiliza {STANDARD_ATMOSPHERIC_PROFILE}; el fichero atmosférico fechado es opcional.",
+            RuntimeWarning, stacklevel=2,
+        )
+        return provenance
+    data_rs[:, 0] = data_rs[:, 0] - data_rs[0, 0]  # altitud sobre el suelo, m
 
     # 2) Leer plantilla atmosphere.py y actualizar Atmospheric_profile
     template_path = os.path.join(path, "templates", "atmosphere.py")
@@ -120,11 +231,13 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         if time_match:
             ind_time = time_match[0]
             data_o3 = nc.variables["go3"][ind_lon, ind_lat, :, ind_time]
-            data_o3 = data_o3 * 28.97 / 48  # tu conversión
+            # CAMS go3: kg/kg de O3 -> fracción molar -> ppmv.
+            data_o3 = data_o3 * (28.97 / 48.0) * 1e6
             bool_o3 = True
         nc.close()
 
-    # 6) Perfil estándar (us67)
+    # 6) Perfil estándar (us67): las columnas de gases del recurso legacy
+    # son fracciones molares aunque su encabezado diga ppmv.
     thermo_files = glob.glob(os.path.join(path, "resources", "thermo_profil_us67*"))
     if not thermo_files:
         raise FileNotFoundError("No se encontró thermo_profil_us67* en resources (necesario para fix_profile).")
@@ -137,11 +250,8 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         names=["z", "p", "T", "h2o", "o3"]
     )
     data_us62 = df_us67[["z", "p", "T", "h2o", "o3"]].to_numpy()
-
-    # 7) Radiosondeo (RS)
-    path_rs = os.path.join(path, "resources", "Radiosoundings")
-    data_rs = reading_rs(date, path_rs)
-    data_rs[:, 0] = data_rs[:, 0] - data_rs[0, 0]  # altitud base = 0
+    # Esta conversión se aplica solo al recurso estándar, nunca a CAMS.
+    data_us62[:, 3:5] *= 1e6
 
     # 8) Si hay O3, construir alturas de CAMS en km con tu lógica
     if bool_o3:
@@ -166,12 +276,11 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         z_cams_unique = z_unique
         data_o3_unique = np.array(data_o3_agg)
 
-    # 9) Perfil DH (ppmv-ish según tu fórmula)
+    # 9) Vapor de agua en ppmv respecto al aire húmedo: 1e6 * e / p.
     es = 6.108 * np.exp(17.269 * (data_rs[:, 2] - 273.15) / ((data_rs[:, 2] - 273.15) + 237.19))
     ep = (data_rs[:, 3] / 100.0) * es
-    w = 621.5 * ep / (data_rs[:, 1] - ep)
-    dh = w * 1e-3 * 18 / 28.97
-    dh[dh < 0] = np.nan
+    dh = 1e6 * ep / data_rs[:, 1]
+    dh[(dh < 0) | (dh >= 1e6)] = np.nan
 
     # 10) Interpolación nearest
     def interpolate_profile(z_target, x, y):
@@ -275,6 +384,9 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
         header_lines.append(col_line)
 
     def write_atm_file(out_path: str, profile: np.ndarray):
+        if (not np.all(np.isfinite(profile)) or np.any(profile[:, 1:3] <= 0)
+                or np.any(profile[:, 3:5] < 0) or np.any(profile[:, 3:5] >= 1e6)):
+            raise ValueError("Perfil atmosférico no finito o fuera de rango en presión, K o gases ppmv.")
         # Copia del header para poder ajustar el número de niveles sin ensuciar el original
         h = header_lines.copy()
 
@@ -306,11 +418,19 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
             f"atm_{date.strftime('%Y%m%d%H')}_lw_ppmv.dat"
         )
         write_atm_file(lw_output_path, profil_thermo_lw)
+    return {"kind": "sounding", "requested_date": date.isoformat(),
+            "in_ppmv": True, "standard_fill": "thermo_profil_us67.txt"}
 
 
-# --- Funciones auxiliares (tal cual tu lógica, sin tocar) ---
+# --- Sondeo real: la hora elegida es 00/12 UTC, nunca otro día vecino ---
 
 def reading_rs(date, path):
+    """Lee z(m), presión(mb), T(K), HR(%) del sondeo local o de su descarga.
+
+    Rechaza un archivo vacío, HTML o sin dos alturas válidas. Los errores se
+    propagan a atmosphere_artdeco, que aplica la atmósfera estándar opcional.
+    Una humedad inválida se marca NaN sin perder una presión/T válida.
+    """
     month_str, day_str, hour_str, adjusted_date = ConvertDate2String(date)
     year_str = str(adjusted_date.year)
     pattern = os.path.join(path, f"DORSBCNT0001_{hour_str}{year_str}{month_str}{day_str}*")
@@ -323,10 +443,13 @@ def reading_rs(date, path):
     print("Este es el pattern que se envía: ", pattern)
     print("--------------------")
 
-    rs_files = radiosoun(date)
+    # Usar un sondeo local de la hora calculada antes de acceder al servidor.
+    rs_files = sorted(glob.glob(pattern))
+    if not rs_files:
+        requested = adjusted_date.replace(hour=int(hour_str), minute=0, second=0, microsecond=0)
+        rs_files = radiosoun(requested, download_dir=path)
 
-    # Si radiosoun devuelve lista de ficheros, pd.read_csv acepta lista? normalmente no.
-    # Mantengo tu firma, pero hago robusto si devuelve lista:
+    # radiosoun puede devolver una ruta o una lista; pandas necesita una ruta.
     if isinstance(rs_files, (list, tuple)):
         if len(rs_files) == 0:
             raise FileNotFoundError("radiosoun(date) no devolvió archivos.")
@@ -335,12 +458,26 @@ def reading_rs(date, path):
         rs_file = rs_files
 
     df_rs = pd.read_csv(rs_file, delimiter="\t", skiprows=1, header=None)
-    data_rs = df_rs.iloc[:, [1, 2, 3, 4]].to_numpy()
+    data_rs = df_rs.iloc[:, [1, 2, 3, 4]].to_numpy(dtype=float)
     data_rs[:, 2] = data_rs[:, 2] + 273.15
+    # RH faltante no debe eliminar una presión/temperatura válida en altura.
+    invalid_rh = ~np.isfinite(data_rs[:, 3]) | (data_rs[:, 3] < 0) | (data_rs[:, 3] > 100)
+    data_rs[invalid_rh, 3] = np.nan
+    valid = (np.all(np.isfinite(data_rs[:, :3]), axis=1) & (data_rs[:, 1] > 0)
+             & (data_rs[:, 2] > 150) & (data_rs[:, 2] < 350))
+    data_rs = data_rs[valid]
+    data_rs = data_rs[np.argsort(data_rs[:, 0])]
+    if len(data_rs) < 2 or not np.any(np.isfinite(data_rs[:, 3])):
+        raise ValueError(f"Radiosondeo {rs_file} sin un perfil válido de altura, presión, K y HR.")
     return data_rs
 
 
 def ConvertDate2String(date):
+    """Elige el sondeo operativo 00/12 UTC y resuelve el cambio de día.
+
+    Antes de las 08 UTC se pide 00; entre 08 y 20, 12; después de 20 se pide 00
+    del siguiente día. Esta es la regla temporal ya existente en el proyecto.
+    """
     adjusted_date = date
     if date.hour < 8:
         hour_str = "00"

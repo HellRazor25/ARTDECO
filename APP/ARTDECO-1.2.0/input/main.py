@@ -36,7 +36,7 @@ Stokes_components = 1
 
 ## Prefix used for the configuration files which will be written.
 ## These configuration files will be written in the directory "./input".
-Prefix_of_input_files = "GAC/LW/LW_2025052812"
+Prefix_of_input_files = "GAC/LW/LW_2025011612"
 
 Verbose = True
 Warnings = True
@@ -48,7 +48,7 @@ Log_file = "logfile.txt"
 ## Name of the output subdirectory. It is located in "./out/".
 ## If it does not exist, it is created. 
 ## If it exists, files in it will be erased.
-Output_directory = "GAC/LW/LW_2025052812"
+Output_directory = "GAC/LW/LW_2025011612"
 
 ## Format of output files :
 ##      - "ascii" for ascii files only. 

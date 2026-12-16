@@ -5,9 +5,12 @@ import pandas as pd
 from netCDF4 import Dataset
 from datetime import datetime, timedelta
 import re
+import warnings
+from pathlib import Path
 
 
-def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place):
+def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place,
+                   *, aeronet_albedo=None):
     """
     Genera los archivos de superficie para ARTDECO en SW y/o LW.
 
@@ -253,49 +256,55 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         surfalb_file = os.path.join(sw_dir, f"{surfalb_base}.dat")
 
         # --- 4.1) Genera surfalb_*.dat desde AERONET (seasonal mean + interp + constante > 1.02)
-        aeronet_files = glob.glob(os.path.join(path, "resources", "*AERONET_INVERSION_L15*"))
-        if not aeronet_files:
-            raise FileNotFoundError("No se encontró ningún archivo AERONET_INVERSION_L15 en /resources")
-
-        aeronet_file = aeronet_files[0]
-
-        usecols = [
-            "Date(dd:mm:yyyy)",
-            "Time(hh:mm:ss)",
-            "Surface_Albedo[440m]",
-            "Surface_Albedo[675m]",
-            "Surface_Albedo[870m]",
-            "Surface_Albedo[1020m]",
-        ]
-        df = pd.read_csv(aeronet_file, delimiter=",", skiprows=6, usecols=usecols)
-
-        df["date_col"] = pd.to_datetime(df["Date(dd:mm:yyyy)"], format="%d:%m:%Y", errors="coerce")
-        df["time_col"] = pd.to_datetime(df["Time(hh:mm:ss)"], format="%H:%M:%S", errors="coerce").dt.time
-        df["datetime"] = df.apply(
-            lambda row: datetime.combine(row["date_col"].date(), row["time_col"])
-            if pd.notna(row["date_col"]) and row["time_col"] is not pd.NaT else pd.NaT,
-            axis=1,
-        )
-
-        season_months = _season_months(date)
-        df_season = df[df["date_col"].dt.month.isin(season_months)].copy()
-
-        if date.month in (1, 2):
-            df_season = df_season[
-                (df_season["date_col"].dt.year == date.year) |
-                ((df_season["date_col"].dt.year == date.year - 1) & (df_season["date_col"].dt.month == 12))
-            ]
+        if aeronet_albedo is not None:
+            # GAC/AER SW: same actual inversion as the aerosol optical properties.
+            alb_vals = np.asarray(aeronet_albedo, dtype=float)
+            if alb_vals.shape != (4,) or not np.all(np.isfinite(alb_vals)) or np.any((alb_vals < 0) | (alb_vals > 1)):
+                raise ValueError("AERONET: se requieren cuatro albedos finitos entre 0 y 1.")
         else:
-            df_season = df_season[df_season["date_col"].dt.year == date.year]
+            aeronet_files = glob.glob(os.path.join(path, "resources", "*AERONET_INVERSION_L15*"))
+            if not aeronet_files:
+                raise FileNotFoundError("No se encontró ningún archivo AERONET_INVERSION_L15 en /resources")
 
-        alb_cols = ["Surface_Albedo[440m]", "Surface_Albedo[675m]", "Surface_Albedo[870m]", "Surface_Albedo[1020m]"]
+            aeronet_file = aeronet_files[0]
 
-        if df_season[alb_cols].dropna(how="all").shape[0] >= 1:
-            alb_vals = df_season[alb_cols].astype(float).mean(skipna=True).values
-        else:
-            df["diff"] = df["datetime"].apply(lambda t: abs((t - date).total_seconds()) if pd.notna(t) else np.inf)
-            idx = df["diff"].idxmin()
-            alb_vals = df.loc[idx, alb_cols].astype(float).values
+            from prop_rad_aer_artdeco import _aeronet_table
+            df = _aeronet_table(Path(aeronet_file).read_text(encoding="utf-8-sig"), aeronet_file)
+            alb_cols = [f"Surface_Albedo[{nm}m]" for nm in (440, 675, 870, 1020)]
+            if not all(name in df for name in alb_cols):
+                alb_cols = [f"Surface_Albedo[{nm}nm]" for nm in (440, 675, 870, 1020)]
+            if not all(name in df for name in alb_cols):
+                raise ValueError("AERONET no contiene los cuatro canales de albedo superficial requeridos en SW.")
+            df[alb_cols] = df[alb_cols].apply(pd.to_numeric, errors="coerce")
+            df["datetime"] = pd.to_datetime(
+                df["Date(dd:mm:yyyy)"].astype(str) + " " + df["Time(hh:mm:ss)"].astype(str),
+                format="%d:%m:%Y %H:%M:%S", errors="coerce")
+            df["date_col"] = df["datetime"]
+            valid = np.all(np.isfinite(df[alb_cols]) & (df[alb_cols] >= 0) & (df[alb_cols] <= 1), axis=1)
+            df = df[valid & df["datetime"].notna()].copy()
+            if df.empty:
+                raise ValueError("AERONET no tiene albedos superficiales finitos entre 0 y 1 para SW.")
+
+            season_months = _season_months(date)
+            df_season = df[df["date_col"].dt.month.isin(season_months)].copy()
+
+            if date.month in (1, 2):
+                df_season = df_season[
+                    (df_season["date_col"].dt.year == date.year) |
+                    ((df_season["date_col"].dt.year == date.year - 1) & (df_season["date_col"].dt.month == 12))
+                ]
+            else:
+                df_season = df_season[df_season["date_col"].dt.year == date.year]
+
+            if df_season[alb_cols].dropna(how="all").shape[0] >= 1:
+                alb_vals = df_season[alb_cols].astype(float).mean(skipna=True).values
+            else:
+                df["diff"] = df["datetime"].apply(lambda t: abs((t - date).total_seconds()) if pd.notna(t) else np.inf)
+                idx = df["diff"].idxmin()
+                alb_vals = df.loc[idx, alb_cols].astype(float).values
+                warnings.warn(f"Sin albedo AERONET de la estación del año seleccionada: "
+                              f"se usa el registro más cercano, {df.loc[idx, 'datetime']} UTC "
+                              "(política existente de superficie).", RuntimeWarning)
 
         lambda_aeronet = np.array([0.440, 0.675, 0.870, 1.020], dtype=float)
 

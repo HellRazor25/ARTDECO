@@ -19,12 +19,12 @@ Surface_type = "lambert"
 Surface_nature = "cste"
 
 ## In the case of a lambertian surface with a constant albedo.
-Surface_albedo = 0.0156
+Surface_albedo = 0.015543
 
 ## Surface temperature (K).
 ## -1 to take the same temperature as the lowest layer 
 ##  in the atmospheric profile.
-Surface_temperature = 295.1462
+Surface_temperature = 287.031677
 
 #############################################
 ## Specific parameters for ocean surface.  ##
@@ -48,7 +48,7 @@ Shadowing = False
 ##                                                                      ##
 ##########################################################################
 def BasicParameters():
-    Surface_parameters = [Surface_type, Surface_nature]
+    Surface_parameters = ["lambert","cste"]
     if Surface_nature == "cste":
         Surface_parameters.append(float(Surface_albedo))
     
@@ -57,3 +57,4 @@ def BasicParameters():
 def OceanParameters():
     return Wind_speed, Ocean_salinity, Pigment_concentration, Shadowing
 
+Surface_emissivity = 0.984457

@@ -7,10 +7,10 @@
 
 ## Name of the atmospheric profile. The program will then be read in
 ## "./lib/atm/reference/atm_<name>.dat".
-Atmospheric_profile = "2025052812_lw_ppmv"
+Atmospheric_profile = 'afgl_us62'
 
 ## Are the values of sampled concentration in ppmv ?
-Atmosphere_in_ppmv = True
+Atmosphere_in_ppmv = False
 
 ## List of species with a uniform concentration distribution
 ## which should not be read in the atmospheric profile file.
@@ -31,3 +31,15 @@ def BasicParameters():
 
     ## Returns the parameters.
     return Atmosphere_in_ppmv, Atmospheric_profile, ugl
+
+# Sin radiosondeo válido: Diagnóstico explícito: atmósfera estándar existente, sin descargar radiosondeo
+# Se utiliza la atmósfera estándar existente: atm_afgl_us62.dat
+
+# Sin radiosondeo válido: Diagnóstico explícito: atmósfera estándar existente, sin descargar radiosondeo
+# Se utiliza la atmósfera estándar existente: atm_afgl_us62.dat
+
+# Sin radiosondeo válido: Diagnóstico explícito: atmósfera estándar existente, sin descargar radiosondeo
+# Se utiliza la atmósfera estándar existente: atm_afgl_us62.dat
+
+# Sin radiosondeo válido: Diagnóstico explícito: atmósfera estándar existente, sin descargar radiosondeo
+# Se utiliza la atmósfera estándar existente: atm_afgl_us62.dat

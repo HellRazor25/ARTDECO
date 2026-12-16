@@ -25,7 +25,7 @@ Thermal_only = False
 ###########################################################################
 
 ## Number of streams (default: 8).
-N_stream = 10
+N_stream = 16
 
 ## Convergence criterion (default: 0.0).
 ## (it should be between 0.0 and 0.001).

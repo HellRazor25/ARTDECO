@@ -7,7 +7,7 @@
 
 ## Name of the k-distribution parameterization. The program will
 ## then search for the file "./lib/kdis/reference/kdis_<name>.dat".
-K_distribution_parameterization = "gamesw_1"
+K_distribution_parameterization = "gamelw_1"
 
 ## List of gas taken into account for the gaseous absorption.
 ## If no gas are taken into account, Gas_list = []
@@ -27,8 +27,8 @@ Instrumental_filters_list = []
 ## Spectral domain limits "start" and "end" may be unordered, the program
 ## will deal with it.
 Wavelength_unit = "mum"
-Wavelength_start = 0.350
-Wavelength_end = 0.408
+Wavelength_start = 4.0
+Wavelength_end = 50.0
     
 ## Depolarization value :
 ##         - "default" : value = 0.0279 for every wavelength.
