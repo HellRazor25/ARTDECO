@@ -2,7 +2,7 @@ import os
 import glob
 import numpy as np
 import pandas as pd
-from noaa20 import nearest
+from noaa20 import nearest, resource
 from datetime import datetime
 import re
 import warnings
@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place,
-                   *, aeronet_albedo=None):
+                   *, aeronet_albedo=None, noaa_file=None):
     """
     Genera los archivos de superficie para ARTDECO en SW y/o LW.
 
@@ -174,8 +174,9 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     sst = float("nan")
     emiss_sel = float("nan")
 
+    # La interfaz usa el recurso diario; el ejecutor pasa su copia aislada.
+    nc_file = str(noaa_file if noaa_file is not None else resource(Path(path) / "resources", date))
     try:
-        nc_file = os.path.join(path, "resources", "NOAA20.nc")
         if not os.path.isfile(nc_file):
             raise FileNotFoundError("No se encontró NOAA20.nc")
 
@@ -281,11 +282,35 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
 
     return created
 
-def seasonal_albedo(inputs, date):
-    from prop_rad_aer_artdeco import _aeronet_table, _download_aeronet_inversion
+def season_bounds(date):
     months = (12, 1, 2) if date.month in (12, 1, 2) else tuple(range(3*(date.month//3), 3*(date.month//3)+3))
     start = datetime(date.year - int(date.month < 3), months[0], 1)
     end = datetime(start.year + int(start.month == 12), start.month % 12 + 3, 1)
+    return start, end
+
+
+def albedo_observations(table, source, start, end):
+    dates = pd.to_datetime(table["Date(dd:mm:yyyy)"]+" "+table["Time(hh:mm:ss)"],
+                           format="%d:%m:%Y %H:%M:%S", errors="coerce")
+    valid = (dates >= start) & (dates < end)
+    if "AERONET_Site" in table:
+        valid &= table["AERONET_Site"].str.strip().eq("Barcelona")
+    elif "Site" in table:
+        valid &= table["Site"].str.strip().eq("Barcelona")
+    elif "Barcelona" not in str(source):
+        raise ValueError("Estacion no identificada")
+    if "Inversion_Data_Quality_Level" in table:
+        valid &= table["Inversion_Data_Quality_Level"].astype(str).str.strip().str.lower().isin(["lev15","lev20"])
+    cols = [next(c for c in (f"Surface_Albedo[{nm}nm]", f"Surface_Albedo[{nm}m]") if c in table)
+            for nm in (440,675,870,1020)]
+    values = table[cols].apply(pd.to_numeric, errors="coerce")
+    valid &= ((values >= 0) & (values <= 1)).all(axis=1)
+    return dates[valid], values[valid]
+
+
+def seasonal_albedo(inputs, date):
+    from prop_rad_aer_artdeco import _aeronet_table, _download_aeronet_inversion
+    start, end = season_bounds(date)
     rejected = []
     def candidates():
         explicit = os.getenv("ARTDECO_AERONET_FILE")
@@ -298,24 +323,10 @@ def seasonal_albedo(inputs, date):
             yield _download_aeronet_inversion(date, "Barcelona", max(date-start, end-date))
     for table, source in candidates():
         try:
-            dates = pd.to_datetime(table["Date(dd:mm:yyyy)"]+" "+table["Time(hh:mm:ss)"],
-                                   format="%d:%m:%Y %H:%M:%S", errors="coerce")
-            valid = (dates >= start) & (dates < end)
-            if "AERONET_Site" in table:
-                valid &= table["AERONET_Site"].str.strip().eq("Barcelona")
-            elif "Site" in table:
-                valid &= table["Site"].str.strip().eq("Barcelona")
-            elif "Barcelona" not in str(source):
-                raise ValueError("Estacion no identificada")
-            if "Inversion_Data_Quality_Level" in table:
-                valid &= table["Inversion_Data_Quality_Level"].astype(str).str.strip().str.lower().isin(["lev15","lev20"])
-            cols = [next(c for c in (f"Surface_Albedo[{nm}nm]", f"Surface_Albedo[{nm}m]") if c in table)
-                    for nm in (440,675,870,1020)]
-            values = table[cols].apply(pd.to_numeric, errors="coerce")
-            valid &= ((values >= 0) & (values <= 1)).all(axis=1)
-            if valid.any():
-                return values[valid].mean().to_numpy(), dict(source=str(source), status="AVAILABLE",
-                    observations_utc=dates[valid].astype(str).tolist(), rejected=rejected,
+            dates, values = albedo_observations(table, source, start, end)
+            if not dates.empty:
+                return values.mean().to_numpy(), dict(source=str(source), status="AVAILABLE",
+                    observations_utc=dates.astype(str).tolist(), rejected=rejected,
                     policy="seasonal mean; linear interpolation; constant above 1.02 um")
             rejected.append(f"{source}: NO_DATA")
         except (KeyError, StopIteration, ValueError) as exc:

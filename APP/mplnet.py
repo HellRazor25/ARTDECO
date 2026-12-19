@@ -27,8 +27,12 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-BASE_URL = "https://mplnet.gsfc.nasa.gov/download"
-CALENDAR_URL = "https://mplnet.gsfc.nasa.gov/data"
+BASE_URL = os.getenv("ARTDECO_MPLNET_URL","https://mplnet.gsfc.nasa.gov/download")
+CALENDAR_URL = os.getenv("ARTDECO_MPLNET_CALENDAR","https://mplnet.gsfc.nasa.gov/data")
+for endpoint in (BASE_URL,CALENDAR_URL):
+    parts=urlsplit(endpoint)
+    if parts.scheme!="https" or parts.username or parts.password or parts.query or parts.fragment:
+        raise ValueError("MPLNET requiere URL HTTPS sin credenciales ni consulta")
 CACHE_TTL = 1800  # segundos; nunca conserva respuestas fallidas de red
 _TIMEOUT = (15, 90)
 _CACHE = {}

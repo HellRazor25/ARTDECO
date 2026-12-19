@@ -12,6 +12,22 @@ from xml.etree import ElementTree
 UPC_URL = "https://drive.tsc.upc.edu/remote.php/webdav/Lidar/upclidar_Data/Radiosoundings"
 
 
+_session_login = None
+
+
+def set_session(login=()):
+    global _session_login
+    _session_login = login
+
+
+def get_login():
+    if _session_login is not None:
+        return _session_login or None
+    user = os.getenv("ARTDECO_UPC_USER")
+    password = os.getenv("ARTDECO_UPC_PASSWORD")
+    return (user, password) if user and password else None
+
+
 def verify_upc(username, password):
     """Check folder access without requesting a dated observation."""
     if not username.strip() or not password or ":" in username:
@@ -43,6 +59,11 @@ def verify_upc(username, password):
     return False, "UPC no confirmó el acceso a la carpeta de radiosondeos."
 
 
+def sounding_name(when):
+    stamp = when.strftime("%y%m%d" if when.year < 2013 else "%Y%m%d")
+    return f"DORSBCNT0001_{when.hour:02d}{stamp}"
+
+
 def radiosoun(
     date_input: str | date_cls | datetime | None = None, *, download_dir=None
 ):
@@ -66,8 +87,7 @@ def radiosoun(
         raise TypeError("La fecha de radiosondeo debe ser str, date o datetime.")
     if date_obj.hour not in (0, 12):
         raise ValueError("El radiosondeo debe solicitarse a las 00 o 12 UTC.")
-    stamp = date_obj.strftime("%y%m%d" if date_obj.year < 2013 else "%Y%m%d")
-    name = f"DORSBCNT0001_{date_obj.hour:02d}{stamp}"
+    name = sounding_name(date_obj)
     directory = (
         Path(download_dir)
         if download_dir is not None
@@ -76,13 +96,13 @@ def radiosoun(
     destination = directory / name
     if destination.is_file() and destination.stat().st_size:
         return str(destination)
-    username = os.getenv("ARTDECO_UPC_USER")
-    password = os.getenv("ARTDECO_UPC_PASSWORD")
-    if not username or not password:
+    login = get_login()
+    if not login:
         raise RuntimeError(
             "UNAVAILABLE: usa Acceso UPC o configura ARTDECO_UPC_USER y ARTDECO_UPC_PASSWORD"
         )
-    base = os.getenv("ARTDECO_RS_URL", UPC_URL)
+    username, password = login
+    base = UPC_URL if _session_login is not None else os.getenv("ARTDECO_RS_URL", UPC_URL)
     endpoint = urlsplit(base)
     if (
         endpoint.scheme != "https"

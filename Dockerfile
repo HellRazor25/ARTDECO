@@ -22,7 +22,9 @@ ENV USERNAME myNewUserName
 
 RUN groupadd -g $GID $USERNAME && \
     useradd -m -u $UID -g $GID -s /bin/bash $USERNAME && \
-    mkdir -p /APP/OUTPUTS && chown $USERNAME:$USERNAME /APP/OUTPUTS /APP/INPUTS/resources && \
+    mkdir -p /APP/OUTPUTS /APP/INPUTS/resources/Radiosoundings && \
+    touch /APP/dates_ARTDECO.txt && \
+    chown $USERNAME:$USERNAME /APP/OUTPUTS /APP/dates_ARTDECO.txt /APP/INPUTS/resources /APP/INPUTS/resources/Radiosoundings && \
     chmod +x /APP/ARTDECO-1.2.0/src/artdeco
 USER $USERNAME
 CMD ["python3", "Main_inputs_ARTDECO.py"]

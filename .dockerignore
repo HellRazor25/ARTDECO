@@ -6,3 +6,9 @@ APP/OUTPUTS/
 **/.env
 APP/earthdata_local.py
 validation/
+APP/ceres_login.py
+APP/ARTDECO-1.2.0/input/od_spec.dat
+APP/ARTDECO-1.2.0/input/uniform_gases_conc.dat
+Automatización_CGD/
+presentaciones/
+APP/INPUTS/resources/.noaa20-*/

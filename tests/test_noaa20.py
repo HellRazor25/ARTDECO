@@ -21,6 +21,23 @@ class NOAA20Tests(unittest.TestCase):
         self.assertEqual(round(temp, 4), 291.0193)
         self.assertEqual(round(1 - emiss, 4), 0.0134)
 
+    def test_local_data_skips_authentication(self):
+        with patch.object(noaa20, "get_token") as auth:
+            self.assertEqual(noaa20.resource(CGD.parent, DATE), CGD)
+            with TemporaryDirectory() as tmp:
+                daily = Path(tmp) / "NOAA20_20181104.nc"
+                daily.touch()
+                self.assertEqual(noaa20.resource(Path(tmp), DATE), daily)
+            auth.assert_not_called()
+
+    def test_automatic_login_for_missing_day(self):
+        with TemporaryDirectory() as tmp, patch.object(noaa20, "get_token", return_value="new") as auth, patch.object(
+            noaa20, "granules", return_value=["example"]
+        ), patch.object(noaa20, "download", side_effect=lambda url, session, dest: shutil.copyfile(CGD, dest)) as fetch:
+            self.assertTrue(noaa20.resource(Path(tmp), DATE).is_file())
+            auth.assert_called_once()
+            self.assertEqual(fetch.call_args.args[1].headers["Authorization"], "Bearer new")
+
     def test_daily_cache(self):
         with TemporaryDirectory() as tmp, patch.object(noaa20, "granules", return_value=["example"]), patch.object(
             noaa20, "download", side_effect=lambda url, token, dest: shutil.copyfile(CGD, dest)

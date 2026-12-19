@@ -265,6 +265,8 @@ def ensure_reference_atm_profile(
     src = config_dir / filename
     dst = artdeco_workdir / "lib" / "atm" / "reference" / filename
     if not src.is_file() or src.stat().st_size == 0:
+        if profile != "afgl_us62":
+            raise FileNotFoundError(f"Falta el perfil preparado: {src}")
         standard_profile = "afgl_us62"
         standard_file = (
             artdeco_workdir
@@ -713,7 +715,7 @@ def preflight(config, code, spec, stamp, engine, report):
         "Perfil de otra fecha o banda",
     )
     atm = config / f"atm_{profile}.dat"
-    standard = profile == "afgl_us62" or not atm.is_file() or not atm.stat().st_size
+    standard = profile == "afgl_us62"  # Solo para reproducir configuraciones antiguas.
     if standard:
         atm = engine / "lib/atm/reference/atm_afgl_us62.dat"
         report["fallbacks"].append("AFGL US62: sin sondeo personalizado valido")
@@ -802,15 +804,19 @@ def preflight(config, code, spec, stamp, engine, report):
         "Inputs cambiados desde la preparacion",
     )
     check(data["coordinates"] == [41.38, 2.11], "Estacion no compatible con Barcelona")
-    check(
-        (data["atmosphere"]["kind"] == "standard") == standard,
-        "Perfil y procedencia incompatibles",
-    )
+    atmosphere = data["atmosphere"]
     if standard:
-        check(
-            data["atmosphere"]["sha256"] == digest(atm),
-            "AFGL distinto del utilizado en la preparacion",
-        )
+        check(atmosphere["kind"] == "standard" and atmosphere["sha256"] == digest(atm),
+              "AFGL distinto del utilizado en la preparacion")
+    elif atmosphere["kind"] == "standard":
+        from atmosphere_artdeco import STANDARD_PROFILE
+        check(atmosphere.get("in_ppmv") is True
+              and atmosphere.get("atmospheric_profile") == profile
+              and atmosphere["sha256"] == digest(INPUTS_ROOT / "resources" / STANDARD_PROFILE),
+              "El perfil CGD no coincide con la referencia de Cristina")
+        report["fallbacks"].append(STANDARD_PROFILE + ": " + atmosphere["reason"])
+    else:
+        check(atmosphere["kind"] == "sounding", "Perfil y procedencia incompatibles")
     if rules["cloud"]:
         check(
             data["cloud"]["kind"] == "observed",
@@ -926,7 +932,7 @@ def run_artdeco_for_case(
     runner_log = workdir / "execute_ARTDECO.log"
     timeout = int(os.getenv("ARTDECO_TIMEOUT", "900"))
     check(timeout > 0, "ARTDECO_TIMEOUT debe ser positivo")
-    env = {k: v for k, v in os.environ.items() if k != "EARTHDATA_TOKEN" and not k.startswith("ARTDECO_UPC_")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("EARTHDATA_", "ARTDECO_UPC_"))}
     with runner_log.open("wb") as stream:
         with subprocess.Popen(
             cmd,
@@ -999,7 +1005,7 @@ def run_one(code, spec, stamp, *, prepare=False, validate_only=False, replay=Non
         coordinates=[41.38, 2.11],
         requirements=rules,
         artdeco="1.2.0",
-        code_sha256={f.name: digest(f) for f in APP_ROOT.glob("*.py")},
+        code_sha256={f.name: digest(f) for f in APP_ROOT.glob("*.py") if f.name not in {"ceres_login.py", "earthdata_local.py"}},
         states=[],
         errors=[],
         warnings=[],

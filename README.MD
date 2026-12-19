@@ -1,4 +1,22 @@
-# ARTDECO: código, datos y ejecución de los seis escenarios
+# ARTDECO: preparación y ejecución de ocho casos
+
+Consulta la [auditoría CGD y guía vigente](docs/AUDITORIA_CGD.md) para instalar, preparar, ejecutar y reproducir casos. La equivalencia científica sigue abierta. READY indica preparación, no resultados del motor.
+
+## Calendario de fuentes (Barcelona, 12 UTC)
+
+Ejecuta `bash docker_build.sh` en Linux o WSL con Docker y pantalla gráfica.
+En **Acceso UPC** y **Acceso CERES**, cada usuario introduce sus propias credenciales y pulsa **Comprobar acceso**. La interfaz empieza sin cuentas y no escribe las claves en las plantillas. Cambiar o cerrar una sesión actualiza el calendario.
+
+1. Elige un mes y una fuente en el desplegable o pulsa su fila. **Verde** indica un archivo local; **azul**, datos en línea o un catálogo. Un catálogo indica un candidato, no que el contenido ya haya pasado la validación. Un error de red no significa que no haya mediciones.
+2. Elige cualquier fecha, aunque no tenga MPLNET. La leyenda indica qué se puede usar, qué no aplica y qué falta para la escena. El albedo de superficie SW se calcula con la media estacional; el aerosol necesita una inversión a ±24 h de las 12 UTC y el perfil MPLNET. El ozono CAMS requiere coincidencia horaria y sondeo. Los cirros requieren un perfil de la fecha (`cloud_AAAAMMDD12.json`); los ejemplos CGD reconstruidos se identifican como tales.
+3. Pulsa **Preparar plantillas**. La leyenda pasa de la previsión a los archivos efectivos. Cada banda se valida por separado. El registro indica dónde abrir las plantillas, su procedencia y los resultados. **Ejecutar SW/LW** reutiliza la configuración preparada, no vuelve a elegir observaciones.
+4. Si no hay sondeo válido se usa [thermo_profil_us67.txt](APP/INPUTS/resources/thermo_profil_us67.txt), el mismo archivo que lee Cristina en MATLAB. Sin sondeo se mantienen sus 50 niveles. Con sondeo se usa como referencia para completar el perfil. No se sustituye por un sondeo de otra fecha ni por el perfil AFGL del motor. El [caso GAS](docs/GAS_SW_LW.md) documenta la comprobación.
+
+Las consultas públicas son mensuales. UPC necesita una sesión para listar sondeos remotos; el catálogo CERES es público, pero descargar requiere una cuenta Earthdata. Sin cuenta y sin observación local, la superficie usa los valores CGD indicados en la leyenda (301,15 K y albedo LW 0,0157). Las fuentes obligatorias sin sustituto bloquean únicamente la preparación correspondiente.
+
+## Archivo histórico: seis escenarios
+
+Lo que sigue documenta el flujo anterior. Sus ejemplos, rutas, sustituciones y resultados no son criterios de aceptación para el flujo actual.
 
 Este proyecto prepara una escena atmosférica y ejecuta **ARTDECO-1.2.0** para calcular el transporte de radiación. La interfaz está en `APP/Main_inputs_ARTDECO.py`; `APP/execute_ARTDECO.py` organiza el cálculo, conserva sus resultados y reconoce errores. Este documento explica el código propio, su conexión con el motor distribuido y las decisiones que afectan a la interpretación de los resultados.
 
@@ -82,13 +100,15 @@ Los helpers de lectura/escritura de los generadores preservan las plantillas y s
 
 ### 4. Docker, dependencias y carpetas persistentes
 
-Desde la raíz del proyecto:
+Desde Ubuntu/WSL con Docker Desktop en marcha, integración de Docker habilitada y WSLg o X11 disponible, en la raíz del proyecto:
 
 ```bash
-./docker_build.sh
+bash docker_build.sh
 ```
 
-[docker_build.sh](docker_build.sh) construye la imagen `app1`, prepara X11 y ejecuta la GUI. La imagen se debe reconstruir tras cambiar funciones: `COPY APP/ .` incorpora el código al construirla. [Dockerfile](Dockerfile) parte de Python 3.12, instala Tk/Xauth y bibliotecas de ejecución Fortran, incorpora `requirements.txt`, configura una cuenta con los UID/GID aportados y define como comando la interfaz.
+[docker_build.sh](docker_build.sh) comprueba el acceso a Docker y la variable `DISPLAY`, construye la imagen `app1` y abre la interfaz. No ejecuta `sudo` ni cambia grupos. WSLg puede utilizar el socket gráfico sin archivo de autorización; si X11 tiene una cookie, el lanzador la copia a un archivo temporal privado y lo monta en modo lectura. La imagen se debe reconstruir tras cambiar funciones: `COPY APP/ .` incorpora el código al construirla. [Dockerfile](Dockerfile) parte de Python 3.12, instala Tk/Xauth y bibliotecas de ejecución Fortran, incorpora `requirements.txt`, configura una cuenta con los UID/GID aportados y define como comando la interfaz.
+
+El arranque no lanza la campaña de validación. Comprueba el estado del menú NOAA-20, selecciona una fecha y una banda y pulsa **Preparar inputs**. `READY` indica que las entradas pasaron la validación; falta pulsar **Ejecutar** para obtener flujos. El acceso UPC y los perfiles observados de cirros son independientes de Earthdata.
 
 [requirements.txt](requirements.txt) reúne NumPy para matrices, Pandas para tablas, SciPy para interpolación, SymPy para expresiones de la nube, netCDF4 para datos científicos, Requests para HTTP, Pillow/Tkcalendar/Tk para la interfaz y CDSAPI para el auxiliar CAMS. Las dependencias del cálculo y las de presentación tienen responsabilidades distintas: un fallo al abrir una ventana no significa que el solver físico falle.
 
@@ -360,3 +380,19 @@ El programa comprueba que el cálculo termine correctamente. No se conforma con 
 Para probar GAC SW, abrimos el programa con `./docker_build.sh`, marcamos CLD, AER y SW, esperamos la consulta y elegimos un día disponible. Luego pulsamos **Preparar inputs**. Si los ingredientes están listos, usamos **Ejecutar ARTDECO SW**.
 
 Los resultados y los cuadernos quedan en `app1_outputs/OUTPUTS`. Cada intento guarda su propia copia. Si no hay log del cálculo, miramos `runner.log`, porque quizá faltaba un ingrediente antes de empezar. Ese cuaderno ayuda a entender el fallo y también a explicar, en un trabajo de estudios, qué datos y qué ideas utilizamos.
+
+### NOAA-20 / CERES SSF (Barcelona)
+
+En la barra superior selecciona **Acceso CERES** para NASA Earthdata o **Acceso UPC** para radiosondeos. En ambos casos escribe tu usuario y contraseña y pulsa **Comprobar acceso**. Una marca ✓ indica que se verificó la cuenta. Cierra la ventana para preparar los casos. No hay que editar archivos ni copiar tokens.
+
+El acceso del formulario solo dura esta sesión. Para desconectar un servicio, abre su formulario y pulsa **Cerrar sesión**. El otro servicio sigue conectado. Comprobar la cuenta no garantiza que haya observaciones de una fecha concreta. Si cambias de cuenta, vuelve a preparar el caso.
+
+Al preparar SW o LW se reutiliza el subconjunto diario o el histórico de CGD si cubre el día. En modo descarga, si faltan datos se consulta NASA CMR (CER_SSF_NOAA20-FM6-VIIRS, C3880506472-LARC_CLOUD) y se descargan los gránulos del día UTC. Se conserva solo el subconjunto de Barcelona (1.899–2.399 E, 41.1–41.6 N) en APP/INPUTS/resources/NOAA20_AAAAMMDD.nc con las URL originales. El histórico no se sustituye. Para repetir una descarga mueve el fichero diario fuera de resources.
+
+Se elige la huella válida más próxima en tiempo del mismo día a menos de 0.5 grados por eje. Se usa la temperatura de superficie y en LW el albedo es 1 menos la emisividad. En modo descarga, un fallo o la ausencia de datos impiden preparar el caso; en modo local se conserva el respaldo con aviso. Un replay utiliza los datos de la ejecución guardada.
+
+Al necesitar una descarga se solicita el token a NASA y se renueva en memoria si caduca o se rechaza. No se usa DPAPI ni se modifica la configuración cifrada anterior. En consola puedes usar las variables de entorno `EARTHDATA_USER` y `EARTHDATA_PASSWORD` o una copia local de [ceres_login.example.py](APP/ceres_login.example.py) llamada `APP/ceres_login.py`. No compartas esa copia: contiene la clave en texto plano. Un `EARTHDATA_TOKEN` proporcionado explícitamente tiene prioridad para iniciar la sesión.
+
+Los gránulos procesados se conservan como subconjuntos temporales en .noaa20-AAAAMMDD. Para reanudar tras un fallo, vuelve a preparar la misma fecha. Solo se publica el NetCDF diario tras validar todos los gránulos y la selección de la estación.
+
+**Docker desde WSL:** inicia la interfaz con `bash docker_build.sh` y usa los dos accesos de la barra superior. Para ejecutar la CLI en Docker con un archivo local, añade `-v "$PWD/APP/ceres_login.py:/APP/ceres_login.py:ro"` antes de la imagen.

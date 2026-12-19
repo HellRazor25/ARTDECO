@@ -2,7 +2,7 @@
 import os
 import hashlib
 import time
-from earthdata_credentials import expired, renew_token
+from earthdata_credentials import expired, get_token, renew_token
 from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -23,14 +23,14 @@ FIELDS = (
 UNITS = "seconds since 1970-01-01 00:00:00"
 
 
-def footprints(file, date):
+def footprints(file, date, days=1):
     with Dataset(file) as nc:
         t = nc["time"] if "time" in nc.variables else nc["Time_and_Position/time"]
         arrays = [np.ma.asarray(v[:], dtype=float).filled(np.nan)
                   for v in [t, *(nc[key] for key in FIELDS)]]
         times, lon, lat, temp, emiss = arrays
         midnight = datetime(date.year, date.month, date.day)
-        start, end = date2num([midnight, midnight + timedelta(days=1)], t.units)
+        start, end = date2num([midnight, midnight + timedelta(days=days)], t.units)
         valid = ((times >= start) & (times < end) &
                  (lon >= 1.899) & (lon <= 2.399) & (lat >= 41.1) & (lat <= 41.6) &
                  (temp > 0) & np.isfinite(temp) & (emiss >= 0) & (emiss <= 1))
@@ -135,15 +135,20 @@ def read_chunk(url, session, raw, date, checkpoint):
     return rows
 
 
-def resource(folder, date, token):
+def resource(folder, date, token=None):
     historical = folder / "NOAA20.nc"
     daily = folder / f"NOAA20_{date:%Y%m%d}.nc"
     print(f"[NOAA-20] Buscando temperatura y emisividad para Barcelona, {date:%Y-%m-%d %H:%M} UTC.", flush=True)
     if daily.is_file():
         print(f"[NOAA-20] Reutilizando datos diarios: {daily.name}.", flush=True)
         return daily
-    if not token or (historical.is_file() and len(footprints(historical, date))):
-        print("[NOAA-20] Consultando archivo local CGD." if token else "[NOAA-20] Modo local sin descarga. Se consultará el histórico CGD.", flush=True)
+    if historical.is_file() and len(footprints(historical, date)):
+        print("[NOAA-20] Consultando archivo local CGD.", flush=True)
+        return historical
+    if token is None:
+        token = get_token()
+    if not token:
+        print("[NOAA-20] Modo local sin descarga. Se consultará el histórico CGD.", flush=True)
         return historical
     print("[NOAA-20] Consultando el catálogo NASA CMR para CERES SSF FM6.", flush=True)
     urls = granules(date)

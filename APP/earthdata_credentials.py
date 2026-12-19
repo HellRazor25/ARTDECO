@@ -1,62 +1,50 @@
-"""Token Earthdata protegido por Windows DPAPI para el usuario actual."""
+"""Acceso a CERES con cuenta Earthdata local y token en memoria."""
 import ast
 import base64
 import json
-import time
-import requests
 import os
 from pathlib import Path
-import ctypes as ct
 from tempfile import NamedTemporaryFile
+import time
+
+LOCAL = Path(__file__).with_name("ceres_login.py")
+_token = ""
+# None: configuración externa de la CLI. Tupla vacía: sesión cerrada en la GUI.
+_session_login = None
 
 
-LOCAL = Path(__file__).with_name("earthdata_local.py")
+def set_session(login=(), token=""):
+    global _session_login, _token
+    _session_login, _token = login, token
 
 
-def embedded_token():
-    # Leer solo el literal, sin ejecutar el archivo de configuracion.
-    prefix = "EARTHDATA_DPAPI = "
-    content = LOCAL.read_text(encoding="ascii").strip()
-    if not content.startswith(prefix):
-        raise ValueError("Configuracion Earthdata local no valida")
-    return transform(ast.literal_eval(content[len(prefix):]), False)
-
-
-def location():
-    return Path(os.environ["LOCALAPPDATA"]) / "ARTDECO" / "earthdata.dpapi"
-
-
-def transform(value, encrypt):
-    class Blob(ct.Structure):
-        _fields_ = [("size", ct.c_uint32), ("data", ct.c_void_p)]
-
-    raw = value.encode("utf-16-le") if encrypt else bytes.fromhex(value)
-    buf = ct.create_string_buffer(raw)
-    source = Blob(len(raw), ct.addressof(buf))
-    result = Blob()
-    api = ct.windll.crypt32
-    operation = api.CryptProtectData if encrypt else api.CryptUnprotectData
-    if not operation(ct.byref(source), None, None, None, None, 1, ct.byref(result)):
-        raise RuntimeError("No se pudo acceder al token Earthdata con Windows DPAPI")
-    try:
-        data = ct.string_at(result.data, result.size)
-        return data.hex() if encrypt else data.decode("utf-16-le")
-    finally:
-        ct.windll.kernel32.LocalFree(ct.c_void_p(result.data))
-
-
-def save_token(token):
-    file = LOCAL if LOCAL.is_file() else location()
-    if not token:
-        login_file().unlink(missing_ok=True)
-        location().unlink(missing_ok=True)
-        LOCAL.unlink(missing_ok=True)
-        return
-    encrypted = transform(token, True)
-    file.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(mode="w", dir=file.parent, delete=False) as tmp:
-        tmp.write(f"EARTHDATA_DPAPI = {encrypted!r}\n" if file == LOCAL else encrypted)
-    os.replace(tmp.name, file)
+def get_login():
+    """Lee dos cadenas sin ejecutar el archivo ni mostrar valores en errores."""
+    if _session_login is not None:
+        return _session_login or None
+    if "EARTHDATA_USER" in os.environ or "EARTHDATA_PASSWORD" in os.environ:
+        user = os.getenv("EARTHDATA_USER", "")
+        password = os.getenv("EARTHDATA_PASSWORD", "")
+    elif LOCAL.is_file():
+        try:
+            values = {}
+            for stmt in ast.parse(LOCAL.read_text(encoding="utf-8-sig")).body:
+                if not isinstance(stmt, ast.Assign) or len(stmt.targets) != 1:
+                    raise ValueError
+                values[stmt.targets[0].id] = ast.literal_eval(stmt.value)
+            user, password = values["EARTHDATA_USER"], values["EARTHDATA_PASSWORD"]
+            if not isinstance(user, str) or not isinstance(password, str):
+                raise ValueError
+        except (AttributeError, SyntaxError, KeyError, TypeError, ValueError):
+            raise ValueError("Revisa las dos cadenas de ceres_login.py.") from None
+    else:
+        user, password = runtime_data().get("login") or ("", "")
+    user = user.strip()
+    if not user and not password:
+        return None
+    if not user or not password or ":" in user:
+        raise ValueError("Completa usuario y contraseña de Earthdata o deja ambos vacíos.")
+    return user, password
 
 
 def runtime_file():
@@ -76,30 +64,23 @@ def store_runtime(data):
     os.replace(tmp.name, file)
 
 
+def configured_token():
+    if _session_login is not None:
+        return ""
+    return os.getenv("EARTHDATA_TOKEN", runtime_data().get("token", "")).strip()
+
+
+def enabled():
+    return bool(configured_token() or get_login())
+
+
 def get_token():
-    if "EARTHDATA_TOKEN" in os.environ:
-        return os.environ["EARTHDATA_TOKEN"].strip()
-    if os.name == "nt" and LOCAL.is_file():
-        return embedded_token()
-    if os.name == "nt" and location().is_file():
-        return transform(location().read_text(), False)
-    return runtime_data().get("token", "")
-
-
-
-def login_file():
-    return location().with_name("earthdata-login.dpapi")
-
-
-def save_login(user, password):
-    if not user or not password:
-        raise ValueError("Faltan datos de acceso Earthdata")
-    file = login_file()
-    file.parent.mkdir(parents=True, exist_ok=True)
-    encrypted = transform(json.dumps([user, password]), True)
-    with NamedTemporaryFile(mode="w", dir=file.parent, delete=False) as tmp:
-        tmp.write(encrypted)
-    os.replace(tmp.name, file)
+    token = _token or configured_token()
+    if token and not expired(token):
+        return token
+    if token or get_login():
+        return renew_token(token)
+    return ""
 
 
 def expired(token):
@@ -112,27 +93,32 @@ def expired(token):
 
 
 def renew_token(previous):
-    if os.name != "nt":
-        login = runtime_data().get("login")
-        if not login:
-            raise RuntimeError("Earthdata: reinicia Docker con el lanzador WSL y una cuenta de renovación.")
-        user, password = login
-    elif not login_file().is_file():
-        raise RuntimeError("Earthdata: configura la cuenta de renovación en el menú NOAA-20.")
-    else:
-        user, password = json.loads(transform(login_file().read_text(), False))
+    global _token
+    login = get_login()
+    if not login:
+        raise RuntimeError("Inicia sesión en Acceso CERES para renovar el acceso Earthdata.")
+    _token = request_token(*login)
+    return _token
+
+
+def request_token(user, password):
+    """Verifica la cuenta sin cambiar la sesión hasta que la interfaz lo confirme."""
+    import requests
+
+    if not user.strip() or ":" in user or not password:
+        raise ValueError("Introduce un usuario válido y la contraseña.")
     for attempt in range(3):
         try:
             response = requests.post(
                 "https://urs.earthdata.nasa.gov/api/users/find_or_create_token",
-                auth=(user, password), allow_redirects=False, timeout=(20, 45),
+                auth=(user, password), allow_redirects=False, timeout=(5, 12),
             )
             if response.status_code in (200, 201):
                 token = response.json()["access_token"]
                 break
             reason = f"HTTP {response.status_code}"
             if response.status_code < 500 and response.status_code != 429:
-                raise RuntimeError(f"Earthdata {reason}: revisa la cuenta de renovación NASA.")
+                raise RuntimeError(f"Earthdata {reason}: comprueba el usuario y la contraseña de NASA.")
         except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
             reason = type(exc).__name__
         if attempt == 2:
@@ -141,13 +127,7 @@ def renew_token(previous):
         time.sleep(2 ** attempt)
     if not isinstance(token, str) or not token or expired(token):
         raise RuntimeError("Earthdata no devolvió un token vigente.")
-    if token != previous:
-        if os.name == "nt":
-            save_token(token)
-        else:
-            store_runtime(dict(runtime_data(), token=token))
     return token
-
 
 
 if __name__ == "__main__":

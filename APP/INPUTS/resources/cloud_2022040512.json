@@ -1,0 +1,59 @@
+{
+  "kind": "observed",
+  "stamp_utc": "2022040512",
+  "coordinates": [
+    41.38,
+    2.11
+  ],
+  "provider": "Gil-D\u00edaz 10.34810/data754 + IGRA v2 SPM00008190 (misma estaci\u00f3n y hora nominal)",
+  "case_index_matlab": 183,
+  "source": "https://doi.org/10.34810/data754",
+  "temperature_source": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/SPM00008190-data.txt.zip",
+  "processing": "sigma=b_par_z*lr_par_z*1e-6; z equiespaciada entre CBH y CTH; T de sondeo IGRA interpolada linealmente a z, sin extrapolaci\u00f3n",
+  "reconstruction": true,
+  "base_km": 9.1187744140625,
+  "top_km": 9.71835994720459,
+  "cod_published": 0.461331307888031,
+  "cod_reconstructed": 0.46133126236142635,
+  "cgd_boundary_C": [
+    -48.016414642333984,
+    -53.38894271850586
+  ],
+  "igra_boundary_C": [
+    -47.971657380234774,
+    -50.59869131961111
+  ],
+  "height_km": [
+    9.1187744140625,
+    9.193722605705261,
+    9.268670797348022,
+    9.343618988990784,
+    9.418567180633545,
+    9.493515372276306,
+    9.568463563919067,
+    9.643411755561829,
+    9.71835994720459
+  ],
+  "temperature_K": [
+    225.1783426197652,
+    224.59650509640318,
+    224.3043341798297,
+    224.01216326325624,
+    223.71999234668277,
+    223.4278214301093,
+    223.1356505135358,
+    222.84347959696234,
+    222.55130868038887
+  ],
+  "extinction_m_inverse": [
+    0.00014950482059592832,
+    0.0006631486757251514,
+    0.0007896846346576494,
+    0.0007248173686591689,
+    0.0010341072072887255,
+    0.0014134949820376933,
+    0.0007740281164712578,
+    0.0005402462244388334,
+    0.00028211169898931075
+  ]
+}

@@ -95,10 +95,9 @@ def generate(inputs, cfg, date, code, spec, report):
     resources.mkdir()
     from noaa20 import resource
 
-    from earthdata_credentials import get_token
+    from earthdata_credentials import enabled
 
-    token = get_token()
-    noaa_file = resource(inputs / "resources", date, token)
+    noaa_file = resource(inputs / "resources", date)
     if noaa_file.is_file():
         shutil.copy2(noaa_file, resources / "NOAA20.nc")
     for file in sorted((inputs / "resources").iterdir()):
@@ -115,10 +114,12 @@ def generate(inputs, cfg, date, code, spec, report):
         sources["CAMS"] = dict(path=str(cams), sha256=digest(cams))
     from atmosphere_artdeco import ConvertDate2String
 
-    month, day, hour, adjusted = ConvertDate2String(date)
+    from radiosoun import sounding_name
+
+    _, _, hour, adjusted = ConvertDate2String(date)
     for file in sorted(
         (inputs / "resources/Radiosoundings").glob(
-            f"DORSBCNT0001_{hour}{adjusted.year}{month}{day}*"
+            sounding_name(adjusted.replace(hour=int(hour))) + "*"
         )
     ):
         (resources / "Radiosoundings").mkdir(exist_ok=True)
@@ -163,10 +164,6 @@ def generate(inputs, cfg, date, code, spec, report):
                 "FALLBACK_USED" if atm["kind"] == "standard" else "AVAILABLE"
             )
             atm["sha256"] = digest(Path(atm["source"]))
-            if atm["kind"] == "standard":
-                atm["ozone"] = "AFGL US62"
-            if atm["kind"] == "standard":
-                report["fallbacks"].append("AFGL US62: " + atm["reason"])
             sources["surface"] = {
                 "status": "UNAVAILABLE",
                 "required": "AERONET" if sw else "NOAA20 or CGD",
@@ -175,7 +172,8 @@ def generate(inputs, cfg, date, code, spec, report):
             print("[SUPERFICIE] " + ("Generando albedo espectral SW con AERONET." if sw
                   else "Calculando el albedo LW como 1 menos la emisividad."), flush=True)
             sources["surface"] = surface_artdeco(
-                str(root), *limits, date, *flags, *report["coordinates"]
+                str(root), *limits, date, *flags, *report["coordinates"],
+                noaa_file=resources / "NOAA20.nc",
             )
             if sw:
                 surface = sources["surface"]["AERONET_surface"]
@@ -187,7 +185,7 @@ def generate(inputs, cfg, date, code, spec, report):
                     ]
             noaa = sources["surface"]["NOAA20"]
             noaa["original_file"] = noaa_file.name
-            if token and not noaa["observed_utc"]:
+            if not noaa["observed_utc"] and enabled():
                 raise ValueError(noaa["reason"])
             if noaa["observed_utc"]:
                 noaa["offset_seconds"] = (
@@ -198,7 +196,7 @@ def generate(inputs, cfg, date, code, spec, report):
                       f"emisividad {noaa['emissivity']:.6f}, albedo LW {1-noaa['emissivity']:.6f}.", flush=True)
             else:
                 print(f"[RESPALDO] {noaa['reason']}. Se usan 301.15 K y albedo LW 0.0157. "
-                      "Activa la descarga desde el menú NOAA-20.", flush=True)
+                      "Para descargar datos, usa Acceso CERES o configura la cuenta Earthdata en la consola.", flush=True)
             geometrics_artdeco(str(root), date, *flags, *report["coordinates"])
             if aer:
                 print("[AEROSOLES] Preparando propiedades ópticas y perfil vertical.", flush=True)

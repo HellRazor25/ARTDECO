@@ -92,6 +92,42 @@ def _utc_naive(date):
     return date.astimezone(timezone.utc).replace(tzinfo=None) if date.tzinfo else date
 
 
+def inversion_observations(table, date, site, require_scattering, explicit_file=False):
+    channels = (440, 675, 870, 1020)
+    ssa_names = [f"Single_Scattering_Albedo[{nm}nm]" for nm in channels]
+    asy_names = [f"Asymmetry_Factor-Total[{nm}nm]" for nm in channels]
+    aod_names = [f"AOD_Extinction-Total[{nm}nm]" for nm in channels]
+    if not all(c in table for c in aod_names):
+        aod_names = [f"AOD_Coincident_Input[{nm}nm]" for nm in channels]
+    names = aod_names + (ssa_names + asy_names if require_scattering else [])
+    missing = [c for c in names + ["Date(dd:mm:yyyy)", "Time(hh:mm:ss)"] if c not in table]
+    if missing:
+        if explicit_file:
+            raise ValueError(f"Faltan columnas de inversión AERONET: {missing}")
+        return None
+    dates = pd.to_datetime(table["Date(dd:mm:yyyy)"].astype(str) + " "
+                           + table["Time(hh:mm:ss)"].astype(str),
+                           format="%d:%m:%Y %H:%M:%S", errors="coerce")
+    aod = table[aod_names].apply(pd.to_numeric, errors="coerce").to_numpy(float)
+    ssa = asy = None
+    valid = (dates.notna().to_numpy() & np.all(np.isfinite(aod), axis=1)
+             & np.all(aod > 0, axis=1))
+    if require_scattering:
+        ssa, asy = [table[names].apply(pd.to_numeric, errors="coerce").to_numpy(float)
+                    for names in (ssa_names, asy_names)]
+        valid &= (np.all(np.isfinite(ssa), axis=1) & np.all(np.isfinite(asy), axis=1)
+                  & np.all((ssa >= 0) & (ssa <= 1), axis=1)
+                  & np.all(np.abs(asy) < 1, axis=1))
+    if "AERONET_Site" in table:
+        valid &= table["AERONET_Site"].astype(str).str.strip().eq(site).to_numpy()
+    if "Site" in table:
+        valid &= table["Site"].astype(str).str.strip().eq(site).to_numpy()
+    if "Inversion_Data_Quality_Level" in table:
+        valid &= table["Inversion_Data_Quality_Level"].astype(str).str.lower().str.strip().isin(["lev15","lev20"]).to_numpy()
+    ages = np.abs((dates - pd.Timestamp(date)).dt.total_seconds().to_numpy())
+    return dates, aod, ssa, asy, valid, ages, aod_names
+
+
 def aeronet_spectrum_artdeco(path, date, *, aeronet_file=None,
                             max_time_delta=timedelta(days=1),
                             allow_historical_replay=False,
@@ -131,47 +167,13 @@ def aeronet_spectrum_artdeco(path, date, *, aeronet_file=None,
             local_errors.append(str(exc))
     df = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame()
     channels = (440, 675, 870, 1020)
-    ssa_names = [f"Single_Scattering_Albedo[{nm}nm]" for nm in channels]
-    asy_names = [f"Asymmetry_Factor-Total[{nm}nm]" for nm in channels]
-    def observations(table):
-        aod_names = [f"AOD_Extinction-Total[{nm}nm]" for nm in channels]
-        if not all(c in table for c in aod_names):
-            aod_names = [f"AOD_Coincident_Input[{nm}nm]" for nm in channels]
-        names = aod_names + (ssa_names + asy_names if require_scattering else [])
-        missing = [c for c in names + ["Date(dd:mm:yyyy)", "Time(hh:mm:ss)"] if c not in table]
-        if missing:
-            if explicit_file:
-                raise ValueError(f"Faltan columnas de inversión AERONET: {missing}")
-            return None
-        dates = pd.to_datetime(table["Date(dd:mm:yyyy)"].astype(str) + " "
-                               + table["Time(hh:mm:ss)"].astype(str),
-                               format="%d:%m:%Y %H:%M:%S", errors="coerce")
-        aod = table[aod_names].apply(pd.to_numeric, errors="coerce").to_numpy(float)
-        ssa = asy = None
-        valid = (dates.notna().to_numpy() & np.all(np.isfinite(aod), axis=1)
-                 & np.all(aod > 0, axis=1))
-        if require_scattering:
-            ssa, asy = [table[names].apply(pd.to_numeric, errors="coerce").to_numpy(float)
-                        for names in (ssa_names, asy_names)]
-            valid &= (np.all(np.isfinite(ssa), axis=1) & np.all(np.isfinite(asy), axis=1)
-                      & np.all((ssa >= 0) & (ssa <= 1), axis=1)
-                      & np.all(np.abs(asy) < 1, axis=1))
-        if "AERONET_Site" in table:
-            valid &= table["AERONET_Site"].astype(str).str.strip().eq(site).to_numpy()
-        if "Site" in table:
-            valid &= table["Site"].astype(str).str.strip().eq(site).to_numpy()
-        if "Inversion_Data_Quality_Level" in table:
-            valid &= table["Inversion_Data_Quality_Level"].astype(str).str.lower().str.strip().isin(["lev15","lev20"]).to_numpy()
-        ages = np.abs((dates - pd.Timestamp(date)).dt.total_seconds().to_numpy())
-        return dates, aod, ssa, asy, valid, ages, aod_names
-
-    parsed = observations(df)
+    parsed = inversion_observations(df, date, site, require_scattering, explicit_file)
     needs_current_data = (parsed is None or not np.any(parsed[4]) or
                           not np.any(parsed[4] & (parsed[5] <= max_time_delta.total_seconds())))
     if not explicit_file and needs_current_data and not allow_historical_replay:
         df, query_url = _download_aeronet_inversion(date, site, max_time_delta)
         df["_input_source"] = query_url
-        parsed = observations(df)
+        parsed = inversion_observations(df, date, site, require_scattering, explicit_file)
     if parsed is None:
         required = "AOD/SSA/g" if require_scattering else "AOD"
         raise ValueError(f"No hay inversión AERONET disponible con las columnas {required} necesarias.")

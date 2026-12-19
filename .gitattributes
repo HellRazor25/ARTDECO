@@ -1,0 +1,3 @@
+# Los lanzadores se ejecutan con Bash, también desde una copia en Windows.
+/docker_build.sh text eol=lf
+/scripts/validate_cgd_docker.sh text eol=lf
