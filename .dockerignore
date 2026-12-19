@@ -4,6 +4,7 @@ APP/OUTPUTS/
 **/*.log
 .git/
 **/.env
+**/.cdsapirc
 APP/earthdata_local.py
 validation/
 APP/ceres_login.py

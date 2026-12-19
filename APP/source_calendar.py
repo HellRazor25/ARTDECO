@@ -12,6 +12,7 @@ import numpy as np
 import requests
 
 from atmosphere_artdeco import STANDARD_PROFILE, read_standard_atmosphere, read_sounding_file
+import cams
 from mplnet import get_mplnet_available_dates, validate_local_mplnet_file
 import noaa20
 from preparation import cloud_input
@@ -36,6 +37,7 @@ AERONET = (ALBEDO, AER_SW, AER_LW)
 class Entry:
     status: str
     detail: str
+    product: str = ""
 
 
 def month_days(year, month):
@@ -139,6 +141,18 @@ def local_ceres(folder, days):
     return result
 
 
+def cams_calendar(days):
+    kind = cams.product_type(days[0])
+    if not kind:
+        return {}
+    entry = Entry("Catálogo", f"MONARCH {cams.TYPES[kind]} · 10 niveles · 12 UTC por verificar", kind)
+    return dict.fromkeys(days, entry)
+
+
+def prefer_local_cams(local, remote):
+    return local.product in ("validated_reanalysis", remote.product)
+
+
 def local_cams(file, days):
     if not file.is_file():
         return {}
@@ -168,6 +182,16 @@ def local_calendar(inputs, days):
             data[key] = read()
         except (OSError, RuntimeError, KeyError, ValueError, IndexError):
             errors.add(key)
+    if not os.getenv("ARTDECO_CAMS_FILE"):
+        for kind in cams.TYPES:
+            path = cams.cache_file(inputs, days[0], kind)
+            if path.is_file():
+                try:
+                    cams.read_cache(path, days[0], kind)
+                    data[CAMS] = dict.fromkeys(days, Entry("Local", path.name, kind))
+                except (OSError, KeyError, TypeError, ValueError):
+                    data[CAMS] = dict.fromkeys(days, Entry("Inválido", path.name, kind))
+                break
     explicit = os.getenv("ARTDECO_AERONET_FILE")
     for file in ([Path(explicit)] if explicit else sorted(folder.glob("*AERONET_INVERSION_L15*"))):
         try:
@@ -229,10 +253,15 @@ def legend(day, data, pending, errors, upc, ceres):
         result[UPC] = Entry("Sin verificar", "Si el sondeo falla: " + standard.detail)
     elif result[UPC].status == "Sin datos":
         result[UPC] = Entry(standard.status, standard.detail + ("" if upc else " · sin sesión UPC"))
-    if result[UPC].status in ("Respaldo", "Falta"):
-        cams = result[CAMS]
-        result[CAMS] = Entry(standard.status, standard.detail + (" · CAMS no se usa sin sondeo" if cams.status == "Local" else ""))
-    elif result[CAMS].status == "Sin datos":
+    ozone = result[CAMS]
+    if ozone.product:
+        if ozone.status == "Catálogo" and not cams.access_key():
+            result[CAMS] = Entry(standard.status, f"{standard.detail} · {ozone.detail} · sin sesión CAMS")
+        elif ozone.status != "Inválido":
+            result[CAMS] = Entry(ozone.status, f"{ozone.detail} · >5 km: {STANDARD_PROFILE}")
+    elif ozone.status == "Local" and result[UPC].status in ("Respaldo", "Falta"):
+        result[CAMS] = Entry(standard.status, standard.detail + " · el CAMS de presión requiere sondeo")
+    elif ozone.status == "Sin datos":
         result[CAMS] = standard
     if not ceres and result[CERES].status not in ("Local", "Consultando", "Inválido"):
         hint = {"Catálogo": "Catálogo · ", "Sin verificar": "Sin verificar · "}.get(result[CERES].status, "")

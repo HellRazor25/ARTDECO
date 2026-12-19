@@ -47,6 +47,7 @@ def cloud_input(file, stamp):
 
 
 def generate(inputs, cfg, date, code, spec, report):
+    import cams
     from atmosphere_artdeco import atmosphere_artdeco, use_standard_atmosphere
     from main_kdis_disort_artdeco import main_kdis_disort_artdeco
     from surface_artdeco import surface_artdeco
@@ -100,10 +101,14 @@ def generate(inputs, cfg, date, code, spec, report):
     noaa_file = resource(inputs / "resources", date)
     if noaa_file.is_file():
         shutil.copy2(noaa_file, resources / "NOAA20.nc")
+    regional = cams.resolve(inputs, date)
+    if regional:
+        monthly, kind = regional
+        shutil.copy2(monthly, resources / monthly.name)
     for file in sorted((inputs / "resources").iterdir()):
         if file.is_file() and (
             file.suffix in (".txt", ".dat")
-            or file.name == "CAMS_O3.nc"
+            or (not regional and file.name == "CAMS_O3.nc")
             or (sw or aer)
             and "AERONET_INVERSION_L15" in file.name
         ):
@@ -137,10 +142,10 @@ def generate(inputs, cfg, date, code, spec, report):
                 str(root), date, *flags, *report["coordinates"]
             )
             atm = sources["atmosphere"]
+            profile = cfg / f"atm_{stamp}_{spec.lower()}_ppmv.dat"
             if atm["kind"] == "sounding":
                 import numpy as np
 
-                profile = cfg / f"atm_{stamp}_{spec.lower()}_ppmv.dat"
                 values = np.loadtxt(profile, skiprows=10)
                 if not (
                     np.all(np.diff(values[:, 0]) < 0)
@@ -160,6 +165,12 @@ def generate(inputs, cfg, date, code, spec, report):
                         root, cfg, "Perfil generado con presion no monotona"
                     )
                     sources["atmosphere"] = atm
+            if regional:
+                cached = resources / monthly.name
+                meta = cams.apply_ozone(root, profile, cached, date, kind)
+                sources["CAMS"] = dict(meta, status="AVAILABLE", sha256=digest(cached))
+                atm["ozone"] = monthly.name
+                print(f"[CAMS] {monthly.name}: 0–5000 m; por encima, {meta['above_5000_m']}.", flush=True)
             atm["status"] = (
                 "FALLBACK_USED" if atm["kind"] == "standard" else "AVAILABLE"
             )

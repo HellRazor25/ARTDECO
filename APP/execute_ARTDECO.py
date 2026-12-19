@@ -932,7 +932,8 @@ def run_artdeco_for_case(
     runner_log = workdir / "execute_ARTDECO.log"
     timeout = int(os.getenv("ARTDECO_TIMEOUT", "900"))
     check(timeout > 0, "ARTDECO_TIMEOUT debe ser positivo")
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("EARTHDATA_", "ARTDECO_UPC_"))}
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith(("EARTHDATA_", "ARTDECO_UPC_", "ARTDECO_CAMS_TOKEN", "CDSAPI_KEY"))}
     with runner_log.open("wb") as stream:
         with subprocess.Popen(
             cmd,

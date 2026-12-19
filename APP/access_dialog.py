@@ -1,16 +1,20 @@
-"""Acceso temporal a las observaciones de CERES y a los radiosondeos UPC."""
+"""Cuentas de observaciones para la sesión de la interfaz."""
 from queue import Empty, SimpleQueue
 from threading import Thread
 import tkinter as tk
 from tkinter import ttk
+import webbrowser
 
+import cams
 import earthdata_credentials as earthdata
 import radiosoun
+
+SERVICES = {"CERES": earthdata, "UPC": radiosoun, "CAMS": cams}
 
 
 def install_access_menu(root):
     menu = tk.Menu(root, tearoff=False)
-    for service in ("CERES", "UPC"):
+    for service in SERVICES:
         menu.add_command(
             label=f"Acceso {service}",
             command=lambda name=service: AccessDialog(root, menu, name),
@@ -24,7 +28,7 @@ class AccessDialog(tk.Toplevel):
         super().__init__(root)
         self.service = service
         self.menu = menu
-        self.backend = earthdata if service == "CERES" else radiosoun
+        self.backend = SERVICES[service]
         self.title(f"Acceso {service}")
         self.transient(root)
         self.resizable(False, False)
@@ -33,10 +37,12 @@ class AccessDialog(tk.Toplevel):
 
         frame = ttk.Frame(self, padding=18)
         frame.pack()
-        title = "NASA Earthdata · CERES / NOAA-20" if service == "CERES" else "UPC · Radiosondeos"
+        title = {"CERES": "NASA Earthdata · CERES / NOAA-20", "UPC": "UPC · Radiosondeos",
+                 "CAMS": "Copernicus ADS · Ozono MONARCH"}[service]
         ttk.Label(frame, text=title).grid(row=0, columnspan=3, sticky="w", pady=(0, 12))
-        ttk.Label(frame, text="Usuario").grid(row=1, column=0, sticky="w")
-        ttk.Label(frame, text="Contraseña").grid(row=2, column=0, sticky="w")
+        ads = service == "CAMS"
+        ttk.Label(frame, text="Correo ADS" if ads else "Usuario").grid(row=1, column=0, sticky="w")
+        ttk.Label(frame, text="Token personal" if ads else "Contraseña").grid(row=2, column=0, sticky="w")
         self.user = ttk.Entry(frame, width=32)
         self.password = ttk.Entry(frame, show="*", width=32)
         self.user.grid(row=1, column=1, columnspan=2, sticky="ew", pady=4)
@@ -49,8 +55,22 @@ class AccessDialog(tk.Toplevel):
         self.logout.grid(row=4, column=1, padx=8)
         ttk.Button(frame, text="Cerrar", command=self.destroy).grid(row=4, column=2)
         self.status.configure(text="El acceso se usará solo durante esta sesión.")
+        if ads:
+            ttk.Separator(frame).grid(row=5, columnspan=3, sticky="ew", pady=10)
+            ttk.Label(frame, wraplength=380, justify="left", text=(
+                "Inicia sesión con usuario y contraseña en Copernicus. Copia solo el valor de key "
+                "en «Token personal». Acepta la licencia del producto en Download. "
+                "La primera descarga mensual puede ocupar unos 9 GB temporales."
+            )).grid(row=6, columnspan=3, sticky="w")
+            for col, (label, url) in enumerate((
+                ("Iniciar sesión ADS", cams.SITE + "/how-to-api"),
+                ("Licencia", cams.PRODUCT + "?tab=download"),
+            )):
+                ttk.Button(frame, text=label, command=lambda u=url: self.open_ads(u)).grid(row=7, column=col, pady=8)
+            self.local = ttk.Button(frame, text="Usar .cdsapirc", command=lambda: self.verify(local=True))
+            self.local.grid(row=7, column=2)
         try:
-            active = earthdata.enabled() if service == "CERES" else radiosoun.get_login()
+            active = cams.access_key() if ads else earthdata.enabled() if service == "CERES" else radiosoun.get_login()
             if active:
                 self.status.configure(text="Acceso configurado. Puedes cambiar de cuenta o cerrar sesión.")
             else:
@@ -60,9 +80,15 @@ class AccessDialog(tk.Toplevel):
         self.grab_set()
         self.user.focus_set()
 
+    def open_ads(self, url):
+        if not webbrowser.open(url):
+            self.clipboard_clear()
+            self.clipboard_append(url)
+            self.status.configure(text="Enlace copiado. Ábrelo en tu navegador: " + url)
+
     def update_menu(self, active):
         label = f"Acceso {self.service}" + (" ✓" if active else "")
-        self.menu.entryconfigure(0 if self.service == "CERES" else 1, label=label)
+        self.menu.entryconfigure(list(SERVICES).index(self.service), label=label)
         self.master.event_generate("<<AccessChanged>>", when="tail")
 
     def sign_out(self):
@@ -73,9 +99,14 @@ class AccessDialog(tk.Toplevel):
         self.logout.state(["disabled"])
         self.status.configure(text="Sesión cerrada. Se usarán solo los datos locales de este servicio.")
 
-    def verify(self):
+    def verify(self, local=False):
         login = (self.user.get().strip(), self.password.get())
-        if not all(login) or ":" in login[0]:
+        if self.service == "CAMS":
+            if not local and (not login[0] or not login[1].strip() or login[1].startswith("key:")):
+                self.status.configure(text="Introduce el correo y el token ADS, sin el prefijo key:.")
+                return
+            self.local.state(["disabled"])
+        elif not all(login) or ":" in login[0]:
             self.status.configure(text="Introduce un usuario válido y la contraseña.")
             return
         self.password.delete(0, tk.END)
@@ -88,7 +119,11 @@ class AccessDialog(tk.Toplevel):
 
         def worker():
             try:
-                if service == "CERES":
+                if service == "CAMS":
+                    key = cams.local_key() if local else login[1].strip()
+                    cams.verify(login[0], key)
+                    result.put((True, "Cuenta y licencia ADS verificadas para esta sesión.", key))
+                elif service == "CERES":
                     token = earthdata.request_token(*login)
                     result.put((True, "Cuenta Earthdata verificada para esta sesión.", token))
                 else:
@@ -107,8 +142,12 @@ class AccessDialog(tk.Toplevel):
                 return
             for widget in (self.user, self.password, self.check):
                 widget.state(["!disabled"])
+            if service == "CAMS":
+                self.local.state(["!disabled"])
             if ok:
-                if service == "CERES":
+                if service == "CAMS":
+                    cams.set_session(token)
+                elif service == "CERES":
                     earthdata.set_session(login, token)
                 else:
                     radiosoun.set_session(login)

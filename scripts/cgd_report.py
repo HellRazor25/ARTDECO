@@ -111,7 +111,9 @@ def provenance(root, folder, m, stamp, srcdir=None):
             reason=info["atmosphere"].get("reason"),
         )
     if info.get("CAMS"):
-        links["CAMS"] = dict(url=SOURCES["CAMS"], **info["CAMS"])
+        dataset = info["CAMS"].get("dataset")
+        url = "https://ads.atmosphere.copernicus.eu/datasets/" + dataset if dataset else SOURCES["CAMS"]
+        links["CAMS"] = dict(url=url, **info["CAMS"])
     if info.get("cloud", {}).get("kind") == "observed":
         cloud = info["cloud"]
         links["cloud"] = dict(
@@ -351,8 +353,11 @@ def used_sources(row):
     details = row.get("source_details", {})
     if details.get("atmosphere", {}).get("kind") == "standard":
         sources.discard("UPC")
-        sources.add(details["atmosphere"].get("ozone") or "AFGL US62")
-        sources.discard("CAMS")
+        if details.get("CAMS", {}).get("dataset"):
+            sources.add(details["CAMS"]["above_5000_m"])
+        else:
+            sources.add(details["atmosphere"].get("ozone") or "AFGL US62")
+            sources.discard("CAMS")
     if details.get("aerosol", {}).get("mplnet_absence"):
         sources.discard("MPLNET")
         sources.add("PBL CGD 1.5 km")

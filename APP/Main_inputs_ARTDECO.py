@@ -11,7 +11,8 @@ from tkinter.scrolledtext import ScrolledText
 from PIL import Image, ImageTk
 from tkcalendar import Calendar
 
-from access_dialog import install_access_menu
+from access_dialog import SERVICES, install_access_menu
+import cams
 import earthdata_credentials as earthdata
 import execute_ARTDECO as runner
 import radiosoun
@@ -86,6 +87,7 @@ class App:
         # La interfaz no hereda cuentas de la consola ni de otra sesión.
         earthdata.set_session()
         radiosoun.set_session()
+        cams.set_session()
         self.menu = install_access_menu(root)
         self.generation = 0
         self.busy = False
@@ -227,6 +229,8 @@ class App:
             login = radiosoun.get_login()
             if login:
                 self.query(generation, (sc.UPC,), lambda: {sc.UPC: sc.upc_calendar(days, login)})
+            if not os.getenv("ARTDECO_CAMS_FILE"):
+                self.query(generation, (sc.CAMS,), lambda: {sc.CAMS: sc.cams_calendar(days)})
             self.query(generation, (sc.CERES,), lambda: {sc.CERES: sc.ceres_calendar(days)})
             if not os.getenv("ARTDECO_MPLNET_FILE"):
                 self.query(generation, (sc.MPL,), lambda: {sc.MPL: sc.mpl_calendar(days, refresh)})
@@ -248,7 +252,11 @@ class App:
                 self.write(f"{keys[0]} · consulta no confirmada ({type(error).__name__}).")
             else:
                 for key in keys:
-                    self.data[key] = {**result[key], **self.data.get(key, {})}
+                    local = self.data.get(key, {})
+                    if key == sc.CAMS and cams.access_key():
+                        local = {day: entry for day, entry in local.items()
+                                 if day not in result[key] or sc.prefer_local_cams(entry, result[key][day])}
+                    self.data[key] = {**result[key], **local}
             self.paint()
 
         background(self.root, work, complete)
@@ -293,7 +301,7 @@ class App:
             if not self.table.exists(key):
                 self.table.insert("", "end", iid=key)
             self.table.item(key, values=(key, state, detail), tags=(state,))
-        self.note.configure(text="Selecciona una fila para ver sus fechas. Para descargar, usa Acceso UPC o Acceso CERES."
+        self.note.configure(text="Selecciona una fila para ver sus fechas. Para descargar, usa Acceso UPC, CAMS o CERES."
                             if not self.pending else "Consultando fuentes… Los días sin marcar aún no son definitivos.")
 
     def lock(self, busy):
@@ -301,7 +309,7 @@ class App:
         state = "disabled" if busy else "normal"
         for widget in [self.submit, self.refresh, self.calendar, *self.toggles, *self.buttons.winfo_children()]:
             widget.configure(state=state)
-        for i in (0, 1):
+        for i in range(len(SERVICES)):
             self.menu.entryconfigure(i, state=state)
 
     def prepare(self):
@@ -312,6 +320,8 @@ class App:
         self.changed()
         self.lock(True)
         self.progress.configure(text=f"Preparando {scene} · {day:%d/%m/%Y} · {' + '.join(bands)}…")
+        if cams.access_key() and self.data.get(sc.CAMS, {}).get(day, sc.Entry("", "")).status == "Catálogo":
+            self.write("CAMS · La primera descarga mensual puede tardar varios minutos y necesita unos 10 GB libres.")
         self.run(scene, day.strftime("%Y%m%d12"), bands)
 
     def run(self, scene, stamp, bands, replay=None):
