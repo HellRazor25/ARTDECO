@@ -1,17 +1,56 @@
+import os
+import tempfile
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 import requests
 from requests.auth import HTTPBasicAuth
 from datetime import datetime, date as date_cls
 from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
+
+UPC_URL = "https://drive.tsc.upc.edu/remote.php/webdav/Lidar/upclidar_Data/Radiosoundings"
 
 
-def radiosoun(date_input: str | date_cls | datetime | None = None, *, download_dir=None):
+def verify_upc(username, password):
+    """Check folder access without requesting a dated observation."""
+    if not username.strip() or not password or ":" in username:
+        return False, "Introduce un usuario válido y la contraseña."
+    try:
+        response = requests.request(
+            "PROPFIND", UPC_URL + "/", headers={"Depth": "0"},
+            auth=HTTPBasicAuth(username, password), timeout=(5, 12),
+            allow_redirects=False,
+        )
+        if response.status_code == 401:
+            return False, "UPC rechazó el usuario o la contraseña."
+        if response.status_code == 403:
+            return False, "UPC denegó el acceso a la carpeta de radiosondeos."
+        if response.status_code != 207:
+            return False, f"No se pudo verificar el acceso UPC (HTTP {response.status_code})."
+        doc = ElementTree.fromstring(response.content)
+        for prop in doc.findall("{DAV:}response/{DAV:}propstat"):
+            status = prop.findtext("{DAV:}status", "").split()
+            if (doc.tag == "{DAV:}multistatus" and status[1:2] == ["200"]
+                    and prop.find("{DAV:}prop/{DAV:}resourcetype/{DAV:}collection") is not None):
+                return True, "Acceso UPC verificado. Puedes preparar los radiosondeos en esta sesión."
+    except requests.RequestException:
+        return False, "No se pudo conectar con UPC. Revisa la red y vuelve a intentarlo."
+    except UnicodeEncodeError:
+        return False, "Las credenciales contienen caracteres incompatibles con HTTP Basic."
+    except ElementTree.ParseError:
+        pass
+    return False, "UPC no confirmó el acceso a la carpeta de radiosondeos."
+
+
+def radiosoun(
+    date_input: str | date_cls | datetime | None = None, *, download_dir=None
+):
     """Return the exact 00/12 UTC sounding; reject missing or HTML responses.
 
     A datetime retains its hour. A date/string requests 00 UTC, as before.
     Existing files are reused. No neighbouring date replaces a missing one.
     """
-    username = 'fernando.pincay'
-    password = 'Mimadre196455!'
     if date_input is None:
         date_input = input("Fecha (YYYY-MM-DD): ").strip()
     if isinstance(date_input, datetime):
@@ -29,25 +68,72 @@ def radiosoun(date_input: str | date_cls | datetime | None = None, *, download_d
         raise ValueError("El radiosondeo debe solicitarse a las 00 o 12 UTC.")
     stamp = date_obj.strftime("%y%m%d" if date_obj.year < 2013 else "%Y%m%d")
     name = f"DORSBCNT0001_{date_obj.hour:02d}{stamp}"
-    directory = Path(download_dir) if download_dir is not None else Path(__file__).resolve().parent / "INPUTS/resources/Radiosoundings"
+    directory = (
+        Path(download_dir)
+        if download_dir is not None
+        else Path(__file__).resolve().parent / "INPUTS/resources/Radiosoundings"
+    )
     destination = directory / name
     if destination.is_file() and destination.stat().st_size:
         return str(destination)
-    url = f"https://drive.tsc.upc.edu/remote.php/webdav/Lidar/upclidar_Data/Radiosoundings/{date_obj.year}/{name}"
+    username = os.getenv("ARTDECO_UPC_USER")
+    password = os.getenv("ARTDECO_UPC_PASSWORD")
+    if not username or not password:
+        raise RuntimeError(
+            "UNAVAILABLE: usa Acceso UPC o configura ARTDECO_UPC_USER y ARTDECO_UPC_PASSWORD"
+        )
+    base = os.getenv("ARTDECO_RS_URL", UPC_URL)
+    endpoint = urlsplit(base)
+    if (
+        endpoint.scheme != "https"
+        or endpoint.username
+        or endpoint.password
+        or endpoint.query
+        or endpoint.fragment
+    ):
+        raise ValueError("Se requiere HTTPS para UPC")
+    url = f"{base.rstrip('/')}/{date_obj.year}/{name}"
     try:
-        with requests.get(url, auth=HTTPBasicAuth(username, password), timeout=(10, 60)) as response:
-            response.raise_for_status()
+        with requests.Session() as session:
+            session.mount(
+                "https://",
+                HTTPAdapter(
+                    max_retries=Retry(
+                        total=2,
+                        backoff_factor=0.5,
+                        status_forcelist=(429, 500, 502, 503, 504),
+                        respect_retry_after_header=False,
+                    )
+                ),
+            )
+            response = session.get(
+                url,
+                auth=HTTPBasicAuth(username, password),
+                timeout=(10, 60),
+                allow_redirects=False,
+            )
+            if response.status_code == 404:
+                raise FileNotFoundError("NO_DATA: UPC sin sondeo para " + name)
+            if response.status_code in (401, 403):
+                raise RuntimeError("UNAVAILABLE: acceso UPC denegado")
+            if response.status_code != 200:
+                raise RuntimeError(f"UNAVAILABLE: UPC HTTP {response.status_code}")
             content = response.content
-            if not content.strip() or "text/html" in response.headers.get("Content-Type", "").lower() or content.lstrip().startswith(b"<"):
-                raise ValueError(f"El servidor no devolvió un radiosondeo válido para {date_obj:%Y-%m-%d %H:00} UTC.")
+            rows = content.splitlines()[1:]
+            if (
+                content.lstrip().startswith(b"<")
+                or len(rows) < 2
+                or any(len(row.split(b"\t")) < 5 for row in rows if row.strip())
+            ):
+                raise ValueError("INVALID_DATA: respuesta UPC incompleta")
         directory.mkdir(parents=True, exist_ok=True)
-        temporary = destination.with_name(destination.name + ".part")
+        with tempfile.NamedTemporaryFile(dir=directory, delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(content)
         try:
-            temporary.write_bytes(content)
             temporary.replace(destination)
         finally:
             temporary.unlink(missing_ok=True)
-    except requests.RequestException as exc:
-        raise RuntimeError(f"No se pudo obtener el radiosondeo del {date_obj:%Y-%m-%d %H:00} UTC; "
-                           "revisa su disponibilidad y el acceso al servidor.") from exc
+    except requests.RequestException:
+        raise RuntimeError("UNAVAILABLE: fallo de red UPC") from None
     return str(destination)

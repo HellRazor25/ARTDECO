@@ -306,6 +306,8 @@ def particles_artdeco(
     # ------------------------------------------------------------------ #
     # 9. Plantilla común de archivos ópticos (*opt_X.dat*)
     # ------------------------------------------------------------------ #
+    if not bool_cld and not (bool_aer and bool_sw):
+        return
     opt_template_lines = _read_template(base_path / "opt_X.dat")
 
     def _write_opt(

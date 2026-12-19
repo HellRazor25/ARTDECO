@@ -1,6 +1,5 @@
 cdsapi==0.7.6
 netCDF4==1.7.2
-netCDF4==1.7.2
 numpy==2.3.1
 pandas==2.3.0
 Pillow==11.2.1
@@ -9,3 +8,4 @@ sympy==1.12
 tkcalendar==1.6.1
 tk
 requests>=2.31,<3
+h5py>=3.12,<4

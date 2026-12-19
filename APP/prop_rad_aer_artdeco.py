@@ -5,6 +5,10 @@ from datetime import datetime, timedelta, timezone
 from io import StringIO
 from pathlib import Path
 import warnings
+import os
+import hashlib
+import tempfile
+from urllib.parse import urlsplit
 
 import numpy as np
 import pandas as pd
@@ -24,7 +28,7 @@ def _aeronet_table(text, source):
 
 
 def _download_aeronet_inversion(date, site, max_time_delta):
-    """NASA V3/ALM15/ALL, held in memory; no old CSV replaces missing data.
+    """NASA V3/ALM15/ALL, cached for 15 minutes; no old CSV replaces missing data.
 
     Official API parameters:
     https://aeronet.gsfc.nasa.gov/print_web_data_help_v3_inv.html
@@ -39,25 +43,49 @@ def _download_aeronet_inversion(date, site, max_time_delta):
     params = {"site": site, "year": first.year, "month": first.month, "day": first.day,
               "year2": last.year, "month2": last.month, "day2": last.day,
               "product": "ALL", "AVG": 10, "ALM15": 1, "if_no_html": 1}
-    cache_key = tuple(sorted(params.items()))
+    url = os.getenv("ARTDECO_AERONET_URL","https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_inv_v3")
+    cache_key = (url,tuple(sorted(params.items())))
+    endpoint = urlsplit(url)
+    if endpoint.scheme!="https" or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment:
+        raise ValueError("AERONET requiere URL HTTPS sin credenciales ni consulta")
     cached = _AERONET_MEMORY_CACHE.get(cache_key)
     now = datetime.now(timezone.utc)
     if cached and now - cached[0] < timedelta(minutes=15):
         return cached[1].copy(), cached[2]
+    cache_dir = Path(os.getenv("ARTDECO_CACHE",str(Path.home()/".cache"/"artdeco")))
+    key = hashlib.sha256(repr(cache_key).encode()).hexdigest()
+    dest = cache_dir / (key+".all")
+    if dest.is_file() and 0 <= now.timestamp()-dest.stat().st_mtime < 900:
+        try:
+            table = _aeronet_table(dest.read_text(encoding="utf-8"),dest)
+            if not table.empty:
+                return table,str(dest)
+        except (OSError,ValueError) as error:
+            warnings.warn(f"Cache AERONET descartada: {error}")
     with requests.Session() as session:
         retries = Retry(total=2, backoff_factor=0.5,
                         status_forcelist=(429, 500, 502, 503, 504), allowed_methods=("GET",))
         session.mount("https://", HTTPAdapter(max_retries=retries))
         try:
-            response = session.get("https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_inv_v3",
+            response = session.get(url,
                                    params=params, timeout=(10, 45))
             response.raise_for_status()
         except requests.RequestException as exc:
             raise RuntimeError(f"No se pudo consultar AERONET para {site}, "
                                f"{date:%Y-%m-%d}. No se usarán datos históricos.") from exc
         table = _aeronet_table(response.text, response.url)
-        _AERONET_MEMORY_CACHE[cache_key] = (now, table.copy(), response.url)
-        return table, response.url
+        if table.empty:
+            raise ValueError("NO_DATA: AERONET sin observaciones")
+        cache_dir.mkdir(exist_ok=True,parents=True)
+        with tempfile.NamedTemporaryFile(dir=cache_dir,delete=False,mode="w",encoding="utf-8") as handle:
+            tmp=Path(handle.name)
+            handle.write(response.text)
+        try:
+            tmp.replace(dest)
+        finally:
+            tmp.unlink(missing_ok=True)
+        _AERONET_MEMORY_CACHE[cache_key] = (now, table.copy(), str(dest))
+        return table, str(dest)
 
 
 def _utc_naive(date):
@@ -130,12 +158,10 @@ def aeronet_spectrum_artdeco(path, date, *, aeronet_file=None,
                       & np.all(np.abs(asy) < 1, axis=1))
         if "AERONET_Site" in table:
             valid &= table["AERONET_Site"].astype(str).str.strip().eq(site).to_numpy()
-        albedo_names = [f"Surface_Albedo[{nm}m]" for nm in channels]
-        if not all(c in table for c in albedo_names):
-            albedo_names = [f"Surface_Albedo[{nm}nm]" for nm in channels]
-        if require_scattering and all(c in table for c in albedo_names):
-            albedo = table[albedo_names].apply(pd.to_numeric, errors="coerce").to_numpy(float)
-            valid &= np.all(np.isfinite(albedo) & (albedo >= 0) & (albedo <= 1), axis=1)
+        if "Site" in table:
+            valid &= table["Site"].astype(str).str.strip().eq(site).to_numpy()
+        if "Inversion_Data_Quality_Level" in table:
+            valid &= table["Inversion_Data_Quality_Level"].astype(str).str.lower().str.strip().isin(["lev15","lev20"]).to_numpy()
         ages = np.abs((dates - pd.Timestamp(date)).dt.total_seconds().to_numpy())
         return dates, aod, ssa, asy, valid, ages, aod_names
 
@@ -195,7 +221,7 @@ def aeronet_spectrum_artdeco(path, date, *, aeronet_file=None,
         albedo_names = [f"Surface_Albedo[{nm}nm]" for nm in channels]
     metadata["surface_albedo_440_675_870_1020"] = (
         df.iloc[idx][albedo_names].astype(float).tolist()
-        if all(c in df for c in albedo_names) else None)
+        if all(c in df for c in albedo_names) and pd.to_numeric(df.iloc[idx][albedo_names],errors="coerce").between(0,1).all() else None)
     return (spectrum, metadata) if return_metadata else spectrum
 
 
@@ -281,10 +307,60 @@ def _read_mplnet_extinction(file_path):
     return altitude, dates, ext
 
 
+def cgd_l15_profile(path, file, date, altitude, dates, extinction, spectrum, metadata):
+    """CGD prop_rad_aer_artdeco.m:159-275. Perfil diurno de un día L1.5."""
+    grid = np.loadtxt(path / "resources/z_p_ARTDECO_SW.txt")
+    if len(dates) != 1440 or not np.all(dates.astype("datetime64[D]") == np.datetime64(date.date())):
+        raise ValueError("CGD requiere 1440 minutos del día L15")
+    minute = date.hour * 60 + date.minute
+    z = altitude - altitude[0]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        for radius in (0, 30, 60, 90, 120):
+            window = slice(max(0, minute-radius), min(1440, minute+radius+1))
+            mean = np.nanmean(extinction[:,window], axis=1)
+            stop = np.flatnonzero(mean <= 0)
+            if stop.size:
+                break
+    dz = np.diff(np.r_[0.,grid])
+    tau = np.zeros_like(grid)
+    fallback = None
+    if stop.size:
+        top = int(np.argmin(abs(grid-z[stop[0]])))
+        for j in range(top+1):
+            values = mean[(z >= grid[j]-dz[j]-1e-12) & (z < grid[j])]
+            if j < 6:
+                ext = mean[0]*dz[j]/0.0749
+            elif np.isfinite(values).any():
+                ext = np.nanmean(values)
+            else:
+                continue
+            if np.isfinite(ext):
+                tau[j] = ext * dz[j] * 1000
+    else:
+        with Dataset(file) as nc:
+            var = nc["aerosol_top"]
+            if var.units != "km":
+                raise ValueError("aerosol_top debe estar en km")
+            height = np.ma.filled(var[0,minute,0], np.nan).item()
+        top = int(np.argmin(abs(grid-height))) if np.isfinite(height) else 11
+        fallback = "aerosol_top" if np.isfinite(height) else "1 km"
+        aod = spectrum[1,np.flatnonzero(np.isclose(spectrum[0],.55))[0]]
+        tau[:top+1] = aod * dz[:top+1] / grid[top]
+    if not np.isfinite(tau).all() or tau.min()<0 or tau.sum()<=0 or tau[-1]:
+        raise ValueError("Perfil CGD L15 sin AOD positiva integrable")
+    metadata.update(mplnet_file=str(file), mplnet_center_utc=str(dates[minute]),
+                    mplnet_observations_utc=[str(t) for t in dates[window]],
+                    mplnet_historical_replay=False, mplnet_variable="extinction",
+                    profile_policy="CGD V3 L15", profile_fallback=fallback,
+                    top_km=float(grid[top]), radius_minutes=radius, aod550=float(tau.sum()))
+    return np.column_stack((tau/tau.sum(),tau,tau/(dz*1000)))
+
+
 def prop_rad_aer_artdeco(path, date, *, aeronet_file=None, mplnet_file=None,
                         max_time_delta=timedelta(days=1), allow_historical_replay=False,
                         spectral_edge_policy="nearest", return_metadata=False,
-                        site="Barcelona", include_sw_optics=True):
+                        site="Barcelona", include_sw_optics=True, cgd_daytime=False):
     """Preserves the original two-array return; explicit local files avoid network.
 
     There is no `prove` fallback. The MPLNET extinction shape determines the
@@ -298,11 +374,22 @@ def prop_rad_aer_artdeco(path, date, *, aeronet_file=None, mplnet_file=None,
     particles_artdeco then uses the preexisting opt_aerosol_lw.dat for LW optics.
     """
     path, date = Path(path), _utc_naive(date)
+    # CGD MATLAB, líneas 83-94: a mediodía toma la inversión más cercana
+    # del fichero del periodo. No relajar la validación diaria del lidar.
+    if cgd_daytime and (date.hour!=12 or not aeronet_file or not mplnet_file
+                        or "_V3_L15_AER_" not in Path(mplnet_file).name):
+        raise ValueError("Selección CGD diurna: se requieren las 12 UTC, inversión del periodo y lidar L15")
     spectrum, metadata = aeronet_spectrum_artdeco(
-        path, date, aeronet_file=aeronet_file, max_time_delta=max_time_delta,
+        path, date, aeronet_file=aeronet_file, max_time_delta=timedelta.max if cgd_daytime else max_time_delta,
         allow_historical_replay=allow_historical_replay,
         spectral_edge_policy=spectral_edge_policy, return_metadata=True, site=site,
         require_scattering=include_sw_optics)
+    if cgd_daytime:
+        if datetime.fromisoformat(metadata["aeronet_measured_utc"]).year != date.year:
+            raise ValueError("La inversión diurna no pertenece al año de la campaña")
+        metadata["temporal_selection"] = "CGD 12 UTC: inversión válida más cercana del archivo anual"
+        if metadata["age_days"]>1:
+            warnings.warn(f"AERONET CGD: inversión no simultánea; desfase absoluto {metadata['age_days']:.3f} días")
     if mplnet_file is None:
         from mplnet import download_mplnet_range
         candidates = download_mplnet_range(date, site=site, var="extinction",
@@ -337,6 +424,10 @@ def prop_rad_aer_artdeco(path, date, *, aeronet_file=None, mplnet_file=None,
                          or center.astype("datetime64[D]") != target_day)
     if historical_mplnet:
         warnings.warn(f"REPLAY HISTÓRICO: MPLNET {file_path} no corresponde a la fecha del caso.", RuntimeWarning)
+    if "_V3_L15_AER_" in Path(file_path).name and not historical_mplnet and date.hour == 12:
+        profile = cgd_l15_profile(path,file_path,date,altitude,dates,extinction,spectrum,metadata)
+        result = (profile, spectrum if include_sw_optics else None)
+        return (*result, metadata) if return_metadata else result
     time_mask = np.abs(dates - center) <= np.timedelta64(30, "m")
     if not allow_historical_replay:
         time_mask &= dates.astype("datetime64[D]") == target_day
@@ -376,6 +467,7 @@ def prop_rad_aer_artdeco(path, date, *, aeronet_file=None, mplnet_file=None,
     metadata.update({"mplnet_file": str(file_path), "mplnet_center_utc": str(center),
                      "mplnet_age_days": nearest / 86400, "mplnet_variable": "extinction",
                      "mplnet_historical_replay": bool(historical_mplnet),
+                     "mplnet_observations_utc": [str(t) for t in dates[time_mask]],
                      "profile_policy": "MPLNET-positive-extinction-weights normalized to AERONET-AOD550",
                      "near_surface_policy": "hold first positive observed bin below minimum lidar height",
                      "vertical_domain_agl_km": [float(lower[0]), float(lower[-1])],

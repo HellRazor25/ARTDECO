@@ -1,0 +1,8 @@
+APP/OUTPUTS/
+**/__pycache__/
+**/*.pyc
+**/*.log
+.git/
+**/.env
+APP/earthdata_local.py
+validation/

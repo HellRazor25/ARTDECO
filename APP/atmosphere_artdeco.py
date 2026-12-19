@@ -1,6 +1,5 @@
 import os
 import numpy as np
-import datetime
 from datetime import timedelta
 import glob
 import re
@@ -94,6 +93,15 @@ def use_standard_atmosphere(path, config_dir, reason="No hay un perfil atmosfér
             "atmospheric_profile": STANDARD_ATMOSPHERIC_PROFILE, "in_ppmv": False}
 
 
+def cgd_pressures(pressure):
+    adjusted = np.asarray(pressure, dtype=float).copy()
+    for value in np.unique(adjusted):
+        indices = np.flatnonzero(pressure == value)
+        if indices.size > 1:
+            adjusted[indices] += .01 * np.arange(indices.size, 0, -1)
+    return adjusted
+
+
 def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_place, lon_place):
     """
     Genera atmosphere.py y, si hay radiosondeo, atm_<fecha>_<sw|lw>_ppmv.dat.
@@ -147,7 +155,7 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
     # ese dato opcional no bloquea CLD/AER/GAC, ni obliga a generar atm_case.dat.
     path_rs = os.path.join(path, "resources", "Radiosoundings")
     try:
-        data_rs = reading_rs(date, path_rs)
+        data_rs, sounding = reading_rs(date, path_rs, with_source=True)
     except (OSError, RuntimeError, ValueError, IndexError, pd.errors.ParserError) as exc:
         reason = f"{type(exc).__name__}: {exc}"
         provenance = None
@@ -212,29 +220,31 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
     level = None
 
     if os.path.exists(o3_file_path):
-        nc = Dataset(o3_file_path, "r")
-        lon = nc.variables["longitude"][:]
-        lat = nc.variables["latitude"][:]
-        level = nc.variables["level"][:]
-        aux_hr = nc.variables["time"][:]
-        base_time = datetime.datetime(1900, 1, 1)
-
-        time_vals = np.array([base_time + timedelta(hours=float(hr)) for hr in aux_hr])
-
-        ind_lon = np.argmin(np.abs(lon - lon_place))
-        ind_lat = np.argmin(np.abs(lat - lat_place))
-
-        time_match = [
-            i for i, t in enumerate(time_vals)
-            if (t.year == date.year and t.month == date.month and t.day == date.day and t.hour == date.hour)
-        ]
-        if time_match:
-            ind_time = time_match[0]
-            data_o3 = nc.variables["go3"][ind_lon, ind_lat, :, ind_time]
-            # CAMS go3: kg/kg de O3 -> fracción molar -> ppmv.
-            data_o3 = data_o3 * (28.97 / 48.0) * 1e6
-            bool_o3 = True
-        nc.close()
+        from netCDF4 import num2date
+        with Dataset(o3_file_path, "r") as nc:
+            time_key = "time" if "time" in nc.variables else "valid_time"
+            pressure_key = "level" if "level" in nc.variables else "pressure_level"
+            time_var = nc[time_key]
+            times = num2date(time_var[:],time_var.units,calendar=getattr(time_var,"calendar","standard"))
+            matches = [i for i,t in enumerate(times) if (t.year,t.month,t.day,t.hour,t.minute,t.second)
+                       == (date.year,date.month,date.day,date.hour,0,0)]
+            if matches:
+                var=nc["go3"]
+                level=nc[pressure_key][:]
+                select={time_key:matches[0],pressure_key:slice(None),
+                        "latitude":int(np.argmin(abs(nc["latitude"][:]-lat_place))),
+                        "longitude":int(np.argmin(abs(nc["longitude"][:]-lon_place)))}
+                if set(var.dimensions)!=set(select) or var.units not in ("kg kg**-1","kg/kg","kg kg-1"):
+                    raise ValueError("CAMS: dimensiones o unidades go3 incompatibles")
+                data_o3=var[tuple(select[k] for k in var.dimensions)]
+                if np.ma.is_masked(data_o3) or not np.isfinite(data_o3).all() or np.any(data_o3<0):
+                    raise ValueError("CAMS: perfil go3 incompleto")
+                # EAC4 actual ordena de 1000 a 1 hPa; CGD usa los 7 niveles
+                # de menor presión primero. Mantener emparejados presión/O3.
+                order = np.argsort(level)
+                level, data_o3 = level[order], data_o3[order]
+                data_o3=data_o3*(28.97/48.0)*1e6
+                bool_o3=True
 
     # 6) Perfil estándar (us67): las columnas de gases del recurso legacy
     # son fracciones molares aunque su encabezado diga ppmv.
@@ -284,7 +294,9 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
 
     # 10) Interpolación nearest
     def interpolate_profile(z_target, x, y):
-        interp_func = interp1d(x, y, kind="nearest", fill_value="extrapolate")
+        # interpn(...,'nearest') de MATLAB no prolonga el sondeo por encima
+        # del globo. Los NaN activan el relleno estándar de CGD.
+        interp_func = interp1d(x, y, kind="nearest-up", bounds_error=False, fill_value=np.nan)
         return interp_func(z_target)
 
     # para evitar duplicados en x
@@ -347,12 +359,9 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
                 if i < len(profile) - 1:
                     profile[i, 4] = profile[i + 1, 4]
 
-        # Presiones duplicadas -> micro-ajuste
-        # (mantengo tu idea pero evitando O(n^2) exagerado)
-        # orden por altitud, y si hay duplicados consecutivos, ajusta un poco
-        for i in range(1, len(profile)):
-            if np.isclose(profile[i, 1], profile[i - 1, 1]):
-                profile[i, 1] += 0.01
+        # CGD, atmosphere_artdeco.m:265–273,317–325. En orden ascendente de z
+        # el incremento mayor corresponde a la muestra más baja.
+        profile[:,1] = cgd_pressures(profile[:,1])
 
         return profile
 
@@ -418,13 +427,13 @@ def atmosphere_artdeco(path, date, bool_cld, bool_aer, bool_sw, bool_lw, lat_pla
             f"atm_{date.strftime('%Y%m%d%H')}_lw_ppmv.dat"
         )
         write_atm_file(lw_output_path, profil_thermo_lw)
-    return {"kind": "sounding", "requested_date": date.isoformat(),
+    return {"kind": "sounding", "source": sounding, "ozone": o3_file_path if bool_o3 else "thermo_profil_us67.txt", "requested_date": date.isoformat(),
             "in_ppmv": True, "standard_fill": "thermo_profil_us67.txt"}
 
 
 # --- Sondeo real: la hora elegida es 00/12 UTC, nunca otro día vecino ---
 
-def reading_rs(date, path):
+def reading_rs(date, path, *, with_source=False):
     """Lee z(m), presión(mb), T(K), HR(%) del sondeo local o de su descarga.
 
     Rechaza un archivo vacío, HTML o sin dos alturas válidas. Los errores se
@@ -434,14 +443,6 @@ def reading_rs(date, path):
     month_str, day_str, hour_str, adjusted_date = ConvertDate2String(date)
     year_str = str(adjusted_date.year)
     pattern = os.path.join(path, f"DORSBCNT0001_{hour_str}{year_str}{month_str}{day_str}*")
-
-    print("--------------------")
-    print("Este es date que se envía: ", date)
-    print("Este es el path que se envía: ", path)
-    print("Este es el month que se envía: ", month_str)
-    print("Este es el year_str que se envía: ", year_str)
-    print("Este es el pattern que se envía: ", pattern)
-    print("--------------------")
 
     # Usar un sondeo local de la hora calculada antes de acceder al servidor.
     rs_files = sorted(glob.glob(pattern))
@@ -469,7 +470,7 @@ def reading_rs(date, path):
     data_rs = data_rs[np.argsort(data_rs[:, 0])]
     if len(data_rs) < 2 or not np.any(np.isfinite(data_rs[:, 3])):
         raise ValueError(f"Radiosondeo {rs_file} sin un perfil válido de altura, presión, K y HR.")
-    return data_rs
+    return (data_rs, str(rs_file)) if with_source else data_rs
 
 
 def ConvertDate2String(date):

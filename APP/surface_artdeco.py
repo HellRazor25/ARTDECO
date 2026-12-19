@@ -2,8 +2,8 @@ import os
 import glob
 import numpy as np
 import pandas as pd
-from netCDF4 import Dataset
-from datetime import datetime, timedelta
+from noaa20 import nearest
+from datetime import datetime
 import re
 import warnings
 from pathlib import Path
@@ -37,13 +37,6 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
                 lines[i] = f'{indent}{key} = {value_literal}\n'
                 return
         lines.append(f'{key} = {value_literal}\n')
-
-    def _safe_float(x):
-        try:
-            v = float(np.asarray(x).squeeze())
-            return v if np.isfinite(v) else float("nan")
-        except Exception:
-            return float("nan")
 
     def _season_months(dt):
         """Devuelve lista de meses de la estación (DJF/MAM/JJA/SON)."""
@@ -174,8 +167,6 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     if not os.path.isfile(template_path):
         raise FileNotFoundError(f"No existe plantilla surface.py en: {template_path}")
 
-    with open(template_path, "r", encoding="utf-8") as f:
-        template_lines = f.readlines()
 
     # -------------------------
     # 3) NOAA20 (emisividad + SST) con fallback (NO debe romper SW si falta)
@@ -188,54 +179,12 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         if not os.path.isfile(nc_file):
             raise FileNotFoundError("No se encontró NOAA20.nc")
 
-        with Dataset(nc_file, "r") as nc:
-            tp_group = nc.groups["Time_and_Position"]
-            lon_noaa = tp_group.variables["instrument_fov_longitude"][:]
-            lat_noaa = tp_group.variables["instrument_fov_latitude"][:]
-
-            aux_time = nc.variables["time"][:]
-            time_noaa = np.array([datetime(1970, 1, 1) + timedelta(days=float(t)) for t in aux_time])
-
-            toa_group = nc.groups["TOA_and_Surface_Fluxes"]
-            emissivity = toa_group.variables["longwave_surface_emissivity"][:]
-
-            ffa_group = nc.groups["Full_Footprint_Area"]
-            sst_noaa = ffa_group.variables["surface_skin_temperature"][:]
-
-        # Selección por lat/lon ±0.5°
-        mask = (
-            (lon_noaa < (lon_place + 0.5)) & (lon_noaa > (lon_place - 0.5)) &
-            (lat_noaa < (lat_place + 0.5)) & (lat_noaa > (lat_place - 0.5))
-        )
-
-        # Coincidencia día
-        time_years = np.array([t.year for t in time_noaa])
-        time_months = np.array([t.month for t in time_noaa])
-        time_days = np.array([t.day for t in time_noaa])
-        mask_day = mask & (time_years == date.year) & (time_months == date.month) & (time_days == date.day)
-        indices = np.where(mask_day)[0]
-
-        if indices.size >= 1:
-            if indices.size > 1:
-                diffs = np.array([abs((time_noaa[i] - date).total_seconds()) for i in indices])
-                idx_selected = indices[np.argmin(diffs)]
-            else:
-                idx_selected = indices[0]
-            sst = _safe_float(sst_noaa[idx_selected])
-            emiss_sel = _safe_float(emissivity[idx_selected])
-        else:
-            # Fallback: mismo mes y hora
-            time_hours = np.array([t.hour for t in time_noaa])
-            mask_alt = mask & (time_months == date.month) & (time_hours == date.hour)
-            indices_alt = np.where(mask_alt)[0]
-            if indices_alt.size >= 1:
-                sst = _safe_float(np.nanmean(sst_noaa[indices_alt]))
-                emiss_sel = _safe_float(np.nanmean(emissivity[indices_alt]))
-
-    except Exception:
-        # No abortamos: en LW aplicaremos defaults, en SW solo afecta a Surface_temperature si la usas
-        sst = float("nan")
-        emiss_sel = float("nan")
+        observed, sst, emiss_sel = nearest(nc_file, date, lat_place, lon_place)
+    except (OSError, KeyError, ValueError, IndexError, RuntimeError) as exc:
+        observed = None
+        reason = str(exc)
+        sst = emiss_sel = float("nan")
+        warnings.warn(f"{reason}; referencia CGD 301.15 K / 0.0157", RuntimeWarning)
 
     # Defaults manual
     SST_DEFAULT = 301.15
@@ -244,7 +193,10 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
     # -------------------------
     # 4) SW: surface.py + surfalb_case.dat
     # -------------------------
-    created = {}
+    created = {"NOAA20": {"status": "AVAILABLE" if observed else "FALLBACK_USED",
+               "observed_utc": observed, "source": nc_file, "reason": None if observed else reason,
+               "temperature_K": sst if observed else SST_DEFAULT,
+               "emissivity": emiss_sel if observed else EMISS_DEFAULT}}
 
     if bool_sw:
         sw_dir = os.path.join(path, str_type, "SW", f"SW_{date:%Y%m%d%H}", "config")
@@ -262,49 +214,7 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
             if alb_vals.shape != (4,) or not np.all(np.isfinite(alb_vals)) or np.any((alb_vals < 0) | (alb_vals > 1)):
                 raise ValueError("AERONET: se requieren cuatro albedos finitos entre 0 y 1.")
         else:
-            aeronet_files = glob.glob(os.path.join(path, "resources", "*AERONET_INVERSION_L15*"))
-            if not aeronet_files:
-                raise FileNotFoundError("No se encontró ningún archivo AERONET_INVERSION_L15 en /resources")
-
-            aeronet_file = aeronet_files[0]
-
-            from prop_rad_aer_artdeco import _aeronet_table
-            df = _aeronet_table(Path(aeronet_file).read_text(encoding="utf-8-sig"), aeronet_file)
-            alb_cols = [f"Surface_Albedo[{nm}m]" for nm in (440, 675, 870, 1020)]
-            if not all(name in df for name in alb_cols):
-                alb_cols = [f"Surface_Albedo[{nm}nm]" for nm in (440, 675, 870, 1020)]
-            if not all(name in df for name in alb_cols):
-                raise ValueError("AERONET no contiene los cuatro canales de albedo superficial requeridos en SW.")
-            df[alb_cols] = df[alb_cols].apply(pd.to_numeric, errors="coerce")
-            df["datetime"] = pd.to_datetime(
-                df["Date(dd:mm:yyyy)"].astype(str) + " " + df["Time(hh:mm:ss)"].astype(str),
-                format="%d:%m:%Y %H:%M:%S", errors="coerce")
-            df["date_col"] = df["datetime"]
-            valid = np.all(np.isfinite(df[alb_cols]) & (df[alb_cols] >= 0) & (df[alb_cols] <= 1), axis=1)
-            df = df[valid & df["datetime"].notna()].copy()
-            if df.empty:
-                raise ValueError("AERONET no tiene albedos superficiales finitos entre 0 y 1 para SW.")
-
-            season_months = _season_months(date)
-            df_season = df[df["date_col"].dt.month.isin(season_months)].copy()
-
-            if date.month in (1, 2):
-                df_season = df_season[
-                    (df_season["date_col"].dt.year == date.year) |
-                    ((df_season["date_col"].dt.year == date.year - 1) & (df_season["date_col"].dt.month == 12))
-                ]
-            else:
-                df_season = df_season[df_season["date_col"].dt.year == date.year]
-
-            if df_season[alb_cols].dropna(how="all").shape[0] >= 1:
-                alb_vals = df_season[alb_cols].astype(float).mean(skipna=True).values
-            else:
-                df["diff"] = df["datetime"].apply(lambda t: abs((t - date).total_seconds()) if pd.notna(t) else np.inf)
-                idx = df["diff"].idxmin()
-                alb_vals = df.loc[idx, alb_cols].astype(float).values
-                warnings.warn(f"Sin albedo AERONET de la estación del año seleccionada: "
-                              f"se usa el registro más cercano, {df.loc[idx, 'datetime']} UTC "
-                              "(política existente de superficie).", RuntimeWarning)
+            alb_vals, created["AERONET_surface"] = seasonal_albedo(Path(path), date)
 
         lambda_aeronet = np.array([0.440, 0.675, 0.870, 1.020], dtype=float)
 
@@ -370,3 +280,44 @@ def surface_artdeco(path, min_wvl, max_wvl, date, bool_cld, bool_aer, bool_sw, b
         created["lw_surface_py"] = lw_surface_py
 
     return created
+
+def seasonal_albedo(inputs, date):
+    from prop_rad_aer_artdeco import _aeronet_table, _download_aeronet_inversion
+    months = (12, 1, 2) if date.month in (12, 1, 2) else tuple(range(3*(date.month//3), 3*(date.month//3)+3))
+    start = datetime(date.year - int(date.month < 3), months[0], 1)
+    end = datetime(start.year + int(start.month == 12), start.month % 12 + 3, 1)
+    rejected = []
+    def candidates():
+        explicit = os.getenv("ARTDECO_AERONET_FILE")
+        for file in ([Path(explicit)] if explicit else sorted((inputs / "resources").glob("*AERONET_INVERSION_L15*"))):
+            try:
+                yield _aeronet_table(file.read_text(encoding="utf-8-sig"), file), str(file)
+            except (OSError, ValueError) as exc:
+                rejected.append(str(exc))
+        if not explicit:
+            yield _download_aeronet_inversion(date, "Barcelona", max(date-start, end-date))
+    for table, source in candidates():
+        try:
+            dates = pd.to_datetime(table["Date(dd:mm:yyyy)"]+" "+table["Time(hh:mm:ss)"],
+                                   format="%d:%m:%Y %H:%M:%S", errors="coerce")
+            valid = (dates >= start) & (dates < end)
+            if "AERONET_Site" in table:
+                valid &= table["AERONET_Site"].str.strip().eq("Barcelona")
+            elif "Site" in table:
+                valid &= table["Site"].str.strip().eq("Barcelona")
+            elif "Barcelona" not in str(source):
+                raise ValueError("Estacion no identificada")
+            if "Inversion_Data_Quality_Level" in table:
+                valid &= table["Inversion_Data_Quality_Level"].astype(str).str.strip().str.lower().isin(["lev15","lev20"])
+            cols = [next(c for c in (f"Surface_Albedo[{nm}nm]", f"Surface_Albedo[{nm}m]") if c in table)
+                    for nm in (440,675,870,1020)]
+            values = table[cols].apply(pd.to_numeric, errors="coerce")
+            valid &= ((values >= 0) & (values <= 1)).all(axis=1)
+            if valid.any():
+                return values[valid].mean().to_numpy(), dict(source=str(source), status="AVAILABLE",
+                    observations_utc=dates[valid].astype(str).tolist(), rejected=rejected,
+                    policy="seasonal mean; linear interpolation; constant above 1.02 um")
+            rejected.append(f"{source}: NO_DATA")
+        except (KeyError, StopIteration, ValueError) as exc:
+            rejected.append(f"INVALID_DATA: {source}: {exc}")
+    raise ValueError(f"SW: sin albedo estacional AERONET valido: {rejected}")
