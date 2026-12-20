@@ -162,6 +162,7 @@ class App:
         self.submit.pack(side="left", padx=8)
         self.buttons = ttk.Frame(controls)
         self.buttons.pack(side="left")
+        self.result_paths = {}
         self.progress = ttk.Label(page, text="Elige una fecha. Sin cirros ni aerosoles se prepara GAS.")
         self.progress.grid(row=3, columnspan=2, sticky="w", pady=(0, 5))
         self.log = ScrolledText(page, height=8, width=80, wrap="word", font=("Consolas", 10), state="disabled")
@@ -182,6 +183,7 @@ class App:
 
     def changed(self, event=None):
         self.actual.clear()
+        self.result_paths.clear()
         for button in self.buttons.winfo_children():
             button.destroy()
         self.progress.configure(text="Sin cirros ni aerosoles: GAS. La preparación confirma las fuentes y los archivos utilizados.")
@@ -324,6 +326,11 @@ class App:
             self.write("CAMS · La primera descarga mensual puede tardar varios minutos y necesita unos 10 GB libres.")
         self.run(scene, day.strftime("%Y%m%d12"), bands)
 
+    def copy_results_path(self, band):
+        self.root.clipboard_clear()
+        self.root.clipboard_append(self.result_paths[band])
+        self.progress.configure(text=f"Ruta {band} copiada. Pégala en la barra de direcciones del explorador de archivos.")
+
     def run(self, scene, stamp, bands, replay=None):
         band = bands[0]
         if replay:
@@ -340,18 +347,24 @@ class App:
                 self.write(f"{scene} {band} · {error}")
             else:
                 manifest, report = result
-                self.write(f"{scene} {band} · {report['status']} · {manifest}")
+                self.write(f"{scene} {band} · {report['status']} · {runner.host_output_path(manifest)}")
                 for message in report["errors"] + report["fallbacks"] + report["warnings"]:
                     self.write("  " + message)
                 if report["status"] == "READY":
                     cfg = manifest.parent / "inputs" / scene / band / f"{band}_{stamp}" / "config"
                     self.actual.update(used_sources(report))
-                    self.write("  Plantillas: " + str(cfg))
+                    self.write("  Plantillas: " + runner.host_output_path(cfg))
                     self.write("  " + ", ".join(sorted(report["inputs"])))
                     ttk.Button(self.buttons, text=f"Ejecutar {band}", state="disabled",
                                command=lambda: self.run(scene, stamp, [band], cfg)).pack(side="left", padx=5)
-                elif report.get("flux_W_m2"):
-                    self.write(f"  Flujos W/m²: {report['flux_W_m2']}")
+                elif report["status"].startswith("SUCCESS"):
+                    if report.get("flux_W_m2"):
+                        self.write(f"  Flujos W/m²: {report['flux_W_m2']}")
+                    if band not in self.result_paths:
+                        ttk.Button(self.buttons, text=f"Copiar ruta {band}",
+                                   command=lambda: self.copy_results_path(band)).pack(side="left", padx=5)
+                    self.result_paths[band] = runner.host_output_path(manifest.parent / "results")
+                    self.write(f"  Resultados {band}: {self.result_paths[band]}")
             self.paint()
             if len(bands) > 1:
                 self.run(scene, stamp, bands[1:])

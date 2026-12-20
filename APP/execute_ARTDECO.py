@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Optional, Tuple
 
 # --- CONFIGURACIÓN BÁSICA (ajusta rutas si lo necesitas) ---
@@ -986,6 +986,15 @@ def save(path, data):
     temporary.replace(path)
 
 
+def host_output_path(path: Path) -> str:
+    """Ruta para el usuario; el motor siempre escribe en el montaje local."""
+    host = os.getenv("ARTDECO_HOST_OUTPUTS")
+    if not host:
+        return str(path)
+    root = PureWindowsPath(host) if PureWindowsPath(host).is_absolute() else Path(host)
+    return str(root / path.relative_to(OUTPUTS_MOUNT))
+
+
 def run_one(code, spec, stamp, *, prepare=False, validate_only=False, replay=None):
     rules = requirements(code, spec)
     check(re.fullmatch(r"[0-9]{10}", stamp), "Fecha requerida YYYYMMDDHH")
@@ -1153,6 +1162,8 @@ def run_one(code, spec, stamp, *, prepare=False, validate_only=False, replay=Non
         if cfg.exists():
             report["inputs"] = inventory(cfg)
         save(manifest, report)
+    if report["status"].startswith("SUCCESS"):
+        print(f"Resultados guardados en: {host_output_path(archive / 'results')}", flush=True)
     return manifest
 
 

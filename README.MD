@@ -264,25 +264,35 @@ ARTDECO_SPECS=LW python3 APP/execute_ARTDECO.py
 
 Para repetir un caso con observaciones ya descargadas, `ARTDECO_MPLNET_FILE` permite indicar explícitamente su NetCDF. `validate_local_mplnet_file()` comprueba firma, variables, estación y fechas CF del día solicitado. La estación debe estar acreditada por el atributo `site` o por un nombre MPLNET canónico; rechaza contradicciones. Este modo usa el archivo local sin consultar el calendario público. Los inputs deben prepararse con ese mismo `mplnet_file` y un `aeronet_file` cercano a la fecha, manteniendo el límite temporal y sin replay histórico. Sin la variable, se conserva la consulta pública de cinco años; la GUI sigue usando esa consulta.
 
-No basta con código 0: Fortran puede terminar mediante `STOP` después de un error. El ejecutor analiza el log, rechaza errores/NaN y, con el modo verboso actual, exige `Exit ARTDECO OK`. Además exige las tablas de resultados correspondientes al modo y las opciones del cálculo, y rechaza tablas vacías, NaN/Inf y desbordamientos Fortran. Antes de cada caso limpia el bytecode de todos los módulos de configuración para evitar importar opciones de una ejecución anterior. Un fallo devuelve código distinto de cero. Exporta logs incluso si el solver no arrancó y conserva toda la configuración, incluidos `.dat`. Si utilizó una referencia compartida de la biblioteca, conserva además el estándar atmosférico o la óptica aerosol LW en `config/reference/`, sin modificar el recurso original.
+No basta con código 0: Fortran puede terminar mediante `STOP` después de un error. El ejecutor analiza el log, rechaza errores/NaN y, con el modo verboso actual, exige `Exit ARTDECO OK`. Además exige las tablas de resultados correspondientes al modo y las opciones del cálculo, y rechaza tablas vacías, NaN/Inf y desbordamientos Fortran. Cada ejecución utiliza una copia temporal del motor. La línea de Fortran `write result files in directory /tmp/artdeco-…` indica dónde se hizo el cálculo, no dónde se guardan los resultados.
+
+### Dónde encontrar los resultados
+
+Al terminar con éxito, pulsa **Copiar ruta SW** o **Copiar ruta LW** y pega la ruta en el explorador de archivos. En WSL se muestra directamente la ruta de Windows. El registro y la consola también indican la carpeta. Cada banda conserva su historial: al repetir la simulación el botón apunta al último éxito de esa banda y los archivos anteriores siguen disponibles.
+
+Con `bash docker_build.sh`, la carpeta predeterminada es `$HOME/app1_outputs/OUTPUTS` y se conserva al cerrar Docker. Para elegir otra ubicación, por ejemplo una carpeta de Windows desde WSL, inicia la aplicación así (ajusta la ruta):
+
+```bash
+ARTDECO_OUTPUTS_DIR="/mnt/c/Users/tu_usuario/Documents/Resultados ARTDECO" bash docker_build.sh
+```
+
+El cambio afecta a las próximas ejecuciones y a la caché CAMS; no mueve archivos anteriores. Sin Docker se usa `APP/OUTPUTS` o la carpeta indicada por `ARTDECO_OUTPUTS_DIR`. Si lanzas Docker manualmente, monta una carpeta del ordenador en `/APP/OUTPUTS` para no perderla al eliminar el contenedor.
+
+Ejemplo para GAS, onda corta, 07/07/2025 a las 12 UTC, relativo a esa carpeta:
 
 ```text
-OUTPUTS/<ESCENA>/<SW|LW>/<SW|LW>_DATE/
-  config/          # configuración y recursos del intento
-  log/logfile.txt  # cálculo, si llegó a ejecutarse
-  log/runner.log   # driver y motivo de fallo
-  ARTDECO_*.dat    # resultados que produjo el motor
+GAS/SW/runs/SW_2025070712/<id_de_ejecución>/
+  run_manifest.json       # estado, procedencia e inventario con hashes
+  inputs/                 # entradas preparadas
+  effective_config/       # configuración utilizada por el motor
+  logfile.txt             # log de Fortran
+  execute_ARTDECO.log     # salida del controlador
+  results/ARTDECO_*.dat   # resultados del cálculo
 ```
+
+`READY` solo indica que las entradas están preparadas. Si falla el cálculo, revisa el manifiesto y los logs disponibles. Usa los resultados de intentos con estado `SUCCESS`, `SUCCESS_WITH_WARNINGS` o `SUCCESS_WITH_FALLBACK` y comprueba los avisos o sustituciones.
 
 Los flujos describen radiación descendente, directa y ascendente; sus unidades se leen en el encabezado, típicamente W/m². Los archivos de calentamiento expresan cambios radiativos por nivel. Comparar SW y LW exige reconocer sus bandas distintas, el perfil utilizado y las opacidades; sumar columnas sin revisar encabezados no produce automáticamente una magnitud física válida.
-
-Cada intento se archiva en `OUTPUTS/<ESCENA>/<SPEC>/runs/<SPEC>_DATE/<timestamp_UTC>/`. Con Docker, la última ruta de log GAC SW desde Windows es:
-
-```text
-\\wsl.localhost\Ubuntu\home\fercho\app1_outputs\OUTPUTS\GAC\SW\SW_2025011612\log\logfile.txt
-```
-
-Si no existe el log del motor, abrir `runner.log`: quizá el caso se detuvo antes de Fortran. Consultar `config/atmosphere.py` identifica estándar o sondeo; `particles.py` identifica capas y referencias; la procedencia AERONET/MPLNET explica las fechas realmente usadas. Las copias del historial evitan confundir intentos distintos del mismo día.
 
 ### 12. Auxiliares, límites científicos y validación
 
@@ -388,7 +398,7 @@ El programa comprueba que el cálculo termine correctamente. No se conforma con 
 
 Para probar GAC SW, abrimos el programa con `./docker_build.sh`, marcamos CLD, AER y SW, esperamos la consulta y elegimos un día disponible. Luego pulsamos **Preparar inputs**. Si los ingredientes están listos, usamos **Ejecutar ARTDECO SW**.
 
-Los resultados y los cuadernos quedan en `app1_outputs/OUTPUTS`. Cada intento guarda su propia copia. Si no hay log del cálculo, miramos `runner.log`, porque quizá faltaba un ingrediente antes de empezar. Ese cuaderno ayuda a entender el fallo y también a explicar, en un trabajo de estudios, qué datos y qué ideas utilizamos.
+Los resultados y los cuadernos quedan en `app1_outputs/OUTPUTS`. Cada intento guarda su propia copia. Si no hay log del cálculo, miramos `run_manifest.json`, porque quizá faltaba un ingrediente antes de empezar. Ese cuaderno ayuda a entender el fallo y también a explicar, en un trabajo de estudios, qué datos y qué ideas utilizamos.
 
 ### NOAA-20 / CERES SSF (Barcelona)
 

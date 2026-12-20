@@ -2,6 +2,7 @@ import contextlib
 from concurrent.futures import ThreadPoolExecutor
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -22,6 +23,53 @@ class Integrity(unittest.TestCase):
             replacement = patch.object(runner, key, self.root / key)
             replacement.start()
             self.addCleanup(replacement.stop)
+
+    def test_host_output_path(self):
+        case = Path("GAS/SW/runs/SW_2025070712/abc/results")
+        path = runner.OUTPUTS_MOUNT / case
+        for host in ("", "/home/user/My results", r"C:\My results",
+                     r"\\wsl.localhost\Ubuntu\home\user\OUTPUTS"):
+            with self.subTest(host=host), patch.dict(os.environ, ARTDECO_HOST_OUTPUTS=host):
+                expected = str(path)
+                if host:
+                    separator = "/" if host.startswith("/") else "\\"
+                    expected = separator.join((host, *case.parts))
+                self.assertEqual(runner.host_output_path(path), expected)
+
+    @unittest.skipUnless(os.name == "posix", "El ejecutor requiere Linux/WSL")
+    def test_results_survive_engine_cleanup_and_repeat(self):
+        engine = self.root / "engine"
+        (engine / "src").mkdir(parents=True)
+        binary = engine / "src/artdeco"
+        binary.touch(mode=0o755)
+        driver = engine / "Artdeco.py"
+        driver.touch()
+        cfg = self.root / "config"
+        cfg.mkdir()
+        temporary_results = []
+
+        def simulate(work, stamp, spec, *, engine):
+            folder = engine / "out/GAS/SW/SW_2025070712"
+            folder.mkdir(parents=True)
+            temporary_results.append(folder)
+            (folder / "ARTDECO_test.dat").write_text(str(len(temporary_results)))
+            (engine / "logfile.txt").write_text("WARNING")
+
+        with (
+            patch.multiple(runner, ARTDECO_ROOT=engine, ARTDECO_RUNNER=driver),
+            patch.object(runner, "preflight"),
+            patch.object(runner.shutil, "which", return_value=None),
+            patch.object(runner, "run_artdeco_for_case", simulate),
+            patch.dict(os.environ, ARTDECO_HOST_OUTPUTS="/home/user/OUTPUTS"),
+            contextlib.redirect_stdout(io.StringIO()) as out,
+        ):
+            runs = [runner.run_one("GAS", "SW", "2025070712", replay=cfg) for _ in range(2)]
+        for index, manifest in enumerate(runs, 1):
+            self.assertFalse(temporary_results[index - 1].exists())
+            self.assertEqual(json.loads(manifest.read_bytes())["status"], "SUCCESS_WITH_WARNINGS")
+            self.assertEqual((manifest.parent / "results/ARTDECO_test.dat").read_text(), str(index))
+            self.assertIn(f"/home/user/OUTPUTS/GAS/SW/runs/SW_2025070712/{manifest.parent.name}/results",
+                          out.getvalue())
 
     def test_matrix(self):
         for scene in ("GAS", "CLD", "AER", "GAC"):

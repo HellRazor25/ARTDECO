@@ -14,7 +14,14 @@ fi
 
 docker build --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" -t app1 .
 base="$HOME/app1_outputs"
-mkdir -p "$base"/{GAS,GAC,CLD,AER,OUTPUTS}
+outputs="${ARTDECO_OUTPUTS_DIR:-$base/OUTPUTS}"
+mkdir -p "$base"/{GAS,GAC,CLD,AER} "$outputs"
+outputs="$(realpath -- "$outputs")"
+host_outputs="$outputs"
+if command -v wslpath >/dev/null && windows_outputs="$(wslpath -w "$outputs")"; then
+    host_outputs="$windows_outputs"
+fi
+printf 'Resultados en el ordenador: %s\n' "$host_outputs"
 
 # WSLg suele ofrecer el socket sin cookie. No crear un Xauthority ficticio.
 x11=(--env DISPLAY --volume /tmp/.X11-unix:/tmp/.X11-unix:ro)
@@ -32,5 +39,6 @@ docker run --rm "${x11[@]}" \
     --volume "$base/GAC:/APP/INPUTS/GAC" \
     --volume "$base/CLD:/APP/INPUTS/CLD" \
     --volume "$base/AER:/APP/INPUTS/AER" \
-    --volume "$base/OUTPUTS:/APP/OUTPUTS" \
+    --volume "$outputs:/APP/OUTPUTS" \
+    --env "ARTDECO_HOST_OUTPUTS=$host_outputs" \
     app1:latest
